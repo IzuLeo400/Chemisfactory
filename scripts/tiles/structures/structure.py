@@ -44,8 +44,6 @@ class StructureIO():
             new_outputs[new_output] = None
         self.inputs = new_inputs
         self.outputs = new_outputs
-        print("new inputs", new_inputs)
-        print("new outputs", new_outputs)
 
     def fix_trig(self, value):
         if (abs(value) < 0.1):
@@ -78,9 +76,10 @@ class StructureIO():
         self.update_connection()
 
     def update_connection(self):
+        #print(self.m_structure.name)
+        #print("new inputs", self.inputs)
         for input in self.inputs:
             if self.inputs[input] == None:
-                #print("input is null")
                 self.connected = False
                 return False
             if issubclass(self.inputs[input].__class__, Source):
@@ -94,6 +93,7 @@ class StructureIO():
                 self.connected = False
                 return False
 
+        #print("new outputs", self.outputs)
         for output in self.outputs:
             if self.outputs[output] == None or issubclass(self.outputs[output].__class__, Source):
                 self.connected = False
@@ -101,8 +101,9 @@ class StructureIO():
             else:
                 structure = self.outputs[output]
             if (-output[0], -output[1]) in structure.io.inputs:
-                tile = structure.io.inputs[(-output[0], -output[1])]
-                if (issubclass(tile.__class__, Source) or tile != self.m_structure):
+                output_tile_input = structure.io.inputs[(-output[0], -output[1])]
+                print(output_tile_input)
+                if (not (issubclass(output_tile_input.__class__, Source) and output_tile_input.miner == self.m_structure) and output_tile_input != self.m_structure):
                     self.connected = False
                     return False
             else:
