@@ -102,7 +102,6 @@ class StructureIO():
                 structure = self.outputs[output]
             if (-output[0], -output[1]) in structure.io.inputs:
                 output_tile_input = structure.io.inputs[(-output[0], -output[1])]
-                print(output_tile_input)
                 if (not (issubclass(output_tile_input.__class__, Source) and output_tile_input.miner == self.m_structure) and output_tile_input != self.m_structure):
                     self.connected = False
                     return False
@@ -117,12 +116,16 @@ class StructureIO():
         return StructureIO(self.io["inputs"], self.io["outputs"], self.m_structure)
     
 class Structure(Item):
-    def __init__(self, name, pos, io, size=16, animation=None, build_speed=1, build_difficulty=4, rotation=0, source=None, solid=True):
+    def __init__(self, name, pos, io, size=16, animation=None, build_speed=1, build_difficulty=4, action_speed=1, action_difficulty=5, rotation=0, source=None, solid=True):
         super().__init__(name, pos, size, animation, solid=solid, rotation=rotation)
         self.build_speed = build_speed
         self.build_difficulty = build_difficulty
+        self.action_speed = action_speed
+        self.action_difficulty = action_difficulty
         self.source = source
         self.io: StructureIO = io
+        self.done = False
+        self.progress = 0
 
     def render(self, surface, offset=(0, 0), img=None, tilemap=True, debug=False):
         self.animation.update()
@@ -151,8 +154,15 @@ class Structure(Item):
         return self.io.outputs
 
     def copy(self):
-        return Structure(self.name, self.pos, self.io.copy(), self.size, self.animation, self.build_speed, self.build_difficulty, self.rotation, self.source, self.solid)
+        return Structure(self.name, self.pos, self.io.copy(), self.size, self.animation, self.build_speed, self.build_difficulty, self.action_speed, self.action_difficulty, self.rotation, self.source, self.solid)
 
-            
-            
-        
+    def update(self):
+        #Can add an animation based on self.progress for all structures
+        if not self.done:
+            self.progress += self.action_speed / 60
+            if self.progress >= self.action_difficulty:
+                self.done = True
+
+    def reset(self):
+        self.done = False
+        self.progress = 0

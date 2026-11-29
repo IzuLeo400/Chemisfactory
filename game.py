@@ -116,6 +116,9 @@ class Game:
                 "Hydrogen": Animation(load_tile_sheet('Items/Hydrogen.png')),
                 "Oxygen": Animation(load_tile_sheet('Items/Oxygen.png')),
                 "Iron": Animation(load_tile_sheet('Items/Iron.png')),
+                "BeltHydrogen": load_image('Items/BeltHydrogen.png'),
+                "BeltOxygen": load_image('Items/BeltOxygen.png'),
+                "BeltIron": load_image('Items/BeltIron.png'),
             }
         }
 
@@ -155,7 +158,10 @@ class Game:
         
         self.player.update_actions()
 
+        self.tilemap.update()
+
         self.tilemap.render(self.display, render_scroll)
+        self.tilemap.render_items(self.display, render_scroll)
         self.ui.render_cursor(self.display, render_scroll)
         self.player.render(self.display, render_scroll)
         self.ui.render(self.display)

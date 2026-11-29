@@ -51,4 +51,20 @@ class Tilemap:
                 location = (x, y)
                 if location in self.tilemap and self.tilemap[location] is not None:
                     self.tilemap[(x, y)].render(surface, offset, debug=debug)
+
+    def update(self):
+        for tile in self.tilemap:
+            self.tilemap[tile].update()
+
+    def render_items(self, surface, offset=(0,0)):
+        debug = self.game.ui.debug
+        for x in range(offset[0] // self.tile_size,
+                       (offset[0] + surface.get_width()) // self.tile_size +
+                               1):
+            for y in range(
+                    offset[1] // self.tile_size,
+                (offset[1] + surface.get_height()) // self.tile_size + 1):
+                location = (x, y)
+                if location in self.tilemap and self.tilemap[location] is not None:
+                    self.tilemap[(x, y)].render_item(surface, offset, debug=debug)
                     

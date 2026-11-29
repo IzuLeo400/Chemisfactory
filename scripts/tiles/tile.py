@@ -34,3 +34,9 @@ class Tile:
         if math.sqrt(x**2 + y**2) < depth * Constants.tile_size - 2:
             return True
         return False
+
+    def update(self):
+        pass
+
+    def render_item(self, surface, offset=(0,0), debug=False):
+        pass
