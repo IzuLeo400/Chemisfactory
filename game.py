@@ -1,13 +1,13 @@
 import pygame
 
-from scripts.tiles.structures.belt import Belt
+from scripts.tiles.structures.belt import Belt, BeltLeft, BeltRight
 from scripts.tiles.structures.miner import Miner
 from scripts.tiles.item import Item
 from scripts.ui_elements.inputs import Input
 from scripts.ui_elements.mouse import Mouse
 from scripts.entities.player import Player
 from scripts.tiles.tilemap import Tilemap
-from scripts.sprites import load_image, load_images, Animation, load_tile_sheet
+from scripts.sprites import AnimationManager, load_image, load_images, Animation, load_tile_sheet
 from scripts.constants import Constants
 from scripts.ui_elements.ui import UI
 
@@ -36,7 +36,9 @@ class Game:
                 },
                 "Structures": {
                     "Miner": Animation(load_tile_sheet('Tiles/Buldings/Miner.png')),
-                    "Belt": Animation(load_tile_sheet('Tiles/Buldings/Belt.png', start_pose=(0, 0), area=(1, 4), tile_size=16), img_dur=20),
+                    "Belt": Animation(load_tile_sheet('Tiles/Buldings/Belt.png', start_pose=(0, 0), area=(1, 4), tile_size=16), img_dur=7),
+                    "BeltRight": Animation(load_tile_sheet('Tiles/Buldings/BeltRight.png', start_pose=(0, 0), area=(1, 4), tile_size=16), img_dur=7),
+                    "BeltLeft": Animation(load_tile_sheet('Tiles/Buldings/BeltLeft.png', start_pose=(0, 0), area=(1, 4), tile_size=16), img_dur=7),
                 },
             },
             "Player": {
@@ -132,8 +134,12 @@ class Game:
 
         self.ui = UI(self, self.assets["UI"], self.input, Constants.inventory_tile_size)
 
+        self.animationManager = AnimationManager(self.assets)
+
         self.ui.hotbar.items[(0, 0)].set_item(Miner((0, 0), Constants.tile_size, self.assets["Tiles"]["Structures"]["Miner"]), 2)
-        self.ui.hotbar.items[(1, 0)].set_item(Belt((0, 0), Constants.tile_size, self.assets["Tiles"]["Structures"]["Belt"]), 8)
+        self.ui.hotbar.items[(1, 0)].set_item(Belt((0, 0), Constants.tile_size, self.assets["Tiles"]["Structures"]["Belt"]), 21)
+        self.ui.hotbar.items[(3, 0)].set_item(BeltRight((0, 0), Constants.tile_size, self.assets["Tiles"]["Structures"]["BeltRight"]), 5)
+        self.ui.hotbar.items[(4, 0)].set_item(BeltLeft((0, 0), Constants.tile_size, self.assets["Tiles"]["Structures"]["BeltLeft"]), 3)
 
         self.player = Player(self, (0, 0), (6, 6), (13, 16))
         
@@ -159,6 +165,8 @@ class Game:
         self.player.update_actions()
 
         self.tilemap.update()
+
+        self.animationManager.update()
 
         self.tilemap.render(self.display, render_scroll)
         self.tilemap.render_items(self.display, render_scroll)

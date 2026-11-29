@@ -14,7 +14,6 @@ class Tile:
         self.rotation = rotation
 
     def render(self, surface, offset=(0, 0), img=None, tilemap=False, debug=False):
-        self.animation.update()
         if self.pos is not None:
             if img is None:
                 img = pygame.transform.rotate(self.animation.img(), self.rotation)

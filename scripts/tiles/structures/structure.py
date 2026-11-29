@@ -128,7 +128,6 @@ class Structure(Item):
         self.progress = 0
 
     def render(self, surface, offset=(0, 0), img=None, tilemap=True, debug=False):
-        self.animation.update()
         if self.source is not None:
             self.source.render(surface, offset)
             if (debug and self.pos != None):

@@ -46,16 +46,32 @@ class Cursor:
         hover_tile = tilemap[(self.x, self.y)]
       if hover_tile is not None and ((issubclass(hover_tile.__class__, Structure) or issubclass(hover_tile.__class__, Source) and hover_tile.mining)):
           if issubclass(hover_tile.__class__, Source):
-            r = hover_tile.miner.rotation
+            structure = hover_tile.miner
           else:
-            r = hover_tile.rotation
+            structure = hover_tile
+
+          for input in structure.io.inputs:
+            r = math.degrees(math.atan2(input[0], input[1]))
+            surface.blit(pygame.transform.rotate(self.arrow_img, -r), (x + math.cos(math.radians(r)) * self.tile_size, 
+                                                                       y - math.sin(math.radians(r)) * self.tile_size))
+          for output in structure.io.outputs:
+            r = math.degrees(math.atan2(output[0], output[1]))
+            surface.blit(pygame.transform.rotate(self.arrow_img, r), (x + math.cos(math.radians(r)) * self.tile_size, 
+                                                                      y - math.sin(math.radians(r)) * self.tile_size))
+            
+      elif selected_item != None and issubclass(selected_item.__class__, Structure):
+
+        structure = selected_item
+
+        surface.blit(pygame.transform.rotate(selected_item.animation.img(), structure.rotation), (x, y))
+        for input in structure.io.inputs:
+          r = math.degrees(math.atan2(input[0], input[1]))
+          surface.blit(pygame.transform.rotate(self.arrow_img, -r), (x + math.cos(math.radians(r)) * self.tile_size, 
+                                                                     y - math.sin(math.radians(r)) * self.tile_size))
+        for output in structure.io.outputs:
+          r = math.degrees(math.atan2(output[0], output[1]))
           surface.blit(pygame.transform.rotate(self.arrow_img, r), (x + math.cos(math.radians(r)) * self.tile_size, 
                                                                     y - math.sin(math.radians(r)) * self.tile_size))
-      elif selected_item != None and issubclass(selected_item.__class__, Structure):
-        r = selected_item.rotation
-        surface.blit(pygame.transform.rotate(selected_item.animation.img(), r), (x, y))
-        surface.blit(pygame.transform.rotate(self.arrow_img, r), (x + math.cos(math.radians(r)) * self.tile_size, 
-                                                                  y - math.sin(math.radians(r)) * self.tile_size))
       surface.blit(self.img, (x, y))
 
 class Mouse:

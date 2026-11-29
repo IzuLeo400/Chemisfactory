@@ -46,19 +46,20 @@ class Animation:
     :param images: -- List[pygame.Surface] -- The list of images for the animation
     :param img_duration: -- int -- The duration of each image in the animation in frames -- 0 means the animation is static and will not change
     :param loop: -- bool -- Whether the animation should loop
+    :param frame: -- int -- The inital frame of the animation (to keep animations syncronized)
     """
 
-    def __init__(self, images: list[pygame.Surface], img_dur: int=0, loop: bool=True):
+    def __init__(self, images: list[pygame.Surface], img_dur: int=0, loop: bool=True, frame: int=0):
         self.images = images
         self.loop = loop
         self.img_duration = img_dur
         self.done = (img_dur == 0)
-        self.frame = 0
+        self.frame = frame
         if (images.__class__ != list):
             raise TypeError("images must be a list of pygame.Surface objects")
 
     def copy(self):
-        return Animation(self.images, self.img_duration, self.loop)
+        return Animation(self.images, self.img_duration, self.loop, self.frame)
 
     def update(self):
         if self.done:
@@ -79,3 +80,16 @@ class Animation:
     def blit(self, surface, pos):
         for img in self.images:
             img.blit(surface, pos)
+
+class AnimationManager():
+    """
+    The class that makes sure every animation gets updated once and only once every frame
+
+    :param assets: -- (variable) assets: dict[str, str, ...] -- the assets dictionary for the game
+    """
+    def __init__(self, assets):
+        self.assets = assets
+
+    def update(self):
+        for animation in self.assets["Tiles"]["Structures"]:
+            self.assets["Tiles"]["Structures"][animation].update()

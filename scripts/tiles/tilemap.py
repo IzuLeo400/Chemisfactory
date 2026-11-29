@@ -54,7 +54,8 @@ class Tilemap:
 
     def update(self):
         for tile in self.tilemap:
-            self.tilemap[tile].update()
+            if self.tilemap[tile] != None:
+                self.tilemap[tile].update()
 
     def render_items(self, surface, offset=(0,0)):
         debug = self.game.ui.debug
