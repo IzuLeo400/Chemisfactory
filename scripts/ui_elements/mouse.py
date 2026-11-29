@@ -49,6 +49,7 @@ class Cursor:
             structure = hover_tile.miner
           else:
             structure = hover_tile
+          structure.io.update_rotation(structure.rotation)
 
           for input in structure.io.inputs:
             r = math.degrees(math.atan2(input[0], input[1]))
@@ -60,8 +61,8 @@ class Cursor:
                                                                       y - math.sin(math.radians(r)) * self.tile_size))
             
       elif selected_item != None and issubclass(selected_item.__class__, Structure):
-
         structure = selected_item
+        structure.io.update_rotation(structure.rotation)
 
         surface.blit(pygame.transform.rotate(selected_item.animation.img(), structure.rotation), (x, y))
         for input in structure.io.inputs:
