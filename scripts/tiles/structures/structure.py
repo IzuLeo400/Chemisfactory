@@ -36,11 +36,11 @@ class StructureIO():
         new_outputs = {}
         for input in self.io["inputs"]:
             new_input = (self.fix_trig(input[0] * math.cos(math.radians(rotation)) - input[1] * math.sin(math.radians(rotation))), 
-                         self.fix_trig(- input[0] * math.sin(math.radians(rotation)) + input[1] * math.cos(math.radians(rotation))))
+                         self.fix_trig(input[0] * math.sin(math.radians(rotation)) + input[1] * math.cos(math.radians(rotation))))
             new_inputs[new_input] = None
         for output in self.io["outputs"]:
             new_output = (self.fix_trig(output[0] * math.cos(math.radians(rotation)) - output[1] * math.sin(math.radians(rotation))), 
-                          self.fix_trig(- output[0] * math.sin(math.radians(rotation)) + output[1] * math.cos(math.radians(rotation))))
+                          self.fix_trig(output[0] * math.sin(math.radians(rotation)) + output[1] * math.cos(math.radians(rotation))))
             new_outputs[new_output] = None
         self.inputs = new_inputs
         self.outputs = new_outputs
@@ -137,7 +137,7 @@ class Structure(Item):
             if tilemap:
                 pos = (self.pos[0] * self.size - offset[0],
                         self.pos[1] * self.size - offset[1])
-                surface.blit(pygame.transform.rotate(self.animation.img(), self.rotation), pos)   
+                surface.blit(pygame.transform.rotate(self.animation.img(), -self.rotation), pos)   
                 if (debug):
                     pygame.draw.rect(surface, (0, 200, 0) if self.io.connected else (200, 0, 0), pygame.Rect(pos, (4, 4)))
                 

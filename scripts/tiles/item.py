@@ -14,7 +14,7 @@ class Item(Tile):
         surface.blit(self.belt_img, (pos[0], pos[1]))
 
     def rotate(self):
-        self.rotation = (self.rotation - 90) % 360
+        self.rotation = (self.rotation + 90) % 360
 
     def copy(self):
         return Item(self.name, self.pos, self.size, self.animation, self.belt_img, self.solid, self.rotation)

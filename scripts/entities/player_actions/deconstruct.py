@@ -52,6 +52,7 @@ class Deconstruct(ProgressAction):
                     structure = tilemap[(self.location)]
                     tilemap[(self.location)] = None
                     self.ui.add_item(self.structure)
+                    #print("deconstructing structure: ", self.structure.name, " at location: ", self.location)
                 structure.update_io(tilemap)
                 self.m_entity.action_trigger = "Cancel"
                 return super().end(False)

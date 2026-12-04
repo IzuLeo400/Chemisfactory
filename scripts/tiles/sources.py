@@ -61,8 +61,11 @@ class Source(Tile):
             if io.connected:
                 for output in io.outputs:
                     if self.miner.done:
-                        if io.outputs[output].add_item(self.item.copy()):
-                            self.miner.reset()
+                        if io.outputs[output] != None:
+                            if io.outputs[output].add_item(self.item.copy()):
+                                self.miner.reset()
+                        else:
+                            raise StractureManagementError("IO outputs is connected but output is None, likely not updated connection")
                     else:
                         self.miner.update()
 

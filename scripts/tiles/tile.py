@@ -16,7 +16,7 @@ class Tile:
     def render(self, surface, offset=(0, 0), img=None, tilemap=False, debug=False):
         if self.pos is not None:
             if img is None:
-                img = pygame.transform.rotate(self.animation.img(), self.rotation)
+                img = pygame.transform.rotate(self.animation.img(), -self.rotation)
             surface.blit(img,(self.pos[0] * self.size - offset[0],
                             self.pos[1] * self.size - offset[1]))
         else:

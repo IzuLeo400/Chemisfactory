@@ -52,19 +52,21 @@ class Cursor:
           structure.io.update_rotation(structure.rotation)
 
           for input in structure.io.inputs:
-            r = math.degrees(math.atan2(input[0], input[1]))
-            surface.blit(pygame.transform.rotate(self.arrow_img, -r), (x + math.cos(math.radians(r)) * self.tile_size, 
-                                                                       y - math.sin(math.radians(r)) * self.tile_size))
+            r = math.atan2(-input[1], -input[0])
+            surface.blit(pygame.transform.rotate(self.arrow_img, -math.degrees(r)), 
+                                   (x - math.cos(r) * self.tile_size, y - math.sin(r) * self.tile_size))
+            
           for output in structure.io.outputs:
-            r = math.degrees(math.atan2(output[0], output[1]))
-            surface.blit(pygame.transform.rotate(self.arrow_img, r), (x + math.cos(math.radians(r)) * self.tile_size, 
-                                                                      y - math.sin(math.radians(r)) * self.tile_size))
+            r = math.atan2(-output[1], -output[0])
+            surface.blit(pygame.transform.rotate(self.arrow_img, -math.degrees(math.pi + r)), 
+                                   (x - math.cos(r) * self.tile_size, y - math.sin(r) * self.tile_size))
+
             
       elif selected_item != None and issubclass(selected_item.__class__, Structure):
         structure = selected_item
         structure.io.update_rotation(structure.rotation)
 
-        surface.blit(pygame.transform.rotate(selected_item.animation.img(), structure.rotation), (x, y))
+        surface.blit(pygame.transform.rotate(selected_item.animation.img(), -structure.rotation), (x, y))
         for input in structure.io.inputs:
           r = math.atan2(-input[1], -input[0])
           surface.blit(pygame.transform.rotate(self.arrow_img, -math.degrees(r)), 
