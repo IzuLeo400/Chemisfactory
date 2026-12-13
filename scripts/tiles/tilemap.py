@@ -1,4 +1,5 @@
 import pygame
+from Assets import assets
 from scripts.tiles.sources import *
 
 NEIGHBOR_OFFSETS = {1: [(-1, -1), (0, -1), (1, -1), (-1, 0), (0, 0), (1, 0),(-1, 1), (0, 1), (1, 1)],
@@ -10,9 +11,9 @@ class Tilemap:
         self.tile_size = tile_size
         self.tilemap = {}
 
-        self.tilemap[(-2, -3)] = Hydrogen((-2, -3), self.game.assets["Tiles"]["Sources"]["HydrogenSource"], self.tile_size, game)
-        self.tilemap[(-4, -1)] = Oxygen((-4, -1), self.game.assets["Tiles"]["Sources"]["OxygenSource"], self.tile_size, game)
-        self.tilemap[(3, 4)] = Iron((3, 4), self.game.assets["Tiles"]["Sources"]["IronSource"], self.tile_size, game)
+        self.tilemap[(-2, -3)] = HydrogenSource((-2, -3), assets["Tiles"]["Sources"]["HydrogenSource"], self.tile_size, game)
+        self.tilemap[(-4, -1)] = OxygenSource((-4, -1), assets["Tiles"]["Sources"]["OxygenSource"], self.tile_size, game)
+        self.tilemap[(3, 4)] = IronSource((3, 4), assets["Tiles"]["Sources"]["IronSource"], self.tile_size, game)
 
     def point_to_loc(self, pos):
         return (int(pos[0] // self.tile_size), int(pos[1] // self.tile_size))

@@ -1,4 +1,5 @@
 import math
+import traceback
 
 import pygame
 
@@ -9,13 +10,13 @@ from scripts.tiles.tile import Tile
 
 
 class StructureIO():
-    def __init__(self, inputs: dict, outputs: dict, structure):
+    def __init__(self, inputs: dict, outputs: dict, structure=None):
         self.inputs = inputs
         self.outputs = outputs
         self.io = {"inputs": inputs, "outputs": outputs}
         #example io: {(x_offset, y_offset): tile, (x_offset2, y_offset2): tile2}
         self.connected = False #True when all inputs and outputs exist and are connected
-        self.m_structure: Structure = structure #Set in the creation of the Structure Class
+        self.m_structure: Structure | None = structure #Set in the creation of the Structure Class
 
     def get_output_tiles(self):
         tiles = []
@@ -44,6 +45,7 @@ class StructureIO():
             new_outputs[new_output] = None
         self.inputs = new_inputs
         self.outputs = new_outputs
+        #print(f"Structure {self.m_structure.name} outputs is now None: {self.outputs}")
 
     def fix_trig(self, value):
         if (abs(value) < 0.1):
@@ -55,23 +57,31 @@ class StructureIO():
             input_pos = (input[0] + pos[0], input[1] + pos[1])
             #print("input", input) print("pos", pos) print("input pos: ", input_pos)
             if input_pos in tilemap:
-                self.inputs[input] = tilemap[input_pos]
+                if issubclass(tilemap[input_pos].__class__, Source):
+                    self.inputs[input] = tilemap[input_pos].miner
+                else:
+                    self.inputs[input] = tilemap[input_pos]
                 if update_neighbors:
-                    if issubclass(tilemap[input_pos].__class__, Structure):
+                    if issubclass(self.inputs[input].__class__, Structure):
                         self.inputs[input].update_io(tilemap, False)
-                        #print(f"updating tile @ {input_pos}, its new output is {self.inputs[input].update_io(tilemap, False)}")
-                    elif issubclass(tilemap[input_pos].__class__, Source) and tilemap[input_pos].miner != None:
-                        self.inputs[input].miner.update_io(tilemap, False)
-                        #print(f"updating tile @ {input_pos}, its new output is {self.inputs[input].miner.update_io(tilemap, False)}")
-                
+                        #print(f"updating tile @ {input_pos}, its new output is {self.inputs[input].update_io(tilemap, False).outputs}")
+                    else:
+                        #print(f"input tile @ {input_pos} is not a structure, cannot update its io")
+                        pass
+
         for output in self.outputs:
             output_pos = (output[0] + pos[0], output[1] + pos[1])
-            #print("output pos: ", output_pos)
+           #print("output pos: ", output_pos)
             if output_pos in tilemap:
                 self.outputs[output] = tilemap[output_pos]
+               #print(f"output tile @ {output_pos} is {self.outputs[output].name} and this structure {self.m_structure.name}'s new output is {self.outputs[output]}")
                 if update_neighbors:
                     if issubclass(tilemap[output_pos].__class__, Structure):
                         self.outputs[output].update_io(tilemap, False)
+                       #print(f"updating tile @ {output_pos}, its new input is {self.outputs[output].update_io(tilemap, False).inputs}")
+            else:
+               #print(f"Output position {output_pos} not in tilemap, cannot update output for structure {self.m_structure.name}")
+               pass
 
         self.update_connection()
 
@@ -100,6 +110,7 @@ class StructureIO():
                 return False
             else:
                 structure = self.outputs[output]
+               #print(f"connection output tile @ {structure.pos} is {structure.name}")
             if (-output[0], -output[1]) in structure.io.inputs:
                 output_tile_input = structure.io.inputs[(-output[0], -output[1])]
                 if (not (issubclass(output_tile_input.__class__, Source) and output_tile_input.miner == self.m_structure) and output_tile_input != self.m_structure):
@@ -116,7 +127,7 @@ class StructureIO():
         return StructureIO(self.io["inputs"], self.io["outputs"], self.m_structure)
     
 class Structure(Item):
-    def __init__(self, name, pos, io, size=16, animation=None, build_speed=1, build_difficulty=4, action_speed=1, action_difficulty=5, rotation=0, source=None, solid=True):
+    def __init__(self, name, pos=(None, None), io=StructureIO({}, {}, None), size=16, animation=None, build_speed=1, build_difficulty=4, action_speed=1, action_difficulty=5, rotation=0, source=None, solid=True):
         super().__init__(name, pos, size, animation, solid=solid, rotation=rotation)
         self.build_speed = build_speed
         self.build_difficulty = build_difficulty
@@ -150,7 +161,7 @@ class Structure(Item):
     def update_io(self, tilemap, update_neighbors=True):
         self.io.update_rotation(self.rotation)
         self.io.update_positions(self.pos, tilemap, update_neighbors) 
-        return self.io.outputs
+        return self.io
 
     def copy(self):
         return Structure(self.name, self.pos, self.io.copy(), self.size, self.animation, self.build_speed, self.build_difficulty, self.action_speed, self.action_difficulty, self.rotation, self.source, self.solid)

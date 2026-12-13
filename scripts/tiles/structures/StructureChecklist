@@ -1,0 +1,8 @@
+To make new structure:
+1. Make img or animation
+2. Create class inheriting from Structure
+3. Give it custom IO (default orientation is single input on left or single output on right)
+4. Make "copy()"->copy and "add_item(Item, in_dir)" ((if has io)) and "update()" methods
+DONE!
+its so super easy and awesome I'm really proud of how quick you can make new stuff with this
+automatically populates with all the helpful arrows and works like any item so you can build and deconstruct

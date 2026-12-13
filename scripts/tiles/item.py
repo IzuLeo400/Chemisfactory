@@ -2,7 +2,7 @@ from scripts.tiles.tile import Tile
 
 class Item(Tile):
     def __init__(self, name, pos=(None, None), size=16, animation=None, belt_img=None, solid=False, rotation=0):
-        super().__init__(pos, size, animation, solid, rotation)
+        super().__init__(pos, size=size, animation=animation, solid=solid, rotation=rotation)
         self.name = name
         self.belt_img = belt_img
 

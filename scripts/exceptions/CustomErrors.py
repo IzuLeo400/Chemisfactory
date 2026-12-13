@@ -13,6 +13,6 @@ class UninitiatedValueError(Exception):
        ie. position or size of a tile being None"""
     pass
 
-class StractureManagementError(Exception):
+class StructureManagementError(Exception):
     """Exception raised for internal management of a structure misbehaving
     ie: failed to actually create building or assign to Source because other checks fail"""

@@ -5,6 +5,7 @@ from scripts.entities.action import Action
 from pygame.rect import Rect
 from scripts.entities.player_actions.mine import Mine
 from scripts.sprites import Animation
+from Assets import assets
 
 class PhysicsEntity:
     """
@@ -45,7 +46,7 @@ class PhysicsEntity:
             #print(f"Changing action from {self.action.m_name} to {action}")
             self.action.end(interrupted=True)
             self.action = self.entity_actions[action]
-            self.animation = self.game.assets[self.type][self.action.m_name][self.direction].copy()
+            self.animation = assets[self.type][self.action.m_name][self.direction].copy()
 
     def set_direction(self, direction):
         """
@@ -55,7 +56,7 @@ class PhysicsEntity:
         """
         if self.direction != direction:
             self.direction = direction
-            self.animation = self.game.assets[self.type][self.action.m_name][self.direction].copy()
+            self.animation = assets[self.type][self.action.m_name][self.direction].copy()
 
     def rect(self) -> Rect:
         """

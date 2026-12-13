@@ -2,10 +2,12 @@ import math
 
 import pygame
 from scripts.constants import Constants
-from scripts.exceptions.CustomErrors import StractureManagementError, UninitiatedValueError
+from scripts.exceptions.CustomErrors import StructureManagementError, UninitiatedValueError
 from scripts.sprites import Animation
+from scripts.tiles.molecule import Atom
 from scripts.tiles.item import Item
 from scripts.tiles.tile import Tile
+from scripts.tiles.molecule import Hydrogen, Oxygen, Iron
 
 class Source(Tile):
     """
@@ -35,6 +37,7 @@ class Source(Tile):
             self.miner.action_speed = self.mining_speed
             self.miner.action_difficulty = self.difficulty
             self.mining = True
+            self.miner.update
             return True
         return False
 
@@ -44,12 +47,13 @@ class Source(Tile):
             self.mining = False
             self.miner = None
             return miner
-        raise StractureManagementError("Attempted to remove a miner from a source without a miner")
-    
+        raise StructureManagementError("Attempted to remove a miner from a source without a miner")
+
     def render(self, surface, offset=(0, 0), img=None, tilemap=False, debug=False):
         super().render(surface, offset)
         if self.mining and self.miner != None:
-            super().render(surface, offset, pygame.transform.rotate(self.miner.animation.img(), self.miner.rotation))
+            super().render(surface, offset, pygame.transform.rotate(self.miner.animation.img(), -self.miner.rotation))
+            #print(f"Rendering miner {self.miner.name} at {self.pos} with rotation {-self.miner.rotation}")
             if (debug and self.pos != None):
                 pos = (self.pos[0] * self.size - offset[0],
                         self.pos[1] * self.size - offset[1])
@@ -61,22 +65,23 @@ class Source(Tile):
             if io.connected:
                 for output in io.outputs:
                     if self.miner.done:
+                        #print("io outputs: ", io.outputs, "output: ", output, "io.outputs[output]: ", io.outputs[output])
                         if io.outputs[output] != None:
-                            if io.outputs[output].add_item(self.item.copy()):
+                            if io.outputs[output].add_item(self.item.copy(), (-output[0], -output[1])):
                                 self.miner.reset()
                         else:
-                            raise StractureManagementError("IO outputs is connected but output is None, likely not updated connection")
+                            raise StructureManagementError("IO outputs is connected but output is None, likely not updated connection")
                     else:
                         self.miner.update()
 
-class Hydrogen(Source):
+class HydrogenSource(Source):
     def __init__(self, pos, img, size, game):
-        super().__init__(pos, size, img, solid=False, mining_speed=2, difficulty=3, item=Item("Hydrogen", animation=game.assets["Items"]["Hydrogen"], belt_img=game.assets["Items"]["BeltHydrogen"]))
+        super().__init__(pos, size, img, solid=False, mining_speed=2, difficulty=3, item=Hydrogen())
 
-class Oxygen(Source):
+class OxygenSource(Source):
     def __init__(self, pos, img, size, game):
-        super().__init__(pos, size, img, solid=False, mining_speed=3, difficulty=5, item=Item("Oxygen", animation=game.assets["Items"]["Oxygen"], belt_img=game.assets["Items"]["BeltOxygen"]))
+        super().__init__(pos, size, img, solid=False, mining_speed=3, difficulty=5, item=Oxygen())
 
-class Iron(Source):
+class IronSource(Source):
     def __init__(self, pos, img, size, game):
-        super().__init__(pos, size, img, solid=True, mining_speed=1, difficulty=7, item=Item("Iron", animation=game.assets["Items"]["Iron"], belt_img=game.assets["Items"]["BeltIron"]))
+        super().__init__(pos, size, img, solid=True, mining_speed=1, difficulty=7, item=Iron())

@@ -5,7 +5,7 @@ from scripts.tiles.item import Item
 from scripts.tiles.structures.structure import Structure
 from scripts.ui_elements.uninteractable import unInteractable
 from scripts.tiles.sources import Source
-from scripts.exceptions.CustomErrors import StractureManagementError
+from scripts.exceptions.CustomErrors import StructureManagementError
 
 class Build(ProgressAction):
     """
@@ -43,14 +43,15 @@ class Build(ProgressAction):
                     if (self.source.add_miner(self.structure.copy())):
                         assert self.source.miner is not None
                         self.source.miner.update_io(tilemap)
+                        #print(f"miner output: {self.source.miner.io.outputs}")
                         self.ui.remove_item()
                         
                     else:
-                        raise StractureManagementError("Failed to assign Structure to Source \n Possibly already a Structure on the Source")
+                        raise StructureManagementError("Failed to assign Structure to Source \n Possibly already a Structure on the Source")
                 else:
-                    #print(f"Building {self.structure.name} at {self.location}")
-                    self.structure.pos = self.location
-                    tilemap[self.location] = self.structure.copy()
+                    structure = self.structure.copy()
+                    structure.pos = self.location
+                    tilemap[self.location] = structure
                     tilemap[self.location].update_io(tilemap)
                     #print("position: ", self.location)
                     #print("inputs:", tilemap[self.location].io.inputs)
@@ -61,7 +62,7 @@ class Build(ProgressAction):
                 #Action Successful
                 return super().end(False)
             else:
-                raise StractureManagementError("Build action structure is None")
+                raise StructureManagementError("Build action structure is None")
         else:
             #Action is interrupted through regular means
             return super().end(True)

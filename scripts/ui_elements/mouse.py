@@ -4,11 +4,12 @@ import pygame
 
 from scripts.tiles.sources import Source
 from scripts.tiles.structures.structure import Structure
+from Assets import assets
 
 
 class Cursor:
   def __init__(self, ui, mouse, img, tile_size):
-    self.arrow_img = ui.game.assets["UI"]["Arrow"]
+    self.arrow_img = assets["UI"]["Arrow"]
     self.ui = ui
     self.mouse = mouse
     self.img = img
@@ -49,7 +50,7 @@ class Cursor:
             structure = hover_tile.miner
           else:
             structure = hover_tile
-          structure.io.update_rotation(structure.rotation)
+          #structure.io.update_rotation(structure.rotation)
 
           for input in structure.io.inputs:
             r = math.atan2(-input[1], -input[0])
