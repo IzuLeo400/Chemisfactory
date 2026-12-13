@@ -11,7 +11,7 @@ class Bonder(Structure):
         self.io.m_structure = self
 
     def copy(self):
-        return Bonder(self.io, self.animation, rotation=self.rotation)
+        return Bonder(self.io.copy(), self.animation, rotation=self.rotation)
 
     def add_item(self, item, input_direction) -> bool:
         if input_direction[0] + input_direction[1] <= -1:

@@ -44,11 +44,11 @@ class Game:
 
         self.animationManager = AnimationManager(assets)
 
-        self.ui.hotbar.items[(0, 0)].set_item(Miner((0, 0), Constants.tile_size, assets["Tiles"]["Structures"]["Miner"]), 2)
-        self.ui.hotbar.items[(1, 0)].set_item(Belt((0, 0), Constants.tile_size, assets["Tiles"]["Structures"]["Belt"]), 21)
+        self.ui.hotbar.items[(0, 0)].set_item(Miner((0, 0), Constants.tile_size, assets["Tiles"]["Structures"]["Miner"]), 9)
+        self.ui.hotbar.items[(1, 0)].set_item(Belt((0, 0), Constants.tile_size, assets["Tiles"]["Structures"]["Belt"]), 61)
         self.ui.hotbar.items[(3, 0)].set_item(BeltRight((0, 0), Constants.tile_size, assets["Tiles"]["Structures"]["BeltRight"]), 5)
-        self.ui.hotbar.items[(4, 0)].set_item(BeltLeft((0, 0), Constants.tile_size, assets["Tiles"]["Structures"]["BeltLeft"]), 3)
-        self.ui.hotbar.items[(7, 0)].set_item(Bonder(animation=assets["Tiles"]["Structures"]["Bonder"]), 1)
+        self.ui.hotbar.items[(4, 0)].set_item(BeltLeft((0, 0), Constants.tile_size, assets["Tiles"]["Structures"]["BeltLeft"]), 7)
+        self.ui.hotbar.items[(7, 0)].set_item(Bonder(animation=assets["Tiles"]["Structures"]["Bonder"]), 4)
         #self.ui.hotbar.items[(6, 0)].set_item(SuperBonder(animation=assets["Tiles"]["Structures"]["SuperBonder"]), 1)
 
         self.player = Player(self, (0, 0), (6, 6), (13, 16))
