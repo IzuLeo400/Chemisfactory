@@ -30,9 +30,9 @@ class Molecule(Item):
 
     @staticmethod
     def combine(item1: Atom | Molecule, item2: Atom | Molecule) -> Molecule | None:
-        if item1.name in Molecules and item2.name in Molecules[item1.name]:
+        if item1.name in Molecules and item2.name in Molecules[item1.name].copy():
             return Molecules[item1.name][item2.name]
-        elif item2.name in Molecules and item1.name in Molecules[item2.name]:
+        elif item2.name in Molecules and item1.name in Molecules[item2.name].copy():
             return Molecules[item2.name][item1.name]
         else:
             return None
@@ -42,45 +42,118 @@ class Dihydrogen(Molecule):
         super().__init__("Dihydrogen", "H2", item1=Hydrogen(), item2=Hydrogen(), animation=assets["Items"]["Molecules"]["Dihydrogen"], belt_img=assets["Items"]["Molecules"]["BeltDihydrogen"],
                          description="a colorless, odorless, highly flammable diatomic gas. Comes with a warning label: Not to be used in Blimp!")
 
+    def copy(self):
+        return Dihydrogen()
+    
 class Dioxygen(Molecule):
     def __init__(self):
         super().__init__("Dioxygen", "O2", item1=Oxygen(), item2=Oxygen(), animation=assets["Items"]["Molecules"]["Dioxygen"], belt_img=assets["Items"]["Molecules"]["BeltDioxygen"],
                          description="a colorless, odorless diatomic gas made of two bonded oxygen atoms that makes up about 21% of the earth's atmosphere")
 
+    def copy(self):
+        return Dioxygen()
+    
 class Hydroxyl(Molecule):
     def __init__(self):
         super().__init__("Hydroxyl", "OH", item1=Hydrogen(), item2=Oxygen(), animation=assets["Items"]["Molecules"]["Hydroxyl"], belt_img=assets["Items"]["Molecules"]["BeltHydroxyl"],
                          description="a RADICAL molecule, so rad it's highly reactive. also accepts gnarly or totally tubular", vocab=["radical"])
+
+    def copy(self):
+        return Hydroxyl()
 
 class Hydridoiron(Molecule):
     def __init__(self):
         super().__init__("Hydridoiron", "FeH", item1=Hydrogen(), item2=Iron(), animation=assets["Items"]["Molecules"]["Hydridoiron"], belt_img=assets["Items"]["Molecules"]["BeltHydridoiron"],
                          description="a molecule so unstable it tends to AUTOPOLYMERIZE, only found in the atmosphere of stars. also called iron hydride but hydridoiron is so much more fun to say", vocab=["autopolymerize", "polymer"])
 
+    def copy(self):
+        return Hydridoiron()
+    
 class Wustite(Molecule):
     def __init__(self):
         super().__init__("Wustite", "FeO", item1=Oxygen(), item2=Iron(), animation=assets["Items"]["Molecules"]["Wustite"], belt_img=assets["Items"]["Molecules"]["BeltWustite"],
                          description="mineral with a cubic rock-salt crystal structure that forms in oxygen-poor environments, and its crystal lattice is naturally missing some iron atoms, so it turns up in meteorites and trapped inside deep-Earth diamonds")
 
+    def copy(self):
+        return Wustite()
+    
 class Water(Molecule):
     def __init__(self):
         super().__init__("Water", "H2O", item1=Dihydrogen(), item2=Oxygen(), animation=assets["Items"]["Molecules"]["Water"], belt_img=assets["Items"]["Molecules"]["BeltWater"],
                          description="a tasteless, odorless liquid essential for all known forms of life that covers about 71% of the earth's surface, EDIBLE", vocab=["edible"])
 
+    def copy(self):
+        return Water()
+    
 class HydrogenPeroxide(Molecule):
     def __init__(self):
         super().__init__("Hydrogen Peroxide", "H2O2", item1=Oxygen(), item2=Water(), animation=assets["Items"]["Molecules"]["HydrogenPeroxide"], belt_img=assets["Items"]["Molecules"]["BeltHydrogenPeroxide"],
                          description="stick an extra oxygen atom onto water and now it kills everything, used in bleach and disinfectants")
 
-#Molecules organization: smaller atoms are first key, larger (or same size) atoms are second key, value is the molecule created by combining them
+    def copy(self):
+        return HydrogenPeroxide()
+    
+class FerrylIon(Molecule):
+    def __init__(self):
+        super().__init__("Ferryl Ion", "FeO2+", item1=Dioxygen(), item2=Iron(), animation=assets["Items"]["Molecules"]["FerrylIon"], belt_img=assets["Items"]["Molecules"]["BeltFerrylIon"],
+                         description="a powerful, highly reactive oxoiron(IV) that is a key in many biological enzymatic reactions")
+
+    def copy(self):
+        return FerrylIon()
+
+class Hematite(Molecule):
+    def __init__(self):
+        super().__init__("Hematite", "Fe2O3", item1=Wustite(), item2=FerrylIon(), animation=assets["Items"]["Molecules"]["Hematite"], belt_img=assets["Items"]["Molecules"]["BeltHematite"],
+                         description="a mineral form of iron(III) oxide, one of the main iron ores and the primary ingredient in rust")
+
+    def copy(self):
+        return Hematite()
+    
+class Magnetite(Molecule):
+    def __init__(self):
+        super().__init__("Magnetite", "Fe3O4", item1=Wustite(), item2=Hematite(), animation=assets["Items"]["Molecules"]["Magnetite"], belt_img=assets["Items"]["Molecules"]["BeltMagnetite"],
+                         description="a naturally magnetic black mineral containing both oxidation states of iron, when permanently magnetized it is called lodestone, so magnetic it preserves a record of how earth's magnetic poles have shifted and flipped over millions of years.")
+
+    def copy(self):
+        return Magnetite()
+class IronOxyhydroxide(Molecule):
+    def __init__(self):
+        super().__init__("Iron Oxyhydroxide", "FeO(OH)", item1=Wustite(), item2=Hydroxyl(), animation=assets["Items"]["Molecules"]["IronOxyhydroxide"], belt_img=assets["Items"]["Molecules"]["BeltIronOxyhydroxide"],
+                         description="naturally occurs as minerals like goethite or lepidocrocite, which are primary components of rust and soil")
+
+    def copy(self):
+        return IronOxyhydroxide()
+    
+class Monohydroxoiron(Molecule):
+    def __init__(self):
+        super().__init__("Monohydroxoiron", "FeOH", item1=Iron(), item2=Hydroxyl(), animation=assets["Items"]["Molecules"]["Monohydroxoiron"], belt_img=assets["Items"]["Molecules"]["BeltMonohydroxoiron"],
+                         description="A charged AQUEOUS/reactive species formed when Iron partially HYDROLIZES in water.", vocab=["aqueous", "hydrolyze"])
+
+    def copy(self):
+        return Monohydroxoiron()
+
+class IronHydroxide(Molecule):
+    def __init__(self):
+        super().__init__("Iron Hydroxide", "Fe(OH)2", item1=Monohydroxoiron(), item2=Hydroxyl(), animation=assets["Items"]["Molecules"]["IronHydroxide"], belt_img=assets["Items"]["Molecules"]["BeltIronHydroxide"],
+                         description="Forms a pale green solid when iron reacts in basic water solutions, there are different types depending on the charge of the iron")
+
+    def copy(self):
+        return IronHydroxide()
+
+#Molecules organization: smaller molecules are first key, larger (or same size) molecules are second key, value is the molecule created by combining them
 Molecules = {"Hydrogen": {"Hydrogen": Dihydrogen(), "Oxygen": Hydroxyl(), "Iron": Hydridoiron()},
             "Oxygen": {"Oxygen": Dioxygen(), "Iron": Wustite(), "Dihydrogen": Water(), "Water": HydrogenPeroxide()},
-            "Dihydrogen": {"Dioxygen": HydrogenPeroxide()}              }
+            "Iron": {"Dioxygen": FerrylIon(), "Hydroxyl": Monohydroxoiron()},
+            "Dihydrogen": {"Dioxygen": HydrogenPeroxide()},
+            "Wustite": {"FerrylIon": Hematite(), "Hematite": Magnetite(), "Hydroxyl": IronOxyhydroxide()},
+            "Hydroxyl": {"Monohydroxoiron": IronHydroxide()}}
 
 Vocab = {"radical": "a molecule with an unpaired electron, making it highly reactive",
          "autopolymerize": "a molecule that spontaneously reacts with itself to form a POLYMER",
          "polymer": "a large molecule composed of a repeated structure",
          "edible": "one of the only molecules that wont kill you when eatten",
+         "aqueous": "a substance that is dissolved in water, signified with (aq) in chemical equations",
+         "hydrolyze": "the breaking a chemical bonds in a compound by reacting it with water, typically splitting the molecule into two or more smaller parts."
 }
     
 

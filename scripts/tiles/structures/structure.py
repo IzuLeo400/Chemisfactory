@@ -3,7 +3,7 @@ import traceback
 
 import pygame
 
-from scripts.exceptions.CustomErrors import UninitiatedValueError
+from scripts.exceptions.CustomErrors import StructureManagementError, UninitiatedValueError
 from scripts.tiles.item import Item
 from scripts.tiles.sources import Source
 from scripts.tiles.tile import Tile
@@ -86,7 +86,8 @@ class StructureIO():
         self.update_connection()
 
     def update_connection(self):
-        #print(self.m_structure.name)
+        if self.m_structure is None:
+            raise StructureManagementError("StructureIO has no associated structure, make sure you set the structure when creating the StructureIO object or directly after")
         #print("new inputs", self.inputs)
         for input in self.inputs:
             if self.inputs[input] == None:
@@ -96,6 +97,7 @@ class StructureIO():
                 structure = self.inputs[input].miner
             else:
                 structure = self.inputs[input]
+                #print(f"connection input tile @ {structure.pos} is {structure.name}")
             if structure == None:
                 self.connected = False
                 return False
@@ -110,7 +112,7 @@ class StructureIO():
                 return False
             else:
                 structure = self.outputs[output]
-               #print(f"connection output tile @ {structure.pos} is {structure.name}")
+                #print(f"connection output tile @ {structure.pos} is {structure.name}")
             if (-output[0], -output[1]) in structure.io.inputs:
                 output_tile_input = structure.io.inputs[(-output[0], -output[1])]
                 if (not (issubclass(output_tile_input.__class__, Source) and output_tile_input.miner == self.m_structure) and output_tile_input != self.m_structure):
