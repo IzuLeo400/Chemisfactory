@@ -44,7 +44,7 @@ class Bonder(Structure):
                                 self.neg_item = None
                         else:
                             #Need to implement a way to deal with impossible combinations and let the player know
-                            raise StructureManagementError(f"Cannot combine {self.pos_item.name} and {self.neg_item.name} into a molecule")
+                            raise UnImplementedMethod(f"Cannot combine {self.pos_item.name} and {self.neg_item.name} into a molecule")
                     else:
                         raise StructureManagementError("IO outputs is connected but output is None, likely not updated connection")
 
