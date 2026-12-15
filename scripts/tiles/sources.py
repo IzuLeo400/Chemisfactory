@@ -4,7 +4,6 @@ import pygame
 from scripts.constants import Constants
 from scripts.exceptions.CustomErrors import StructureManagementError, UninitiatedValueError
 from scripts.sprites import Animation
-from scripts.tiles.molecule import Atom
 from scripts.tiles.item import Item
 from scripts.tiles.tile import Tile
 from scripts.tiles.molecule import Hydrogen, Oxygen, Iron

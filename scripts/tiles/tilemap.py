@@ -12,7 +12,7 @@ class Tilemap:
         self.tilemap = {}
 
         self.tilemap[(-2, -3)] = HydrogenSource((-2, -3), assets["Tiles"]["Sources"]["HydrogenSource"], self.tile_size, game)
-        self.tilemap[(-4, -1)] = OxygenSource((-4, -1), assets["Tiles"]["Sources"]["OxygenSource"], self.tile_size, game)
+        self.tilemap[(-2, -1)] = OxygenSource((-2, -1), assets["Tiles"]["Sources"]["OxygenSource"], self.tile_size, game)
         self.tilemap[(3, 4)] = IronSource((3, 4), assets["Tiles"]["Sources"]["IronSource"], self.tile_size, game)
         self.tilemap[(-4, 4)] = HydrogenSource((-4, 4), assets["Tiles"]["Sources"]["HydrogenSource"], self.tile_size, game)
         self.tilemap[(4, -4)] = OxygenSource((4, -4), assets["Tiles"]["Sources"]["OxygenSource"], self.tile_size, game)

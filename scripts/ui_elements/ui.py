@@ -1,4 +1,5 @@
 from scripts.exceptions.CustomErrors import InventoryItemManagementError
+from scripts.ui_elements.infographic import Infographic
 from scripts.ui_elements.inputs import Input
 from scripts.ui_elements.interactable import Interactable
 from scripts.ui_elements.hotbar import Hotbar
@@ -138,3 +139,6 @@ class UI:
                      selected_item.rotate() 
             case 15: #P
                 self.debug = not self.debug
+
+    def create_new_info(self, molecule):
+        Infographic(molecule.name, self, self.text, pose=(16*16, 16*4), border=30, top_border=30, draggable=True, exit=True, is_open=True, border_color=((80, 100, 40)))

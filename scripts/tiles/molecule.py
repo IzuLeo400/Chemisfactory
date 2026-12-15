@@ -29,19 +29,21 @@ class Molecule(Item):
         self.item2 = item2
         self.description = description
         self.vocab = vocab
-        
 
     @staticmethod
-    def combine(item1: Atom | Molecule, item2: Atom | Molecule) -> Molecule | None:
+    def combine(item1: Atom | Molecule, item2: Atom | Molecule, ui) -> Molecule | None:
         if item1.name in Molecules and item2.name in Molecules[item1.name].copy():
             molecule =  Molecules[item1.name][item2.name]
         elif item2.name in Molecules and item1.name in Molecules[item2.name].copy():
             molecule = Molecules[item2.name][item1.name]
         else:
             return None
-        if not self.name in created_molecules:
-            created_molecules.append(self.name)
-            UI.
+        #print(molecule.name, Molecule.created_molecules, ui)
+        if not molecule.name in Molecule.created_molecules:
+            Molecule.created_molecules.append(molecule.name)
+            if ui != None:
+                ui.create_new_info(molecule)
+            
         return molecule
 
 class Dihydrogen(Molecule):

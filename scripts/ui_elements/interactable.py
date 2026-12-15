@@ -302,5 +302,5 @@ class Interactable(Window):
             self.items[selected_tile].render(surface, (self.x, self.y))
         if self.exit:
             surface.blit(self.assets["exit"],
-                        (self.x + self.tile_size * (self.size[0] - 1),
-                        self.y - self.top_border + self.border/2))
+                        (self.x + self.tile_size * (0 if self.size[0] == 0 else (self.size[0] - 1)),
+                        self.y - self.top_border + self.border - 2))

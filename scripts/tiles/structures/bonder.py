@@ -4,14 +4,14 @@ from scripts.tiles.structures.structure import Structure, StructureIO
 from scripts.exceptions.CustomErrors import StructureManagementError
 
 class Bonder(Structure):
-    def __init__(self, io=StructureIO({(0, -1): None, (0, 1): None}, {(1, 0): None}), animation=None, rotation=0):
-        super().__init__("bonder", io=io, animation=animation, build_speed=10, build_difficulty=8, solid=True, rotation=rotation)
+    def __init__(self, io=StructureIO({(0, -1): None, (0, 1): None}, {(1, 0): None}), animation=None, rotation=0, ui=None):
+        super().__init__("bonder", io=io, animation=animation, build_speed=10, build_difficulty=8, solid=True, rotation=rotation, ui=ui)
         self.pos_item: Atom | Molecule | None = None
         self.neg_item: Atom | Molecule | None = None
         self.io.m_structure = self
 
     def copy(self):
-        return Bonder(self.io.copy(), self.animation, rotation=self.rotation)
+        return Bonder(self.io.copy(), self.animation, rotation=self.rotation, ui=self.ui)
 
     def add_item(self, item, input_direction) -> bool:
         if input_direction[0] + input_direction[1] <= -1:
@@ -35,7 +35,8 @@ class Bonder(Structure):
                     if self.io.outputs[output] is not None:
                         input_dir = (-output[0], -output[1])
                         assert self.pos_item is not None and self.neg_item is not None
-                        molecule = Molecule.combine(self.pos_item, self.neg_item)
+                        #print(self.ui)
+                        molecule = Molecule.combine(self.pos_item, self.neg_item, self.ui)
                         if molecule is not None:
                             #print(f"Successfully combined {self.pos_item.name} and {self.neg_item.name} into {molecule.name}")
                             if self.io.outputs[output].add_item(molecule, input_dir):
@@ -44,7 +45,7 @@ class Bonder(Structure):
                                 self.neg_item = None
                         else:
                             #Need to implement a way to deal with impossible combinations and let the player know
-                            raise UnImplementedMethod(f"Cannot combine {self.pos_item.name} and {self.neg_item.name} into a molecule")
+                            raise StructureManagementError(f"Cannot combine {self.pos_item.name} and {self.neg_item.name} into a molecule, this error is my fault I need to remedy this case")
                     else:
                         raise StructureManagementError("IO outputs is connected but output is None, likely not updated connection")
 

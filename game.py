@@ -8,6 +8,7 @@ pygame.display.set_caption("Chemisfactory")
 screen = pygame.display.set_mode((Constants.screen_width, Constants.screen_height))
 display = pygame.Surface((Constants.display_width, Constants.display_height))
 
+from scripts.tiles.molecule import Hydroxyl
 from scripts.tiles.structures.bonder import Bonder, SuperBonder
 from scripts.tiles.structures.belt import Belt, BeltLeft, BeltRight
 from scripts.tiles.structures.miner import Miner
@@ -48,10 +49,12 @@ class Game:
         self.ui.hotbar.items[(1, 0)].set_item(Belt((0, 0), Constants.tile_size, assets["Tiles"]["Structures"]["Belt"]), 61)
         self.ui.hotbar.items[(3, 0)].set_item(BeltRight((0, 0), Constants.tile_size, assets["Tiles"]["Structures"]["BeltRight"]), 5)
         self.ui.hotbar.items[(4, 0)].set_item(BeltLeft((0, 0), Constants.tile_size, assets["Tiles"]["Structures"]["BeltLeft"]), 7)
-        self.ui.hotbar.items[(7, 0)].set_item(Bonder(animation=assets["Tiles"]["Structures"]["Bonder"]), 4)
+        self.ui.hotbar.items[(2, 0)].set_item(Bonder(animation=assets["Tiles"]["Structures"]["Bonder"], ui=self.ui), 4)
         #self.ui.hotbar.items[(6, 0)].set_item(SuperBonder(animation=assets["Tiles"]["Structures"]["SuperBonder"]), 1)
 
         self.player = Player(self, (0, 0), (6, 6), (13, 16))
+
+        self.ui.create_new_info(Hydroxyl())
         
     def run(self):
         while True:
