@@ -18,7 +18,7 @@ def load_images(path):
         images.append(load_image(path + '/' + img_name))
     return images
 
-def load_tile_sheet(path, start_pose=(0, 0), area=(1, 1), flipped=False, remove=[], tile_size=16):
+def load_tile_sheet(path, start_pose=(0, 0), area=(1, 1), flipped=False, remove=[], tile_size=16) -> list[pygame.Surface]:
     sprite_sheet = load_image(path)
 
     tiles = []

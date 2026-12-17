@@ -70,9 +70,10 @@ assets = {
                     "7": load_image('UI/font/7.png'),
                     "8": load_image('UI/font/8.png'),
                     "9": load_image('UI/font/9.png'),
-                    "x": load_image('UI/font/x.png'),
-                    "y": load_image('UI/font/y.png'),
-                    "-": load_image('UI/font/-.png')
+                    "-": load_image('UI/font/-.png'),
+                    ",": load_image('UI/font/,.png'),
+                    "'": load_image("UI/font/'.png"),
+                    ".": load_image("UI/font/..png"),
                 },
                 "ProgressBar":{
                     "Mine": {

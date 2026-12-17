@@ -20,6 +20,7 @@ from scripts.tiles.tilemap import Tilemap
 from scripts.sprites import AnimationManager, load_image, load_images, Animation, load_tile_sheet
 from scripts.ui_elements.ui import UI
 from Assets import assets
+from scripts.ui_elements.text import Text
 
 class Game:
     def __init__(self):
@@ -42,6 +43,7 @@ class Game:
         self.input = Input(self.mouse)
 
         self.ui = UI(self, assets["UI"], self.input, Constants.inventory_tile_size)
+        Text.load_alphabet()
 
         self.animationManager = AnimationManager(assets)
 

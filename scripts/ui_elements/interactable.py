@@ -254,14 +254,20 @@ class Interactable(Window):
         return False
 
     def mouse_over_window(self, mouse_pose) -> bool:
+        
         if mouse_pose[0] > self.x - self.border and mouse_pose[0] < self.x + self.tile_size*self.size[0] + self.border:
             if mouse_pose[1] > self.y - self.top_border and mouse_pose[1] < self.y + self.tile_size*self.size[1] + self.border:
                 return True
         return False
     
     def mouse_over_exit(self, mouse_pose) -> bool:
-        if mouse_pose[0] > self.x + self.tile_size * (self.size[0] - 1) and mouse_pose[0] < self.x + self.tile_size * self.size[0]:
-            if mouse_pose[1] > self.y - self.top_border + self.border/2 and mouse_pose[1] < self.y - self.border/2:
+        if self.size[0] == 0:
+            x = self.x + self.border - self.tile_size * 2 + 4
+        else:
+            x = self.x + self.tile_size * (self.size[0] - 1)
+        y = self.y - self.top_border + 4
+        if mouse_pose[0] > x and mouse_pose[0] < x + self.tile_size:
+            if mouse_pose[1] > y and mouse_pose[1] < y + 10:
                 return True
         return False
     
@@ -288,7 +294,7 @@ class Interactable(Window):
 
     def render(self, surface):
         outline = pygame.Surface((self.size[0]*self.tile_size+self.border*2,
-                           self.size[1]*self.tile_size+self.border*(self.top_border//self.border+1)))
+                           self.size[1]*self.tile_size+self.top_border+self.border))
         outline.fill(self.border_color)
         surface.blit(outline, (self.x - self.border, self.y - self.top_border))
         if self.ui.manager.get_interactable() == self:
@@ -301,6 +307,8 @@ class Interactable(Window):
         if not selected_tile == (None, None):
             self.items[selected_tile].render(surface, (self.x, self.y))
         if self.exit:
-            surface.blit(self.assets["exit"],
-                        (self.x + self.tile_size * (0 if self.size[0] == 0 else (self.size[0] - 1)),
-                        self.y - self.top_border + self.border - 2))
+            if self.size[0] == 0:
+                x = self.x + self.border - self.tile_size * 2 + 4
+            else:
+                x = self.x + self.tile_size * (self.size[0] - 1)
+            surface.blit(self.assets["exit"], (x, self.y - self.top_border + 4))

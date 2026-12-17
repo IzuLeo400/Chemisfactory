@@ -41,7 +41,7 @@ class UI:
         self.assets = assets
         self.tile_size = tile_size
         self.debug = False
-        self.text = Text(assets["Font"])
+        self.text = Text()
         self.open_interactables = {}
         self.all_windows = {}
         self.render_order = []
@@ -141,4 +141,4 @@ class UI:
                 self.debug = not self.debug
 
     def create_new_info(self, molecule):
-        Infographic(molecule.name, self, self.text, pose=(16*16, 16*4), border=30, top_border=30, draggable=True, exit=True, is_open=True, border_color=((80, 100, 40)))
+        Infographic(molecule.name, molecule, self, self.text, pose=(16*16, 16*4), size=(300, 100), draggable=True, exit=True, is_open=True, border_color=((80, 100, 40)))

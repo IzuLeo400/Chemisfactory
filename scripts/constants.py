@@ -8,7 +8,7 @@ class Constants:
     inventory_width = 5
     inventory_height = 8
     inventory_border = 4
-    inventory_top_border = 12
+    inventory_top_border = 14
     letter_gap = 1
     letter_width = 4
     hotbar_width = 10
