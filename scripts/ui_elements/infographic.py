@@ -11,5 +11,8 @@ class Infographic(Interactable):
 
     def render(self, surface):
         super().render(surface)
-        self.text.render(self.id, surface, (self.x - self.border + 2, self.y - self.top_border + 2), size=2)
-        self.text.paragraph_render(self.molecule.description, surface, (self.x - self.border + 2, self.y - self.top_border + 2 + 14), self.border)
+        pos = (self.x - self.border + 2, self.y - self.top_border + 4)
+        self.text.render(f"{self.id}-{self.molecule.formula}", surface, pos, size=2, formula=True)
+        pos = (pos[0] + self.border * 2 - 48, pos[1] - 2)
+        self.molecule.render(surface, pos)
+        self.text.paragraph_render(self.molecule.description, surface, (self.x - self.border + 2, self.y - self.top_border + 20), self.border*2)

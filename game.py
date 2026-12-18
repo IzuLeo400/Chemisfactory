@@ -8,7 +8,7 @@ pygame.display.set_caption("Chemisfactory")
 screen = pygame.display.set_mode((Constants.screen_width, Constants.screen_height))
 display = pygame.Surface((Constants.display_width, Constants.display_height))
 
-from scripts.tiles.molecule import Hydroxyl
+from scripts.tiles.molecule import Hydroxyl, Water, Wustite
 from scripts.tiles.structures.bonder import Bonder, SuperBonder
 from scripts.tiles.structures.belt import Belt, BeltLeft, BeltRight
 from scripts.tiles.structures.miner import Miner
@@ -56,7 +56,7 @@ class Game:
 
         self.player = Player(self, (0, 0), (6, 6), (13, 16))
 
-        self.ui.create_new_info(Hydroxyl())
+        self.ui.create_new_info(Wustite())
         
     def run(self):
         while True:

@@ -49,7 +49,7 @@ class Molecule(Item):
 class Dihydrogen(Molecule):
     def __init__(self):
         super().__init__("Dihydrogen", "H2", item1=Hydrogen(), item2=Hydrogen(), animation=assets["Items"]["Molecules"]["Dihydrogen"], belt_img=assets["Items"]["Molecules"]["BeltDihydrogen"],
-                         description="a colorless, odorless, highly flammable diatomic gas. Comes with a warning label: Not to be used in Blimp!")
+                         description="a colorless, odorless, highly flammable diatomic gas. Comes with a warning label; Not to be used in Blimp!")
 
     def copy(self):
         return Dihydrogen()
@@ -65,7 +65,7 @@ class Dioxygen(Molecule):
 class Hydroxyl(Molecule):
     def __init__(self):
         super().__init__("Hydroxyl", "OH", item1=Hydrogen(), item2=Oxygen(), animation=assets["Items"]["Molecules"]["Hydroxyl"], belt_img=assets["Items"]["Molecules"]["BeltHydroxyl"],
-                         description="a RADICAL molecule, so rad it's highly reactive. also accepts gnarly or totally tubular", vocab=["radical"])
+                         description="a RADICAL molecule, so rad it's highly reactive. also accepts gnarly or totally tubular.", vocab=["radical"])
 
     def copy(self):
         return Hydroxyl()

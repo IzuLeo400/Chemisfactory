@@ -254,7 +254,6 @@ class Interactable(Window):
         return False
 
     def mouse_over_window(self, mouse_pose) -> bool:
-        
         if mouse_pose[0] > self.x - self.border and mouse_pose[0] < self.x + self.tile_size*self.size[0] + self.border:
             if mouse_pose[1] > self.y - self.top_border and mouse_pose[1] < self.y + self.tile_size*self.size[1] + self.border:
                 return True
@@ -266,7 +265,7 @@ class Interactable(Window):
         else:
             x = self.x + self.tile_size * (self.size[0] - 1)
         y = self.y - self.top_border + 4
-        if mouse_pose[0] > x and mouse_pose[0] < x + self.tile_size:
+        if mouse_pose[0] > x and mouse_pose[0] < x + 24:
             if mouse_pose[1] > y and mouse_pose[1] < y + 10:
                 return True
         return False
