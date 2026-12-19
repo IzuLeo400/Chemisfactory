@@ -150,7 +150,7 @@ class IronHydroxide(Molecule):
         return IronHydroxide()
 
 #Molecules organization: smaller molecules are first key, larger (or same size) molecules are second key, value is the molecule created by combining them
-Molecules = {"Hydrogen": {"Hydrogen": Dihydrogen(), "Oxygen": Hydroxyl(), "Iron": Hydridoiron()},
+Molecules = {"Hydrogen": {"Hydrogen": Dihydrogen(), "Oxygen": Hydroxyl(), "Iron": Hydridoiron(), "Hydroxyl":Water()},
             "Oxygen": {"Oxygen": Dioxygen(), "Iron": Wustite(), "Dihydrogen": Water(), "Water": HydrogenPeroxide()},
             "Iron": {"Dioxygen": FerrylIon(), "Hydroxyl": Monohydroxoiron()},
             "Dihydrogen": {"Dioxygen": HydrogenPeroxide()},

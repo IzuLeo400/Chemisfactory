@@ -1,6 +1,6 @@
 class Constants:
-    screen_height = 1280-360
-    screen_width = 1980-180
+    screen_height = 1280-480
+    screen_width = 1980-720
     display_height = screen_height//2
     display_width = screen_width//2
     tile_size = 16
