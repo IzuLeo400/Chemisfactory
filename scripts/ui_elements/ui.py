@@ -1,4 +1,6 @@
 from scripts.exceptions.CustomErrors import InventoryItemManagementError
+from scripts.tiles.molecule import Hydroxyl, Water
+from scripts.ui_elements.catalog import Catalog
 from scripts.ui_elements.infographic import Infographic
 from scripts.ui_elements.inputs import Input
 from scripts.ui_elements.interactable import Interactable
@@ -57,6 +59,8 @@ class UI:
         
         self.cursor = Cursor(self, self.input.mouse, assets["Cursor"], Constants.tile_size)
 
+        self.molecule_catalog = Catalog()
+
         self.manager = Manager()
         
     def update(self, offset=(0, 0)):
@@ -97,6 +101,7 @@ class UI:
         if self.debug:
             pose = self.cursor.pose()
             self.text.box_render(f"x{pose[0]}y{pose[1]}", surface, (2,2))
+        self.molecule_catalog.render(surface)
 
     def render_cursor(self, surface, offset=(0, 0)):
         self.cursor.render(surface, offset)  
@@ -141,4 +146,6 @@ class UI:
                 self.debug = not self.debug
 
     def create_new_info(self, molecule):
-        Infographic(molecule.name, molecule, self, self.text, pose=(16*16, 16*4), size=(200, 100), draggable=True, exit=True, is_open=True, border_color=((80, 100, 40)))
+        x = 200
+        Infographic(molecule.name, molecule, self, self.text, pose=(16*16, 16*4), size=(x, self.text.paragraph_render(molecule.description, x) * 8 + 20), draggable=True, exit=True, is_open=True, border_color=molecule.color)
+        self.molecule_catalog.items.append(molecule)

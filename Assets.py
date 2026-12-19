@@ -15,6 +15,7 @@ assets = {
                     "BeltLeft": Animation(load_tile_sheet('Tiles/Buldings/BeltLeft.png', area=(1, 4), tile_size=16), img_dur=7),
                     "Bonder": Animation(load_tile_sheet('Tiles/Buldings/Bonder.png')),
                     "SuperBonder": Animation(load_tile_sheet('Tiles/Buldings/SuperBonder.png')),
+                    "BrokenBonder": Animation(load_tile_sheet('Tiles/Buldings/BrokenBonder.png')),
                 },
             },
             "Player": {

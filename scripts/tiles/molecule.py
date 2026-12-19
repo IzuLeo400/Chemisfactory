@@ -22,13 +22,14 @@ class Iron(Atom):
 class Molecule(Item):
     created_molecules = []
 
-    def __init__(self, name: str, formula: str, item1: Atom | Molecule | None=None, item2: Atom | Molecule | None=None, size=16, animation=None, belt_img=None, description:str="", vocab:list[str]=[]):
+    def __init__(self, name: str, formula: str, item1: Atom | Molecule | None=None, item2: Atom | Molecule | None=None, size=16, animation=None, belt_img=None, description:str="", vocab:list[str]=[], color=((80, 100, 40))):
         super().__init__(name, size=size, animation=animation, belt_img=belt_img)
         self.formula = formula
         self.item1 = item1
         self.item2 = item2
         self.description = description
         self.vocab = vocab
+        self.color = color
 
     @staticmethod
     def combine(item1: Atom | Molecule, item2: Atom | Molecule, ui) -> Molecule | None:
@@ -65,7 +66,7 @@ class Dioxygen(Molecule):
 class Hydroxyl(Molecule):
     def __init__(self):
         super().__init__("Hydroxyl", "OH", item1=Hydrogen(), item2=Oxygen(), animation=assets["Items"]["Molecules"]["Hydroxyl"], belt_img=assets["Items"]["Molecules"]["BeltHydroxyl"],
-                         description="a RADICAL molecule, so rad it's highly reactive. also accepts gnarly or totally tubular.", vocab=["radical"])
+                         description="a RADICAL molecule, so rad it's highly reactive. also accepts gnarly or totally tubular.", vocab=["radical"], color=((100, 50, 100)))
 
     def copy(self):
         return Hydroxyl()
@@ -73,7 +74,7 @@ class Hydroxyl(Molecule):
 class Hydridoiron(Molecule):
     def __init__(self):
         super().__init__("Hydridoiron", "FeH", item1=Hydrogen(), item2=Iron(), animation=assets["Items"]["Molecules"]["Hydridoiron"], belt_img=assets["Items"]["Molecules"]["BeltHydridoiron"],
-                         description="a molecule so unstable it tends to AUTOPOLYMERIZE, only found in the atmosphere of stars. also called iron hydride but hydridoiron is so much more fun to say", vocab=["autopolymerize", "polymer"])
+                         description="a molecule so unstable it tends to AUTOPOLYMERIZE, only found in the atmosphere of stars. also called iron hydride but hydridoiron is so much more fun to say", vocab=["autopolymerize", "polymer"], color=((0, 80, 80)))
 
     def copy(self):
         return Hydridoiron()
@@ -81,7 +82,7 @@ class Hydridoiron(Molecule):
 class Wustite(Molecule):
     def __init__(self):
         super().__init__("Wustite", "FeO", item1=Oxygen(), item2=Iron(), animation=assets["Items"]["Molecules"]["Wustite"], belt_img=assets["Items"]["Molecules"]["BeltWustite"],
-                         description="mineral with a cubic rock-salt crystal structure that forms in oxygen-poor environments, and its crystal lattice is naturally missing some iron atoms, so it turns up in meteorites and trapped inside deep-Earth diamonds")
+                         description="mineral with a cubic rock-salt crystal structure that forms in oxygen-poor environments, and its crystal lattice is naturally missing some iron atoms, so it turns up in meteorites and trapped inside deep-Earth diamonds", color=((110, 90, 40)))
 
     def copy(self):
         return Wustite()
@@ -89,7 +90,7 @@ class Wustite(Molecule):
 class Water(Molecule):
     def __init__(self):
         super().__init__("Water", "H2O", item1=Dihydrogen(), item2=Oxygen(), animation=assets["Items"]["Molecules"]["Water"], belt_img=assets["Items"]["Molecules"]["BeltWater"],
-                         description="a tasteless, odorless liquid essential for all known forms of life that covers about 71% of the earth's surface, EDIBLE", vocab=["edible"])
+                         description="a tasteless, odorless liquid essential for all known forms of life that covers about 71% of the earth's surface, EDIBLE", vocab=["edible"], color=((40, 40, 80)))
 
     def copy(self):
         return Water()
