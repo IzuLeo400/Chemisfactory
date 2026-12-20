@@ -106,7 +106,7 @@ class HydrogenPeroxide(Molecule):
 class FerrylIon(Molecule):
     def __init__(self):
         super().__init__("Ferryl Ion", "FeO2+", item1=Dioxygen(), item2=Iron(), animation=assets["Items"]["Molecules"]["FerrylIon"], belt_img=assets["Items"]["Molecules"]["BeltFerrylIon"],
-                         description="a powerful, highly reactive oxoiron IV that is a key in many biological enzymatic reactions", color=((90, 40, 100)))
+                         description="a powerful, highly reactive oxoiron(IV) that is a key in many biological enzymatic reactions", color=((90, 40, 100)))
 
     def copy(self):
         return FerrylIon()
