@@ -3,22 +3,46 @@
 import pygame
 
 from scripts.constants import Constants
+from scripts.ui_elements.infographic import Infographic
+from scripts.ui_elements.mouse import Mouse
 
 
 class Catalog():
-    def __init__(self, items=[]):
-        self.items = items
+    y = 20
+    x = 20
+    def __init__(self, items=[], ui=None):
+        self.items: list[Infographic] = items
+        self.ui = ui
 
     def render(self, surface:pygame.Surface):
         for idx in range(len(self.items)):
-            y = 20
-            x = 20
-            tab = pygame.Surface((50, y))
-            rect = pygame.Surface((x, y))
-            rect.fill(self.items[idx].color)
+            tab = pygame.Surface((50, Catalog.y))
+            rect = pygame.Surface((Catalog.x, Catalog.y))
+            rect.fill(self.items[idx].molecule.color)
             tab.blit(rect)
-            pygame.draw.circle(tab, self.items[idx].color, (x, y/2), y/2)
-            pos = (0, y*idx + Constants.screen_height/4 - y*len(self.items)/2)
+            pygame.draw.circle(tab, self.items[idx].molecule.color, (Catalog.x, Catalog.y/2), Catalog.y/2)
+            pos = (0, Catalog.y*idx + Constants.screen_height/4 - Catalog.y*len(self.items)/2)
             tab.set_colorkey((0, 0, 0))
             surface.blit(tab, pos)
-            self.items[idx].render(surface, (pos[0] + 10, pos[1] + 2))
+            self.items[idx].molecule.render(surface, (pos[0] + 10, pos[1] + 2))
+
+    def update(self, mouse: Mouse):
+        mouse_pose = mouse.get_pose()
+        mouse_pose = (mouse_pose[0]//2, mouse_pose[1]//2)
+        if mouse.left_click():
+            for idx in range(len(self.items)):
+                pos = (0, Catalog.y*idx + Constants.screen_height/4 - Catalog.y*len(self.items)/2)
+                if mouse_pose[0] > pos[0] and mouse_pose[0] < pos[0] + Catalog.x + Catalog.y/2:
+                    if mouse_pose[1] > pos[1] and mouse_pose[1] < pos[1] + Catalog.y:
+                        self.ui.create_new_info(self.items[idx].molecule)
+
+    def background_update(self):
+        pass
+
+    def mouse_over_window(self, mouse_pose):
+        for idx in range(len(self.items)):
+            pos = (0, Catalog.y*idx + Constants.screen_height/4 - Catalog.y*len(self.items)/2)
+            if mouse_pose > pos[0] and mouse_pose < pos[0] + Catalog.x + Catalog.y/2:
+                return True
+        return False
+            

@@ -1,3 +1,5 @@
+from random import Random, random
+
 from scripts.exceptions.CustomErrors import InventoryItemManagementError
 from scripts.tiles.molecule import Hydroxyl, Water
 from scripts.ui_elements.catalog import Catalog
@@ -44,9 +46,10 @@ class UI:
         self.tile_size = tile_size
         self.debug = False
         self.text = Text()
-        self.open_interactables = {}
-        self.all_windows = {}
-        self.render_order = []
+        self.molecule_catalog = Catalog(ui=self)
+        self.open_interactables = {"molecule_catalog": self.molecule_catalog}
+        self.all_windows = {"molecule_catalog": self.molecule_catalog}
+        self.render_order = ["molecule_catalog"]
 
         self.hotbar = Hotbar("hotbar", self, assets["Inventory"], self.text, tile_size, 
                              ( Constants.screen_width/4 - self.tile_size*Constants.hotbar_width/2, Constants.screen_height/2 - self.tile_size*2), 
@@ -59,7 +62,6 @@ class UI:
         
         self.cursor = Cursor(self, self.input.mouse, assets["Cursor"], Constants.tile_size)
 
-        self.molecule_catalog = Catalog()
 
         self.manager = Manager()
         
@@ -101,7 +103,6 @@ class UI:
         if self.debug:
             pose = self.cursor.pose()
             self.text.box_render(f"x{pose[0]}y{pose[1]}", surface, (2,2))
-        self.molecule_catalog.render(surface)
 
     def render_cursor(self, surface, offset=(0, 0)):
         self.cursor.render(surface, offset)  
@@ -146,6 +147,10 @@ class UI:
                 self.debug = not self.debug
 
     def create_new_info(self, molecule):
-        x = 200
-        Infographic(molecule.name, molecule, self, self.text, pose=(16*16, 16*4), size=(x, self.text.paragraph_render(molecule.description, x) * 8 + 20), draggable=True, exit=True, is_open=True, border_color=molecule.color)
-        self.molecule_catalog.items.append(molecule)
+        for info in self.molecule_catalog.items:
+            if molecule == info.molecule:
+                info.open()
+                return
+        x = 275
+        pose = (Constants.screen_width/2 - x + (int)(random() * 50), 25 - (int)(random() * 50))
+        self.molecule_catalog.items.append(Infographic(molecule.name, molecule, self, self.text, pose=pose, size=(x, self.text.paragraph_render(molecule.description, x) * 8 + 20), draggable=True, exit=True, is_open=True, border_color=molecule.color))

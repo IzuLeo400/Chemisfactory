@@ -58,7 +58,7 @@ class Dihydrogen(Molecule):
 class Dioxygen(Molecule):
     def __init__(self):
         super().__init__("Dioxygen", "O2", item1=Oxygen(), item2=Oxygen(), animation=assets["Items"]["Molecules"]["Dioxygen"], belt_img=assets["Items"]["Molecules"]["BeltDioxygen"],
-                         description="a colorless, odorless diatomic gas made of two bonded oxygen atoms that makes up about 21% of the earth's atmosphere")
+                         description="a colorless, odorless diatomic gas made of two bonded oxygen atoms that makes up about 21% of the earth's atmosphere", color=((100, 180, 220)))
 
     def copy(self):
         return Dioxygen()
@@ -98,7 +98,7 @@ class Water(Molecule):
 class HydrogenPeroxide(Molecule):
     def __init__(self):
         super().__init__("Hydrogen Peroxide", "H2O2", item1=Oxygen(), item2=Water(), animation=assets["Items"]["Molecules"]["HydrogenPeroxide"], belt_img=assets["Items"]["Molecules"]["BeltHydrogenPeroxide"],
-                         description="stick an extra oxygen atom onto water and now it kills everything, used in bleach and disinfectants")
+                         description="stick an extra oxygen atom onto water and now it kills everything, used in bleach and disinfectants", color=((50, 50, 170)))
 
     def copy(self):
         return HydrogenPeroxide()
