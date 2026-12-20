@@ -106,7 +106,7 @@ class HydrogenPeroxide(Molecule):
 class FerrylIon(Molecule):
     def __init__(self):
         super().__init__("Ferryl Ion", "FeO2+", item1=Dioxygen(), item2=Iron(), animation=assets["Items"]["Molecules"]["FerrylIon"], belt_img=assets["Items"]["Molecules"]["BeltFerrylIon"],
-                         description="a powerful, highly reactive oxoiron(IV) that is a key in many biological enzymatic reactions")
+                         description="a powerful, highly reactive oxoiron IV that is a key in many biological enzymatic reactions", color=((90, 40, 100)))
 
     def copy(self):
         return FerrylIon()
@@ -155,7 +155,7 @@ Molecules = {"Hydrogen": {"Hydrogen": Dihydrogen(), "Oxygen": Hydroxyl(), "Iron"
             "Oxygen": {"Oxygen": Dioxygen(), "Iron": Wustite(), "Dihydrogen": Water(), "Water": HydrogenPeroxide()},
             "Iron": {"Dioxygen": FerrylIon(), "Hydroxyl": Monohydroxoiron()},
             "Dihydrogen": {"Dioxygen": HydrogenPeroxide()},
-            "Wustite": {"FerrylIon": Hematite(), "Hematite": Magnetite(), "Hydroxyl": IronOxyhydroxide()},
+            "Wustite": {"Oxygen": FerrylIon, "FerrylIon": Hematite(), "Hematite": Magnetite(), "Hydroxyl": IronOxyhydroxide()},
             "Hydroxyl": {"Monohydroxoiron": IronHydroxide()}}
 
 Vocab = {"radical": "a molecule with an unpaired electron, making it highly reactive",

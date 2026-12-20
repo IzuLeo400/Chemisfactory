@@ -56,7 +56,7 @@ class Game:
 
         self.player = Player(self, (0, 0), (6, 6), (13, 16))
 
-        self.ui.create_new_info(HydrogenPeroxide())
+        self.ui.create_new_info(FerrylIon())
         
     def run(self):
         while True:
