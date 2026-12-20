@@ -1,8 +1,10 @@
 from scripts.constants import Constants
 from scripts.entities.action import Action
+from scripts.entities.player import Player
 from scripts.entities.player_actions.progress_action import ProgressAction
 from scripts.tiles.item import Item
 from scripts.tiles.structures.structure import Structure
+from scripts.ui_elements.ui import UI
 from scripts.ui_elements.uninteractable import unInteractable
 from scripts.tiles.sources import Source
 
@@ -13,10 +15,10 @@ class Deconstruct(ProgressAction):
     :param player: the player preforming the action
     :param ui: The UI class for the whole game to make and destroy the ui elements accompanying the building
     """
-    def __init__(self, player, ui):
+    def __init__(self, player: Player, ui: UI):
         super().__init__(player, "Deconstruct", ui)
     
-    def set_action_item(self, structure):
+    def set_action_item(self, structure=None):
         tilemap = self.m_entity.tilemap.tilemap
         if self.location in tilemap:
             tile = tilemap[self.location]

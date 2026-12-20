@@ -34,7 +34,10 @@ class Catalog():
                 pos = (0, Catalog.y*idx + Constants.screen_height/4 - Catalog.y*len(self.items)/2)
                 if mouse_pose[0] > pos[0] and mouse_pose[0] < pos[0] + Catalog.x + Catalog.y/2:
                     if mouse_pose[1] > pos[1] and mouse_pose[1] < pos[1] + Catalog.y:
-                        self.ui.create_new_info(self.items[idx].molecule)
+                        if self.items[idx].is_open:
+                            self.items[idx].close()
+                        else: 
+                            self.items[idx].open()
 
     def background_update(self):
         pass
@@ -42,7 +45,8 @@ class Catalog():
     def mouse_over_window(self, mouse_pose):
         for idx in range(len(self.items)):
             pos = (0, Catalog.y*idx + Constants.screen_height/4 - Catalog.y*len(self.items)/2)
-            if mouse_pose > pos[0] and mouse_pose < pos[0] + Catalog.x + Catalog.y/2:
-                return True
+            if mouse_pose[0] > pos[0] and mouse_pose[0] < pos[0] + Catalog.x + Catalog.y/2:
+                if mouse_pose[1] > pos[1] and mouse_pose[1] < pos[1] + Catalog.y:
+                    return True
         return False
             

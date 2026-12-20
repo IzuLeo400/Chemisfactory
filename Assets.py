@@ -77,6 +77,9 @@ assets = {
                     ".": load_image("UI/font/symbols/..png"),
                     "%": load_image("UI/font/symbols/%.png"),
                     ";": load_image("UI/font/symbols/;.png"),
+                    "(": load_image("UI/font/symbols/(.png"),
+                    ")": load_image("UI/font/symbols/).png"),
+                    "+": load_image("UI/font/symbols/+.png"),
                 },
                 "ProgressBar":{
                     "Mine": {

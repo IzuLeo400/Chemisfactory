@@ -1,8 +1,10 @@
 from scripts.constants import Constants
 from scripts.entities.action import Action
+from scripts.entities.player import Player
 from scripts.tiles.item import Item
 from scripts.tiles.sources import Source
 from scripts.tiles.structures.structure import Structure
+from scripts.ui_elements.ui import UI
 from scripts.ui_elements.uninteractable import unInteractable
 from scripts.ui_elements.window import Window
 
@@ -18,7 +20,7 @@ class ProgressAction(Action):
     (one square per speed/60 frames, so speed of 1 is 1 square per second)
     :param difficulty: -- int -- default = 5 -- the amount of squares needed to be filled up to complete the action (size of progress bar)
     '''
-    def __init__(self, player, name, ui, speed=1, difficulty=5):
+    def __init__(self, player: Player, name: str, ui: UI, speed=1, difficulty=5):
         super().__init__(player, name, self.start, self.update, self.end)
         self.ui = ui
         self.progressBar = None
@@ -28,7 +30,7 @@ class ProgressAction(Action):
         self.structure: Structure | None = None
         self.location: tuple[int, int] | None = None
 
-    def set_location(self, location):
+    def set_location(self, location: tuple[int, int]):
         '''
         sets the location of the action
 
@@ -43,7 +45,7 @@ class ProgressAction(Action):
         self.source = None
         return False
 
-    def set_action_item(self, structure) -> bool:
+    def set_action_item(self, structure: Structure) -> bool:
         '''
         sets the item being used or interacted with in the action \n
         the super method returns True no matter what so you don't have to override it if not necessary
@@ -86,7 +88,7 @@ class ProgressAction(Action):
             return self.end(True)
         
 
-    def end(self, interrupted) -> bool:
+    def end(self, interrupted: bool) -> bool:
         '''
         Called at the end the action, whether successful or not
 
