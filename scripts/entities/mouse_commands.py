@@ -12,6 +12,7 @@ def source_click(self, action) -> bool:
                 if (action == "Build" and (self.ui.manager.get_selected_item().__class__ != Miner) or (self.hover_tile.mining and action != "Deconstruct")) or (action == "Deconstruct" and not self.hover_tile.mining):
                     #Attempting to build a structure that is not a miner on a source || Attempting to build a miner on a source that is already being mined || Attempting to deconstruct a source that is not being mined
                     return False
+                self.action_trigger = action
 
                 #Have the playe look at the source to increase realism
                 offset = (self.pos[0] - self.hover_tile.pos[0] * Constants.tile_size - 5, self.pos[1] - self.hover_tile.pos[1] * Constants.tile_size - 5)
@@ -26,13 +27,9 @@ def source_click(self, action) -> bool:
                     else:
                         self.direction = "s"
                         
-                if not self.entity_actions[action].set_location(self.hover_pose):
-                    pass
-                    #print("couldent set location")
-                if not self.entity_actions[action].set_action_item(self.ui.manager.get_selected_item()):
-                    pass
-                    #print("coudent set item")
-                #print(f"Starting {action} action of {self.ui.manager.get_selected_item()} on {self.hover_tile} at {self.hover_pose}")
+                self.entity_actions[action].set_location(self.hover_pose)
+                self.entity_actions[action].set_action_item(self.ui.manager.get_selected_item())
+                #print(f"Starting {action} action on {self.hover_tile} at {self.hover_pose}")
                 return True
         else:
             #Out of range to build or mine
@@ -44,7 +41,7 @@ def off_source_build(self) -> bool:
     if item == None:
         return False
     if not Tile.in_range_static(self.hover_pose, self.center_pose(), depth=2) or (item.solid and Tile.in_range_static(self.hover_pose, self.center_pose(), depth=1)):
-        #Out of range to build
+        #Out of range to build or building a solid underneath
         return False
     if item.__class__ == Miner:
         #Player is trying to build a miner off a source
