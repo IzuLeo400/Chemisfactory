@@ -29,7 +29,7 @@ class Bonder(Structure):
     def update(self):
         #print("update bonder")
         if not self.stopped and self.pos_item != None and self.neg_item != None:
-            #print("has items: ", self.pos_item.name, self.neg_item.name)
+            #print("has items: ", self.pos_item, self.neg_item)
             super().update()
             #print("done: ", self.done, "connected: ", self.io.connected)
             if self.io.connected and self.done:

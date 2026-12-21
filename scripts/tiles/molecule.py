@@ -4,20 +4,36 @@ from scripts.tiles.item import Item
 from Assets import assets
 
 class Atom(Item):
-    def __init__(self, name, pos=(None, None), size=16, animation=None, belt_img=None):
-        super().__init__(name, pos, size=size, animation=animation, belt_img=belt_img)
+    def __init__(self, name, pos=(None, None), size=16, animation=None, belt_img=None, description:str="", vocab:list[str]=[], color=((80, 100, 40)), formula:str=""):
+        super().__init__(name, size=size, animation=animation, belt_img=belt_img)
+        self.description = description
+        self.formula = formula
+        self.vocab = vocab
+        self.color = color
 
 class Hydrogen(Atom):
     def __init__(self, pos=(None, None), size=16):
-        super().__init__("Hydrogen", pos=pos, size=size, animation=assets["Items"]["Atoms"]["Hydrogen"], belt_img=assets["Items"]["Atoms"]["BeltHydrogen"])
+        super().__init__("Hydrogen", pos=pos, size=size, animation=assets["Items"]["Atoms"]["Hydrogen"], belt_img=assets["Items"]["Atoms"]["BeltHydrogen"],
+                         description="Hydrogen is the lightest and simplest chemical element, consisting of just one proton and one electron. It is also the most abundant substance in the universe, making up roughly 75% of all normal matter and serving as the primary fuel for stars like our sun.", formula="H")
+
+    def copy(self):
+        return Hydrogen()
 
 class Oxygen(Atom):
     def __init__(self, pos=(None, None), size=16):
-        super().__init__("Oxygen", pos=pos, size=size, animation=assets["Items"]["Atoms"]["Oxygen"], belt_img=assets["Items"]["Atoms"]["BeltOxygen"])
+        super().__init__("Oxygen", pos=pos, size=size, animation=assets["Items"]["Atoms"]["Oxygen"], belt_img=assets["Items"]["Atoms"]["BeltOxygen"],
+                         description="Oxygen is a highly reactive nonmetal gas that is essential for the respiration of almost all living organisms on Earth. Interestingly, liquid and solid oxygen are actually a pale blue color, even though the gas itself is completely invisible to the human eye.", formula="O")
+
+    def copy(self):
+        return Oxygen()
 
 class Iron(Atom):
     def __init__(self, pos=(None, None), size=16):
-        super().__init__("Iron", pos=pos, size=size, animation=assets["Items"]["Atoms"]["Iron"], belt_img=assets["Items"]["Atoms"]["BeltIron"])
+        super().__init__("Iron", pos=pos, size=size, animation=assets["Items"]["Atoms"]["Iron"], belt_img=assets["Items"]["Atoms"]["BeltIron"],
+                         description="Iron is a strong, lustrous metal that is the most widely used of all metals, primarily to make steel for construction and manufacturing. It is also the heaviest element produced by normal nuclear fusion inside massive stars, meaning all the iron in your blood was forged in the hearts of dying stars.", formula="Fe")
+
+    def copy(self):
+        return Iron()
 
 class Molecule(Item):
     created_molecules = []
@@ -39,13 +55,17 @@ class Molecule(Item):
             molecule = Molecules[item2.name][item1.name]
         else:
             return None
-        #print(molecule.name, Molecule.created_molecules, ui)
+        Molecule.create_info(item1, ui)
+        Molecule.create_info(item2, ui)
+        Molecule.create_info(molecule, ui)
+        return molecule
+
+    @staticmethod
+    def create_info(molecule, ui):
         if not molecule.name in Molecule.created_molecules:
             Molecule.created_molecules.append(molecule.name)
             if ui != None:
                 ui.create_new_info(molecule)
-            
-        return molecule
 
 class Dihydrogen(Molecule):
     def __init__(self):
@@ -156,7 +176,7 @@ Molecules = {"Hydrogen": {"Hydrogen": Dihydrogen(), "Oxygen": Hydroxyl(), "Iron"
             "Iron": {"Dioxygen": FerrylIon(), "Hydroxyl": Monohydroxoiron()},
             "Dihydrogen": {"Dioxygen": HydrogenPeroxide()},
             "Wustite": {"Oxygen": FerrylIon, "FerrylIon": Hematite(), "Hematite": Magnetite(), "Hydroxyl": IronOxyhydroxide()},
-            "Hydroxyl": {"Monohydroxoiron": IronHydroxide()}}
+            "Hydroxyl": {"Monohydroxoiron": IronHydroxide(), "Hydroxyl": HydrogenPeroxide}}
 
 Vocab = {"radical": "a molecule with an unpaired electron, making it highly reactive",
          "autopolymerize": "a molecule that spontaneously reacts with itself to form a POLYMER",

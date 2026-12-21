@@ -5,6 +5,7 @@ import math
 
 from scripts.exceptions.CustomErrors import StructureManagementError
 from scripts.tiles.item import Item
+from scripts.tiles.molecule import Atom, Molecule
 from scripts.tiles.structures.structure import Structure, StructureIO
 
 class BeltBase(Structure):
@@ -33,7 +34,7 @@ class BeltBase(Structure):
 class Belt(BeltBase):
     def __init__(self, pos, size, animation, rotation=0):
         super().__init__("belt", pos, StructureIO({(-1, 0): None}, {(1, 0): None}, self), size, animation, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation)
-        self.item: Item | None = None
+        self.item: Atom | Molecule | Item | None = None
         self.name = "belt"
 
     def copy(self):
@@ -49,8 +50,8 @@ class Belt(BeltBase):
 class BeltRight(BeltBase):
     def __init__(self, pos, size, animation, rotation=0):
             super().__init__("belt_right", pos, StructureIO({(-1, 0): None}, {(0, 1): None}, self), size, animation, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation)
-            self.item: Item | None = None
-    
+            self.item: Atom | Molecule | Item | None = None
+
     def copy(self):
         return BeltRight(self.pos, self.size, self.animation, rotation=self.rotation)
     
@@ -71,7 +72,8 @@ class BeltRight(BeltBase):
 class BeltLeft(BeltBase):
     def __init__(self, pos, size, animation, rotation=0):
             super().__init__("belt_left", pos, StructureIO({(-1, 0): None}, {(0, -1): None}, self), size, animation, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation)
-            self.item: Item | None = None
+            self.item: Atom | Molecule | Item | None = None
+
     
     def copy(self):
         return BeltLeft(self.pos, self.size, self.animation, rotation=self.rotation)
