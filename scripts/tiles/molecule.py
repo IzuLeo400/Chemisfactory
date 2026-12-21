@@ -14,7 +14,7 @@ class Atom(Item):
 class Hydrogen(Atom):
     def __init__(self, pos=(None, None), size=16):
         super().__init__("Hydrogen", pos=pos, size=size, animation=assets["Items"]["Atoms"]["Hydrogen"], belt_img=assets["Items"]["Atoms"]["BeltHydrogen"],
-                         description="Hydrogen is the lightest and simplest chemical element, consisting of just one proton and one electron. It is also the most abundant substance in the universe, making up roughly 75% of all normal matter and serving as the primary fuel for stars like our sun.", formula="H")
+                         description="Hydrogen is the lightest and simplest chemical element, consisting of just one proton and one electron. It is also the most abundant substance in the universe, making up roughly 75% of all normal matter and serving as the primary fuel for stars like our sun.", formula="H", color=((120, 170, 190)))
 
     def copy(self):
         return Hydrogen()
@@ -22,7 +22,7 @@ class Hydrogen(Atom):
 class Oxygen(Atom):
     def __init__(self, pos=(None, None), size=16):
         super().__init__("Oxygen", pos=pos, size=size, animation=assets["Items"]["Atoms"]["Oxygen"], belt_img=assets["Items"]["Atoms"]["BeltOxygen"],
-                         description="Oxygen is a highly reactive nonmetal gas that is essential for the respiration of almost all living organisms on Earth. Interestingly, liquid and solid oxygen are actually a pale blue color, even though the gas itself is completely invisible to the human eye.", formula="O")
+                         description="Oxygen is a highly reactive nonmetal gas that is essential for the respiration of almost all living organisms on Earth. Interestingly, liquid and solid oxygen are actually a pale blue color, even though the gas itself is completely invisible to the human eye.", formula="O", color=((200, 150, 200)))
 
     def copy(self):
         return Oxygen()

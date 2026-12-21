@@ -27,6 +27,7 @@ class Text:
     def paragraph_render(self, text:str, size, surface :pygame.Surface | None = None, pose: tuple[int, int] = (0, 0)):
         lines = []
         self.paragraph_recursion(text, lines, size)
+        count = 0
         for idx in range(0, len(lines)):
             if surface != None:
                 self.render(lines[idx], surface, (pose[0], pose[1] + (7 + self.letter_gap) * idx))
