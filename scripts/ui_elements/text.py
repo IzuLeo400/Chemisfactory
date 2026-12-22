@@ -5,10 +5,10 @@ from Assets import assets
 from scripts.sprites import load_image, load_tile_sheet
 
 #default letter width = 4px, letter height always 6px
-irregular_letters = {"1":3, "7":5, "-":3, "I":3, "M": 5, "Q":5, "T":5, "W":7, "X":3, "Y":5, "R": 5, ",":3, "'":3, ".":3, "%":7, ";":3, "i":1, "j":2, "l":2, "m":5, "q":5, "s":3, "t":3, "w":7, "x":3, "y":5, "(": 2, ")": 2, "+": 3}
+irregular_letters = {"1":3, "7":5, "-":3, "I":3, "M": 5, "Q":5, "T":5, "W":7, "X":3, "Y":5, "R": 5, ",":3, "'":3, ".":3, "%":7, ";":3, "i":1, "j":2, "l":2, "m":5, "q":5, "s":3, "t":3, "w":7, "x":3, "y":5, "(": 2, ")": 2, "+": 3, "—":5}
 
 class Text:
-    letters: dict[str, pygame.Surface | None] = {"0":None, "1":None, "2":None, "3":None, "4":None, "5":None, "6":None, "7":None, "8":None, "9":None, "-":None, ",": None, "'": None, ".":None, "%":None, ";":None, "(": None, ")": None, "+": None}
+    letters: dict[str, pygame.Surface | None] = {"0":None, "1":None, "2":None, "3":None, "4":None, "5":None, "6":None, "7":None, "8":None, "9":None, "-":None, ",": None, "'": None, ".":None, "%":None, ";":None, "(": None, ")": None, "+": None, "—":None}
 
     def __init__(self):
         self.letter_gap = Constants.letter_gap

@@ -10,7 +10,7 @@ display = pygame.Surface((Constants.display_width, Constants.display_height))
 
 from scripts.tiles.molecule import *
 from scripts.tiles.structures.bonder import Bonder
-from scripts.tiles.structures.belt import Belt, BeltTurn
+from scripts.tiles.structures.belt import Belt, BeltSplitter, BeltTurn
 from scripts.tiles.structures.miner import Miner
 from scripts.tiles.item import Item
 from scripts.ui_elements.inputs import Input
@@ -50,6 +50,7 @@ class Game:
         self.ui.hotbar.items[(0, 0)].set_item(Miner((0, 0), Constants.tile_size, assets["Tiles"]["Structures"]["Miner"]), 9)
         self.ui.hotbar.items[(1, 0)].set_item(Belt((0, 0), Constants.tile_size, assets["Tiles"]["Structures"]["Belt"]), 61)
         self.ui.hotbar.items[(4, 0)].set_item(BeltTurn((0, 0), Constants.tile_size, assets["Tiles"]["Structures"]["BeltLeft"]), 7)
+        self.ui.hotbar.items[(3, 0)].set_item(BeltSplitter((0,0), assets["Tiles"]["Structures"]["BeltSplitter"]), 5)
         self.ui.hotbar.items[(2, 0)].set_item(Bonder(animation=assets["Tiles"]["Structures"]["Bonder"], ui=self.ui), 4)
         #self.ui.hotbar.items[(6, 0)].set_item(SuperBonder(animation=assets["Tiles"]["Structures"]["SuperBonder"]), 1)
 

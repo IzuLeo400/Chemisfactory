@@ -9,13 +9,13 @@ assets = {
                     "IronSource": Animation(load_tile_sheet('Tiles/Sources/IronSource.png')),
                 },
                 "Structures": {
-                    "Miner": Animation(load_tile_sheet('Tiles/Buldings/Miner.png')),
-                    "Belt": Animation(load_tile_sheet('Tiles/Buldings/Belt.png', area=(1, 4), tile_size=16), img_dur=7),
-                    "BeltRight": Animation(load_tile_sheet('Tiles/Buldings/BeltRight.png', area=(1, 4), tile_size=16), img_dur=7),
-                    "BeltLeft": Animation(load_tile_sheet('Tiles/Buldings/BeltLeft.png', area=(1, 4), tile_size=16), img_dur=7),
-                    "Bonder": Animation(load_tile_sheet('Tiles/Buldings/Bonder.png')),
-                    "SuperBonder": Animation(load_tile_sheet('Tiles/Buldings/SuperBonder.png')),
-                    "BrokenBonder": Animation(load_tile_sheet('Tiles/Buldings/BrokenBonder.png')),
+                    "Miner": Animation(load_tile_sheet('Tiles/Structures/Miner.png')),
+                    "Belt": Animation(load_tile_sheet('Tiles/Structures/Belt.png', area=(1, 4), tile_size=16), img_dur=7),
+                    "BeltLeft": Animation(load_tile_sheet('Tiles/Structures/BeltLeft.png', area=(1, 4), tile_size=16), img_dur=7),
+                    "Bonder": Animation(load_tile_sheet('Tiles/Structures/Bonder.png')),
+                    "SuperBonder": Animation(load_tile_sheet('Tiles/Structures/SuperBonder.png')),
+                    "BrokenBonder": Animation(load_tile_sheet('Tiles/Structures/BrokenBonder.png')),
+                    "BeltSplitter": Animation(load_tile_sheet('Tiles/Structures/BeltSplitter.png', area=(1, 4), tile_size=16), img_dur=7),
                 },
             },
             "Player": {
@@ -80,6 +80,8 @@ assets = {
                     "(": load_image("UI/font/symbols/(.png"),
                     ")": load_image("UI/font/symbols/).png"),
                     "+": load_image("UI/font/symbols/+.png"),
+                    "—": load_image("UI/font/symbols/—.png"),
+                    
                 },
                 "ProgressBar":{
                     "Mine": {

@@ -70,7 +70,7 @@ class Molecule(Item):
 class Dihydrogen(Molecule):
     def __init__(self):
         super().__init__("Dihydrogen", "H2", item1=Hydrogen(), item2=Hydrogen(), animation=assets["Items"]["Molecules"]["Dihydrogen"], belt_img=assets["Items"]["Molecules"]["BeltDihydrogen"],
-                         description="a colorless, odorless, highly flammable diatomic gas. Comes with a warning label; Not to be used in Blimp!")
+                         description="Dihydrogen is a colorless, odorless, and highly flammable diatomic gas made of two bonded hydrogen atoms. It is the lightest gas in existence—which made it great for lifting early airships, right up until the infamous Hindenburg disaster earned it a permanent 'Not to be used in Blimps!' warning label.")
 
     def copy(self):
         return Dihydrogen()
@@ -78,7 +78,7 @@ class Dihydrogen(Molecule):
 class Dioxygen(Molecule):
     def __init__(self):
         super().__init__("Dioxygen", "O2", item1=Oxygen(), item2=Oxygen(), animation=assets["Items"]["Molecules"]["Dioxygen"], belt_img=assets["Items"]["Molecules"]["BeltDioxygen"],
-                         description="a colorless, odorless diatomic gas made of two bonded oxygen atoms that makes up about 21% of the earth's atmosphere", color=((100, 180, 220)))
+                         description="Dioxygen is a colorless, odorless diatomic gas made of two bonded oxygen atoms that makes up about 21% of Earth's atmosphere. Almost all of the Oxygen we breathe today was originally produced by ancient photosynthesizing microbes billions of years ago during an event that accidentally poisoned most other life on Earth at the time.", color=((100, 180, 220)))
 
     def copy(self):
         return Dioxygen()
@@ -86,7 +86,7 @@ class Dioxygen(Molecule):
 class Hydroxyl(Molecule):
     def __init__(self):
         super().__init__("Hydroxyl", "OH", item1=Hydrogen(), item2=Oxygen(), animation=assets["Items"]["Molecules"]["Hydroxyl"], belt_img=assets["Items"]["Molecules"]["BeltHydroxyl"],
-                         description="a RADICAL molecule, so rad it's highly reactive. also accepts gnarly or totally tubular.", vocab=["radical"], color=((100, 50, 100)))
+                         description="Hydroxyl is a RADICAL molecule containing one oxygen and one hydrogen atom, making it so chemically unstable and reactive that it lasts less than a second in the lower atmosphere. Despite its short lifespan, it is famously nicknamed the 'detergent of the atmosphere' because it rapidly breaks down pollutants and greenhouse gases like methane.", vocab=["radical"], color=((100, 50, 100)))
 
     def copy(self):
         return Hydroxyl()
@@ -94,7 +94,7 @@ class Hydroxyl(Molecule):
 class Hydridoiron(Molecule):
     def __init__(self):
         super().__init__("Hydridoiron", "FeH", item1=Hydrogen(), item2=Iron(), animation=assets["Items"]["Molecules"]["Hydridoiron"], belt_img=assets["Items"]["Molecules"]["BeltHydridoiron"],
-                         description="a molecule so unstable it tends to AUTOPOLYMERIZE, only found in the atmosphere of stars. also called iron hydride but hydridoiron is so much more fun to say", vocab=["autopolymerize", "polymer"], color=((0, 80, 80)))
+                         description="Hydridoiron (also called iron hydride, though hydridoiron is much more fun to say) is an unstable molecule that tends to AUTOPOLYMERIZE on Earth, meaning it only naturally exists in extreme environments like the atmospheres of stars. Astronomers actually use its unique light signature to measure the magnetic fields of cool red dwarfs and sunspots.", vocab=["autopolymerize", "polymer"], color=((0, 80, 80)))
 
     def copy(self):
         return Hydridoiron()
@@ -102,7 +102,7 @@ class Hydridoiron(Molecule):
 class Wustite(Molecule):
     def __init__(self):
         super().__init__("Wustite", "FeO", item1=Oxygen(), item2=Iron(), animation=assets["Items"]["Molecules"]["Wustite"], belt_img=assets["Items"]["Molecules"]["BeltWustite"],
-                         description="mineral with a cubic rock-salt crystal structure that forms in oxygen-poor environments, and its crystal lattice is naturally missing some iron atoms, so it turns up in meteorites and trapped inside deep-Earth diamonds", color=((110, 90, 40)))
+                         description="Wustite is an iron oxide mineral with a cubic crystal structure that forms in oxygen-poor environments and is naturally missing a few iron atoms in its lattice. Because it requires extreme heat and low oxygen to form, it is rare on Earth's surface and usually turns up in meteorites or trapped inside deep-Earth diamonds.", color=((110, 90, 40)))
 
     def copy(self):
         return Wustite()
@@ -110,7 +110,7 @@ class Wustite(Molecule):
 class Water(Molecule):
     def __init__(self):
         super().__init__("Water", "H2O", item1=Dihydrogen(), item2=Oxygen(), animation=assets["Items"]["Molecules"]["Water"], belt_img=assets["Items"]["Molecules"]["BeltWater"],
-                         description="a tasteless, odorless liquid essential for all known forms of life that covers about 71% of the earth's surface, EDIBLE", vocab=["edible"], color=((40, 40, 80)))
+                         description="Water is a tasteless, odorless liquid essential for all known forms of life that covers about 71% of Earth's surface—and unlike almost every other molecule on this list, it is completely EDIBLE. It is also one of the few substances on Earth that expands when it freezes, which is why ice cubes float instead of sinking to the bottom of the ocean.", vocab=["edible"], color=((40, 40, 80)))
 
     def copy(self):
         return Water()
@@ -126,7 +126,7 @@ class HydrogenPeroxide(Molecule):
 class FerrylIon(Molecule):
     def __init__(self):
         super().__init__("Ferryl Ion", "FeO2+", item1=Dioxygen(), item2=Iron(), animation=assets["Items"]["Molecules"]["FerrylIon"], belt_img=assets["Items"]["Molecules"]["BeltFerrylIon"],
-                         description="a powerful, highly reactive oxoiron(IV) that is a key in many biological enzymatic reactions", color=((90, 40, 100)))
+                         description=" The Ferryl Ion is a powerful, highly reactive oxoiron(IV) species that acts as a key player in many biological enzymatic reactions. Your liver relies on enzymes containing ferryl ions to break down toxins, medications, and other foreign chemicals so your body can safely flush them out.", color=((90, 40, 100)))
 
     def copy(self):
         return FerrylIon()
@@ -134,7 +134,7 @@ class FerrylIon(Molecule):
 class Hematite(Molecule):
     def __init__(self):
         super().__init__("Hematite", "Fe2O3", item1=Wustite(), item2=FerrylIon(), animation=assets["Items"]["Molecules"]["Hematite"], belt_img=assets["Items"]["Molecules"]["BeltHematite"],
-                         description="a mineral form of iron(III) oxide, one of the main iron ores and the primary ingredient in rust")
+                         description="Hematite is a mineral form of iron(III) oxide that serves as one of the world's main iron ores and the primary ingredient in everyday rust. Even though it usually looks like a shiny metallic gray rock, scratching it leaves behind a bright blood-red powder—which is how it got its name from the Greek word for blood.")
 
     def copy(self):
         return Hematite()
@@ -142,14 +142,15 @@ class Hematite(Molecule):
 class Magnetite(Molecule):
     def __init__(self):
         super().__init__("Magnetite", "Fe3O4", item1=Wustite(), item2=Hematite(), animation=assets["Items"]["Molecules"]["Magnetite"], belt_img=assets["Items"]["Molecules"]["BeltMagnetite"],
-                         description="a naturally magnetic black mineral containing both oxidation states of iron, when permanently magnetized it is called lodestone, so magnetic it preserves a record of how earth's magnetic poles have shifted and flipped over millions of years.")
+                         description="Magnetite is a naturally magnetic black mineral containing two different oxidation states of iron, and when permanently magnetized, it is known as lodestone. It is so sensitive to magnetic fields that it locks in the direction of Earth's magnetism when lava cools, giving scientists a permanent geological record of how Earth's magnetic poles have flipped over millions of years.")
 
     def copy(self):
         return Magnetite()
+    
 class IronOxyhydroxide(Molecule):
     def __init__(self):
         super().__init__("Iron Oxyhydroxide", "FeO(OH)", item1=Wustite(), item2=Hydroxyl(), animation=assets["Items"]["Molecules"]["IronOxyhydroxide"], belt_img=assets["Items"]["Molecules"]["BeltIronOxyhydroxide"],
-                         description="naturally occurs as minerals like goethite or lepidocrocite, which are primary components of rust and soil")
+                         description="Iron Oxyhydroxide naturally occurs as minerals like goethite and lepidocrocite, serving as a primary component of rust and rich, colorful soils. Early humans actually ground these earthy yellow and red minerals into pigments to create some of the world's oldest prehistoric cave paintings.")
 
     def copy(self):
         return IronOxyhydroxide()
@@ -157,7 +158,7 @@ class IronOxyhydroxide(Molecule):
 class Monohydroxoiron(Molecule):
     def __init__(self):
         super().__init__("Monohydroxoiron", "FeOH", item1=Iron(), item2=Hydroxyl(), animation=assets["Items"]["Molecules"]["Monohydroxoiron"], belt_img=assets["Items"]["Molecules"]["BeltMonohydroxoiron"],
-                         description="A charged AQUEOUS/reactive species formed when Iron partially HYDROLIZES in water.", vocab=["aqueous", "hydrolyze"])
+                         description="Monohydroxoiron is a reactive AQUEOUS species formed when iron partially HYDROLYZES in water. It acts as an important chemical stepping stone in natural waterways, helping bridge the gap between dissolved iron ions and solid rust minerals.", vocab=["aqueous", "hydrolyze"])
 
     def copy(self):
         return Monohydroxoiron()
@@ -165,7 +166,7 @@ class Monohydroxoiron(Molecule):
 class IronHydroxide(Molecule):
     def __init__(self):
         super().__init__("Iron Hydroxide", "Fe(OH)2", item1=Monohydroxoiron(), item2=Hydroxyl(), animation=assets["Items"]["Molecules"]["IronHydroxide"], belt_img=assets["Items"]["Molecules"]["BeltIronHydroxide"],
-                         description="Forms a pale green solid when iron reacts in basic water solutions, there are different types depending on the charge of the iron")
+                         description="Iron Hydroxide is a compound that forms a pale green solid when iron reacts in oxygen-free, basic water solutions. Geologists call this compound 'green rust,' and some scientists believe it played a crucial role in helping spark the very first chemical reactions of life on ancient Earth.")
 
     def copy(self):
         return IronHydroxide()
@@ -175,8 +176,8 @@ Molecules = {"Hydrogen": {"Hydrogen": Dihydrogen(), "Oxygen": Hydroxyl(), "Iron"
             "Oxygen": {"Oxygen": Dioxygen(), "Iron": Wustite(), "Dihydrogen": Water(), "Water": HydrogenPeroxide()},
             "Iron": {"Dioxygen": FerrylIon(), "Hydroxyl": Monohydroxoiron()},
             "Dihydrogen": {"Dioxygen": HydrogenPeroxide()},
-            "Wustite": {"Oxygen": FerrylIon, "FerrylIon": Hematite(), "Hematite": Magnetite(), "Hydroxyl": IronOxyhydroxide()},
-            "Hydroxyl": {"Monohydroxoiron": IronHydroxide(), "Hydroxyl": HydrogenPeroxide}}
+            "Wustite": {"Oxygen": FerrylIon(), "FerrylIon": Hematite(), "Hematite": Magnetite(), "Hydroxyl": IronOxyhydroxide()},
+            "Hydroxyl": {"Monohydroxoiron": IronHydroxide(), "Hydroxyl": HydrogenPeroxide()}}
 
 Vocab = {"radical": "a molecule with an unpaired electron, making it highly reactive",
          "autopolymerize": "a molecule that spontaneously reacts with itself to form a POLYMER",
