@@ -58,20 +58,26 @@ class Source(Tile):
                         self.pos[1] * self.size - offset[1])
                 pygame.draw.rect(surface, (0, 200, 0) if self.miner.io.connected else (200, 0, 0), pygame.Rect(pos, (4, 4)))
 
-    def update(self):
+    def update(self) -> bool:
         if self.miner != None:
-            io = self.miner.io
-            if io.connected:
-                for output in io.outputs:
-                    if self.miner.done:
-                        #print("io outputs: ", io.outputs, "output: ", output, "io.outputs[output]: ", io.outputs[output])
-                        if io.outputs[output] != None:
-                            if io.outputs[output].add_item(self.item.copy(), (-output[0], -output[1])):
-                                self.miner.reset()
-                        else:
-                            raise StructureManagementError("IO outputs is connected but output is None, likely not updated connection")
+            if not self.update_output():
+                return self.miner.update()
+        return False
+
+    def update_output(self) -> bool:
+        assert self.miner != None
+        io = self.miner.io
+        if io.connected:
+            for output in io.outputs:
+                if self.miner.done:
+                    #print("io outputs: ", io.outputs, "output: ", output, "io.outputs[output]: ", io.outputs[output])
+                    if io.outputs[output] != None:
+                        if io.outputs[output].add_item(self.item.copy(), (-output[0], -output[1])):
+                            self.miner.reset()
+                            return True
                     else:
-                        self.miner.update()
+                        raise StructureManagementError("IO outputs is connected but output is None, likely not updated connection")
+        return False
 
 class HydrogenSource(Source):
     def __init__(self, pos, img, size, game):

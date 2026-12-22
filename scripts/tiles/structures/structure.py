@@ -189,12 +189,14 @@ class Structure(Item):
     def copy(self):
         return Structure(self.name, self.pos, self.io.copy(), self.size, self.animation, self.build_speed, self.build_difficulty, self.action_speed, self.action_difficulty, self.rotation, self.source, self.solid)
 
-    def update(self):
+    def update(self) -> bool:
         #Can add an animation based on self.progress for all structures
         if not self.done:
             self.progress += self.action_speed / 60
             if self.progress >= self.action_difficulty:
                 self.done = True
+                return True
+        return False
 
     def reset(self):
         self.done = False

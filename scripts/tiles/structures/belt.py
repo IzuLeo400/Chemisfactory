@@ -21,19 +21,24 @@ class BeltBase(Structure):
     def super(self):
         return super()
 
-    def update(self):
+    def update(self) -> bool:
         if self.item != None:
-            assert self.item is not None
             super().update()
-            if self.io.connected and self.done:
-                for output in self.io.outputs:
-                    if self.io.outputs[output] != None:
-                        if self.io.outputs[output].add_item(self.item.copy(), (-output[0], -output[1])):
-                            self.reset()
-                            self.item = None
-                            return
-                    else:
-                        raise StructureManagementError("IO outputs is connected but output is None, likely not updated connection")
+            self.update_output()
+            return True
+        return False
+
+    def update_output(self) -> bool:
+        if self.io.connected and self.done and self.item != None:
+            for output in self.io.outputs:
+                if self.io.outputs[output] != None:
+                    if self.io.outputs[output].add_item(self.item.copy(), (-output[0], -output[1])):
+                        self.reset()
+                        self.item = None
+                        return True
+                else:
+                    raise StructureManagementError("IO outputs is connected but output is None, likely not updated connection")
+        return False
 
 class Belt(BeltBase):
     def __init__(self, pos, size, animation, rotation=0):
@@ -57,7 +62,7 @@ class BeltTurn(BeltBase):
                     io = StructureIO({(-1, 0): None}, {(0, 1): None}, self)
                 else:
                     io = StructureIO({(-1, 0): None}, {(0, -1): None}, self)
-            super().__init__("belt_left", pos, io, size, animation, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation, flipped=flipped)
+            super().__init__("belt_turn", pos, io, size, animation, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation, flipped=flipped)
             self.item: Atom | Molecule | Item | None = None
 
     def copy(self):
@@ -108,9 +113,10 @@ class BeltSplitter(BeltBase):
                                 self.reset()
                                 self.item = None
                                 self.output_option_straight = not self.output_option_straight
-                                return
+                                return True
                     else:
                         raise StructureManagementError("IO outputs is connected but output is None, likely not updated connection")
+        return False
 
 
     def render_item(self, surface, offset=(0,0), debug=False):
@@ -133,4 +139,59 @@ class BeltSplitter(BeltBase):
                         pos[1] += math.cos(math.radians(self.rotation)) * self.size / 2 - math.cos(math.radians(self.rotation)) * self.progress
             self.item.belt_render(surface, pos)
 
-    
+class BeltMerger(BeltBase):
+    def __init__(self, pose, animation, rotation=0, io=StructureIO({(0, -1): None, (0, 1): None}, {(1, 0): None})):
+        io.m_structure = self
+        super().__init__("belt_merger", pose, io=io, animation=animation, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation)
+        self.input_option_left = True
+        self.item: Atom | Molecule | Item | None = None
+
+    def copy(self):
+        return BeltMerger(self.pos, self.animation, self.rotation)
+
+    def update(self) -> bool:
+        if self.update_output():
+            return self.update_input()
+        return False
+
+    def update_output(self) -> bool:
+        if self.item != None:
+            assert self.item is not None
+            super().super().update()
+            if self.io.connected and self.done:
+                for output in self.io.outputs:
+                    if self.io.outputs[output] != None:
+                        if self.io.outputs[output].add_item(self.item.copy(), (-output[0], -output[1])):
+                            self.reset()
+                            self.item = None
+                            self.input_option_left = not self.input_option_left
+                            return True
+                    else:
+                        raise StructureManagementError("IO outputs is connected but output is None, likely not updated connection")
+        else:
+            return True
+        return False
+
+    def update_input(self) -> bool:
+        if self.item == None and self.io.connected:
+            for input in self.io.inputs:
+                if self.io.inputs[input] != None:
+                    if input == next(iter(self.io.inputs)) and self.input_option_left or input != next(iter(self.io.inputs)) and not self.input_option_left:
+                        return self.io.inputs[input].update_output()      
+        return False
+
+    def render_item(self, surface, offset=(0,0), debug=False):
+            if self.item != None and self.pos != None:
+                if self.progress >= self.action_difficulty/2:
+                    pos = (-offset[0] + self.pos[0] * self.size - math.cos(math.radians(self.rotation)) * self.size / 2 + math.cos(math.radians(self.rotation)) * self.progress,
+                            -offset[1] + self.pos[1] * self.size - math.sin(math.radians(self.rotation)) * self.size / 2 + math.sin(math.radians(self.rotation)) * self.progress)
+                else:
+                    pos = [-offset[0] + self.pos[0] * self.size,
+                            -offset[1] + self.pos[1] * self.size]
+                    if not self.input_option_left:
+                        pos[0] += -math.sin(math.radians(self.rotation)) * self.size / 2 + math.sin(math.radians(self.rotation)) * self.progress
+                        pos[1] += math.cos(math.radians(self.rotation)) * self.size / 2 - math.cos(math.radians(self.rotation)) * self.progress
+                    else:
+                        pos[0] += math.sin(math.radians(self.rotation)) * self.size/2 - math.sin(math.radians(self.rotation)) * self.progress
+                        pos[1] += -math.cos(math.radians(self.rotation)) * self.size/2 + math.cos(math.radians(self.rotation)) * self.progress
+                self.item.belt_render(surface, pos)

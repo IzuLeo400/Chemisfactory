@@ -8,3 +8,8 @@ class Miner(Structure):
 
     def copy(self):
         return Miner(self.pos, self.size, self.animation, build_speed=self.build_speed, build_difficulty=self.build_difficulty, rotation=self.rotation, source=self.source, solid=self.solid)
+
+    def update_output(self) -> bool:
+        if self.source != None:
+            return self.source.update_output()
+        return False

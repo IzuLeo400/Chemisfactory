@@ -34,8 +34,8 @@ class Tile:
             return True
         return False
 
-    def update(self):
-        pass
+    def update(self) -> bool:
+        return False
 
     def render_item(self, surface, offset=(0,0), debug=False):
         pass
