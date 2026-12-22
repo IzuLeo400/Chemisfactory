@@ -145,6 +145,10 @@ class UI:
                      selected_item.rotate() 
             case 15: #P
                 self.debug = not self.debug
+            case 5: #F
+                selected_item = self.manager.get_selected_item()
+                if selected_item != None:
+                    selected_item.flip() 
 
     def create_new_info(self, molecule):
         x = 275

@@ -30,6 +30,15 @@ class StructureIO():
             tiles.append(self.inputs[input])
         return tiles
 
+    def flip(self):
+        inputs = {}
+        for input in self.io["inputs"]:
+            inputs[(input[0], -input[1])] = None
+        outputs = {}
+        for output in self.io["outputs"]:
+            outputs[(output[0], -output[1])] = None
+        self.io = {"inputs": inputs, "outputs": outputs}
+
     def update_rotation(self, rotation):
         #x' = vx * cos(r) - vy * sin(r) + x
         #y' = vx * sin(r) + vy * cos(r) + y
@@ -78,7 +87,7 @@ class StructureIO():
                 if update_neighbors:
                     if issubclass(tilemap[output_pos].__class__, Structure):
                         self.outputs[output].update_io(tilemap, False)
-                       #print(f"updating tile @ {output_pos}, its new input is {self.outputs[output].update_io(tilemap, False).inputs}")
+                        #print(f"updating tile @ {output_pos}, its new input is {self.outputs[output].update_io(tilemap, False).inputs}")
             else:
                #print(f"Output position {output_pos} not in tilemap, cannot update output for structure {self.m_structure.name}")
                pass
@@ -88,7 +97,8 @@ class StructureIO():
     def update_connection(self):
         if self.m_structure is None:
             raise StructureManagementError("StructureIO has no associated structure, make sure you set the structure when creating the StructureIO object or directly after")
-        #print("new inputs", self.inputs)
+        #if update_neighbors:
+            #print("new inputs", self.inputs)
         for input in self.inputs:
             if self.inputs[input] == None:
                 self.connected = False
@@ -97,22 +107,26 @@ class StructureIO():
                 structure = self.inputs[input].miner
             else:
                 structure = self.inputs[input]
-                #print(f"connection input tile @ {structure.pos} is {structure.name}")
+                #if update_neighbors:
+                    #print(f"connection input tile @ {structure.pos} is {structure.name}")
             if structure == None:
                 self.connected = False
                 return False
             if (-input[0], -input[1]) not in structure.io.outputs or structure.io.outputs[(-input[0], -input[1])] != self.m_structure:
+                #print("failed here, not identical structures: ", structure.io.outputs, self.m_structure)
                 self.connected = False
                 return False
-
-        #print("new outputs", self.outputs)
+            
+        #if update_neighbors:
+            #print("new outputs", self.outputs)
         for output in self.outputs:
             if self.outputs[output] == None or issubclass(self.outputs[output].__class__, Source):
                 self.connected = False
                 return False
             else:
                 structure = self.outputs[output]
-                #print(f"connection output tile @ {structure.pos} is {structure.name}")
+                #if update_neighbors:
+                    #print(f"connection output tile @ {structure.pos} is {structure.name}")
             if (-output[0], -output[1]) in structure.io.inputs:
                 output_tile_input = structure.io.inputs[(-output[0], -output[1])]
                 if (not (issubclass(output_tile_input.__class__, Source) and output_tile_input.miner == self.m_structure) and output_tile_input != self.m_structure):
@@ -129,7 +143,7 @@ class StructureIO():
         return StructureIO(self.io["inputs"], self.io["outputs"], self.m_structure)
     
 class Structure(Item):
-    def __init__(self, name, pos=(None, None), io=StructureIO({}, {}, None), size=16, animation=None, build_speed=1, build_difficulty=4, action_speed=1, action_difficulty=5, rotation=0, source=None, solid=True, ui=None):
+    def __init__(self, name, pos=(None, None), io=StructureIO({}, {}, None), size=16, animation=None, build_speed=1, build_difficulty=4, action_speed=1, action_difficulty=5, rotation=0, source=None, solid=True, ui=None, flipped=False):
         super().__init__(name, pos, size, animation, solid=solid, rotation=rotation)
         self.build_speed = build_speed
         self.build_difficulty = build_difficulty
@@ -140,6 +154,7 @@ class Structure(Item):
         self.done = False
         self.progress = 0
         self.ui = ui
+        self.flipped = flipped
 
     def render(self, surface, offset=(0, 0), img=None, tilemap=True, debug=False):
         if self.source is not None:
@@ -151,7 +166,7 @@ class Structure(Item):
             if tilemap:
                 pos = (self.pos[0] * self.size - offset[0],
                         self.pos[1] * self.size - offset[1])
-                surface.blit(pygame.transform.rotate(self.animation.img(), -self.rotation), pos)   
+                surface.blit(pygame.transform.rotate(self.animation.img(self.flipped), -self.rotation), pos)   
                 if (debug):
                     pygame.draw.rect(surface, (0, 200, 0) if self.io.connected else (200, 0, 0), pygame.Rect(pos, (4, 4)))
                 
@@ -160,6 +175,11 @@ class Structure(Item):
             raise UninitiatedValueError("Tile position is None, cannot render tile without a position.")
         
         super().render(surface, offset)
+
+    def flip(self):
+        self.flipped = not self.flipped
+        self.io.flip()
+        self.io.update_rotation(self.rotation)
 
     def update_io(self, tilemap, update_neighbors=True):
         self.io.update_rotation(self.rotation)

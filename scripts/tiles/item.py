@@ -5,6 +5,7 @@ class Item(Tile):
         super().__init__(pos, size=size, animation=animation, solid=solid, rotation=rotation)
         self.name = name
         self.belt_img = belt_img
+        self.flipped = False
 
     def render(self, surface, offset=(0, 0), img=None, tilemap=False, debug=False):
         if self.animation != None:

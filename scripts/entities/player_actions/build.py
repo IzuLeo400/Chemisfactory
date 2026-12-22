@@ -56,7 +56,13 @@ class Build(ProgressAction):
                     tilemap[self.location].update_io(tilemap)
                     #print("position: ", self.location)
                     #print("inputs:", tilemap[self.location].io.inputs)
+                    #for input in tilemap[self.location].io.inputs:
+                    #    if tilemap[self.location].io.inputs[input] != None:
+                    #        print(tilemap[self.location].io.inputs[input].io.outputs)
                     #print("outputs:", tilemap[self.location].io.outputs)
+                    #for output in tilemap[self.location].io.outputs:
+                    #    if tilemap[self.location].io.outputs[output] != None:
+                    #        print(tilemap[self.location].io.outputs[output].io.inputs)
                     #print("connected: ", tilemap[self.location].io.connected)
                     self.ui.remove_item()
                 self.m_entity.action_trigger = "Cancel"

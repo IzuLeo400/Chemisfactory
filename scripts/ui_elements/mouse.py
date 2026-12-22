@@ -67,7 +67,7 @@ class Cursor:
         structure = selected_item
         structure.io.update_rotation(structure.rotation)
 
-        surface.blit(pygame.transform.rotate(selected_item.animation.img(), -structure.rotation), (x, y))
+        surface.blit(pygame.transform.rotate(selected_item.animation.img(selected_item.flipped), -structure.rotation), (x, y))
         for input in structure.io.inputs:
           r = math.atan2(-input[1], -input[0])
           surface.blit(pygame.transform.rotate(self.arrow_img, -math.degrees(r)), 

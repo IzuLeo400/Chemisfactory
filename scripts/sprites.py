@@ -74,8 +74,11 @@ class Animation:
                 self.done = True
         return True
 
-    def img(self):
-        return self.images[0] if self.img_duration == 0 else self.images[int(self.frame / self.img_duration)]
+    def img(self, flip=False):
+        img = self.images[0] if self.img_duration == 0 else self.images[int(self.frame / self.img_duration)]
+        if flip:
+            img = pygame.transform.flip(img, False, flip)
+        return img
 
     def blit(self, surface, pos):
         for img in self.images:
