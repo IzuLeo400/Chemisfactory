@@ -1,0 +1,27 @@
+from scripts.tiles.structures.structure import Structure, StructureIO
+from scripts.ui_elements.interactable import Interactable
+from Assets import assets
+from constants import Constants
+
+
+class Storage(Structure):
+    def __init__(self, pose, animation, ui):
+        super().__init__("storage", pose, StructureIO({(-1, 0): None}, {}, self), 16, animation, build_speed=3, build_difficulty=4)
+        self.inventory = Interactable(f"storage_{pose}", ui, assets["UI"]["Inventory"], ui.text, 24, pose=(50, 50), size=(3, 3), border=Constants.inventory_border, top_border=Constants.inventory_height, draggable=True, exit=True, is_open=False)
+
+    def add_item(self, item, output_dir):
+        name = item.name
+        for inventory_slot in self.hotbar.items:
+            item_check = self.inventory.items[inventory_slot].get_item()
+            if item_check != None and item_check.name == name:
+                self.hotbar.items[inventory_slot].add_item()
+                return 
+        for inventory_slot in self.inventory.items:
+            if self.inventory.items[inventory_slot].is_empty():
+                item.pos = inventory_slot
+                self.inventory.items[inventory_slot].set_item(item)
+                return 
+
+    def copy(self):
+        return Storage(self.pose, self.animation, self.ui)
+    

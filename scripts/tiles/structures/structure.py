@@ -30,14 +30,17 @@ class StructureIO():
             tiles.append(self.inputs[input])
         return tiles
 
-    def flip(self):
+    def flip(self) -> bool:
         inputs = {}
         for input in self.io["inputs"]:
             inputs[(input[0], -input[1])] = None
         outputs = {}
         for output in self.io["outputs"]:
             outputs[(output[0], -output[1])] = None
+        if self.io["inputs"] == inputs and self.io["outputs"] == outputs:
+            return False
         self.io = {"inputs": inputs, "outputs": outputs}
+        return True
 
     def update_rotation(self, rotation):
         #x' = vx * cos(r) - vy * sin(r) + x
@@ -177,9 +180,9 @@ class Structure(Item):
         super().render(surface, offset)
 
     def flip(self):
-        self.flipped = not self.flipped
-        self.io.flip()
-        self.io.update_rotation(self.rotation)
+        if self.io.flip():
+            self.flipped = not self.flipped
+            self.io.update_rotation(self.rotation)
 
     def update_io(self, tilemap, update_neighbors=True):
         self.io.update_rotation(self.rotation)
