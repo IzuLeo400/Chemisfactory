@@ -13,6 +13,7 @@ from constants import Constants
 from scripts.ui_elements.text import Text
 from scripts.ui_elements.window import Window
 from scripts.tiles.item import Item
+from scripts.ui_elements.vocab import Vocab
 
 class Manager():
     def __init__(self, selected_tile=(None, None), interactable=None):
@@ -45,11 +46,18 @@ class UI:
         self.assets = assets
         self.tile_size = tile_size
         self.debug = False
-        self.text = Text()
-        self.molecule_catalog = Catalog(ui=self)
-        self.open_interactables = {"molecule_catalog": self.molecule_catalog}
-        self.all_windows = {"molecule_catalog": self.molecule_catalog}
+        self.open_interactables = {}
+        self.all_windows = {}
         self.render_order = ["molecule_catalog"]
+
+        self.text = Text()
+        self.vocab = Vocab(self)
+        self.molecule_catalog = Catalog(self, self.vocab)
+
+        self.open_interactables["molecule_catalog"] = self.molecule_catalog
+        self.all_windows["molecule_catalog"] = self.molecule_catalog
+        
+        
 
         self.hotbar = Hotbar("hotbar", self, assets["Inventory"], self.text, tile_size, 
                              ( Constants.screen_width/4 - self.tile_size*Constants.hotbar_width/2, Constants.screen_height/2 - self.tile_size*2), 
@@ -61,7 +69,6 @@ class UI:
                                       self.input.get_hotkeys, Constants.inventory_border, Constants.inventory_top_border, draggable=True, exit=True)
         
         self.cursor = Cursor(self, self.input.mouse, assets["Cursor"], Constants.tile_size)
-
 
         self.manager = Manager()
         
@@ -143,14 +150,20 @@ class UI:
                 selected_item = self.manager.get_selected_item()
                 if selected_item != None:
                      selected_item.rotate() 
+                     self.interrupt_action()
             case 15: #P
                 self.debug = not self.debug
             case 5: #F
                 selected_item = self.manager.get_selected_item()
                 if selected_item != None:
                     selected_item.flip() 
+                    self.interrupt_action()
+
+    def interrupt_action(self):
+        self.game.player.action.end(interrupted=True)
 
     def create_new_info(self, molecule):
         x = 275
         pose = ((int)(Constants.screen_width/2 - x + (random() * 50)), 25-(int)(random() * 50))
         self.molecule_catalog.items.append(Infographic(molecule.name, molecule, self, self.text, pose=pose, size=(x, self.text.paragraph_render(molecule.description, x) * 8 + 20), draggable=True, exit=True, is_open=True, border_color=molecule.color))
+        self.vocab.add_terms(molecule.vocab)

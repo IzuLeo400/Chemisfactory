@@ -238,6 +238,7 @@ class Interactable(Window):
 
     def release_item_drag(self, idx, interactable, quantity) -> bool:
         if idx == self.manager.get_global_selected_tile() and self.manager.same_interactable():
+            #Released over same tile
             return False
         selected_tile = interactable.items[interactable.manager.get_selected_tile()]
         hover_tile = self.items[idx]
@@ -247,7 +248,7 @@ class Interactable(Window):
             self.prioritize_render()
             return True
         else:
-            if hover_tile.item == selected_tile.item:
+            if hover_tile.item.name == selected_tile.item.name:
                 self.items[idx].set_quantity(quantity + hover_tile.get_quantity())
                 self.prioritize_render()
                 return True

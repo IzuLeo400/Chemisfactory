@@ -118,7 +118,7 @@ class Water(Molecule):
 class HydrogenPeroxide(Molecule):
     def __init__(self):
         super().__init__("Hydrogen Peroxide", "H2O2", item1=Oxygen(), item2=Water(), animation=assets["Items"]["Molecules"]["HydrogenPeroxide"], belt_img=assets["Items"]["Molecules"]["BeltHydrogenPeroxide"],
-                         description="stick an extra oxygen atom onto water and now it kills everything, used in bleach and disinfectants", color=((50, 50, 170)))
+                         description="Hydrogen peroxide is a pale blue, slightly viscous liquid composed of two hydrogen atoms and two oxygen atoms that acts as a powerful oxidizing agent, commonly used in diluted form as a household disinfectant and bleaching agent. Interestingly, it is always sold in dark brown bottles because exposure to light accelerates its chemical breakdown into plain water and oxygen gas.", color=((50, 50, 170)))
 
     def copy(self):
         return HydrogenPeroxide()
@@ -179,7 +179,7 @@ Molecules = {"Hydrogen": {"Hydrogen": Dihydrogen(), "Oxygen": Hydroxyl(), "Iron"
             "Wustite": {"Oxygen": FerrylIon(), "FerrylIon": Hematite(), "Hematite": Magnetite(), "Hydroxyl": IronOxyhydroxide()},
             "Hydroxyl": {"Monohydroxoiron": IronHydroxide(), "Hydroxyl": HydrogenPeroxide()}}
 
-Vocab = {"radical": "a molecule with an unpaired electron, making it highly reactive",
+VocabDefinitions = {"radical": "a molecule with an unpaired electron, making it highly reactive",
          "autopolymerize": "a molecule that spontaneously reacts with itself to form a POLYMER",
          "polymer": "a large molecule composed of a repeated structure",
          "edible": "one of the only molecules that wont kill you when eatten",

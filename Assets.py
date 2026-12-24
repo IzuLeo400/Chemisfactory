@@ -55,6 +55,7 @@ assets = {
             "UI":{
                 "Cursor": load_image('UI/Cursor.png'),
                 "Arrow": load_image('UI/Arrow.png', rotation=-90),
+                "V": load_image('UI/V.png'),
                 "Inventory":
                 {
                     None: load_image('UI/hotbar.png'),
