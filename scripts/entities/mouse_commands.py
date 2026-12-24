@@ -41,7 +41,7 @@ def source_click(self, action) -> bool:
 def off_source_build(self) -> bool:
     item = self.ui.manager.get_selected_item()
     if item == None:
-        if self.hover_tile != None and issubclass(self.hover_tile.__class__, Storage):
+        if self.hover_tile != None and (issubclass(self.hover_tile.__class__, Storage) or issubclass(self.hover_tile.__class__, Goal)):
             self.hover_tile.inventory.toggle()
             return True
         return False
