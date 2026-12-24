@@ -50,10 +50,11 @@ class Build(ProgressAction):
                     else:
                         raise StructureManagementError("Failed to assign Structure to Source \n Possibly already a Structure on the Source")
                 else:
+                    self.structure.pos = self.location
                     structure = self.structure.copy()
-                    structure.pos = self.location
                     tilemap[self.location] = structure
                     tilemap[self.location].update_io(tilemap)
+                    self.ui.remove_item()
                     #print("position: ", self.location)
                     #print("inputs:", tilemap[self.location].io.inputs)
                     #for input in tilemap[self.location].io.inputs:
@@ -64,7 +65,6 @@ class Build(ProgressAction):
                     #    if tilemap[self.location].io.outputs[output] != None:
                     #        print(tilemap[self.location].io.outputs[output].io.inputs)
                     #print("connected: ", tilemap[self.location].io.connected)
-                    self.ui.remove_item()
                 self.m_entity.action_trigger = "Cancel"
                 #Action Successful
                 return super().end(False)

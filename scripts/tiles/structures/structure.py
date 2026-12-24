@@ -204,3 +204,6 @@ class Structure(Item):
     def reset(self):
         self.done = False
         self.progress = 0
+
+    def delete(self):
+        pass

@@ -52,7 +52,7 @@ class Game:
         self.ui.hotbar.items[(4, 0)].set_item(BeltTurn((0, 0), Constants.tile_size, assets["Tiles"]["Structures"]["BeltLeft"]), 7)
         self.ui.hotbar.items[(3, 0)].set_item(BeltSplitter((0,0), assets["Tiles"]["Structures"]["BeltSplitter"]), 5)
         self.ui.hotbar.items[(5, 0)].set_item(BeltMerger((0,0), assets["Tiles"]["Structures"]["BeltMerger"]), 5)
-        self.ui.hotbar.items[(2, 0)].set_item(Bonder(animation=assets["Tiles"]["Structures"]["Bonder"], ui=self.ui), 4)
+        self.ui.hotbar.items[(2, 0)].set_item(Bonder((0, 0), animation=assets["Tiles"]["Structures"]["Bonder"], ui=self.ui), 4)
         self.ui.hotbar.items[(6, 0)].set_item(Storage((0, 0), assets["Tiles"]["Structures"]["Storage"], self.ui), 2)
 
         self.player = Player(self, (0, 0), (6, 6), (13, 16))

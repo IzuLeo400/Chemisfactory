@@ -152,5 +152,5 @@ class UI:
 
     def create_new_info(self, molecule):
         x = 275
-        pose = ((int)(Constants.screen_width/2 - x + (random() * 50)), 25-(int)(random() * 100))
+        pose = ((int)(Constants.screen_width/2 - x + (random() * 50)), 25-(int)(random() * 50))
         self.molecule_catalog.items.append(Infographic(molecule.name, molecule, self, self.text, pose=pose, size=(x, self.text.paragraph_render(molecule.description, x) * 8 + 20), draggable=True, exit=True, is_open=True, border_color=molecule.color))

@@ -40,6 +40,9 @@ def source_click(self, action) -> bool:
 def off_source_build(self) -> bool:
     item = self.ui.manager.get_selected_item()
     if item == None:
+        if self.hover_tile != None and issubclass(self.hover_tile.__class__, Storage):
+            self.hover_tile.inventory.toggle()
+            return True
         return False
     if not Tile.in_range_static(self.hover_pose, self.center_pose(), depth=2) or (item.solid and Tile.in_range_static(self.hover_pose, self.center_pose(), depth=1)):
         #Out of range to build or building a solid underneath

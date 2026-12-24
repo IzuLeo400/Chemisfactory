@@ -147,7 +147,7 @@ class BeltMerger(BeltBase):
         self.item: Atom | Molecule | Item | None = None
 
     def copy(self):
-        return BeltMerger(self.pos, self.animation, self.rotation)
+        return BeltMerger(self.pos, self.animation, self.rotation, self.io.copy())
 
     def update(self) -> bool:
         if self.update_output():
@@ -195,3 +195,17 @@ class BeltMerger(BeltBase):
                         pos[0] += math.sin(math.radians(self.rotation)) * self.size/2 - math.sin(math.radians(self.rotation)) * self.progress
                         pos[1] += -math.cos(math.radians(self.rotation)) * self.size/2 + math.cos(math.radians(self.rotation)) * self.progress
                 self.item.belt_render(surface, pos)
+
+    def add_item(self, item, output_dir) -> bool:
+            if self.item == None and item != None:
+                self.item = item
+                assert self.item is not None
+                self.item.pos = self.pos
+                for output in self.io.outputs:
+                    if math.sin(math.atan2(output_dir[0], output_dir[1]) - math.atan2(output[0], output[1])) == 1:
+                        self.input_option_left = True
+                    else:
+                        self.input_option_left = False
+                return True
+            else:
+                return False

@@ -50,6 +50,7 @@ class Deconstruct(ProgressAction):
                     structure = self.source.remove_miner()
                 else:
                     structure = tilemap[(self.location)]
+                    structure.delete()
                     tilemap[(self.location)] = None
                     self.ui.add_item(self.structure)
                     #print("deconstructing structure: ", self.structure.name, " at location: ", self.location)

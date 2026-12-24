@@ -5,9 +5,9 @@ from constants import Constants
 
 
 class Storage(Structure):
-    def __init__(self, pose, animation, ui):
-        super().__init__("storage", pose, StructureIO({(-1, 0): None}, {}, self), 16, animation, build_speed=3, build_difficulty=4, solid=False)
-        self.inventory = Interactable(f"storage_{pose}", ui, assets["UI"]["Inventory"], ui.text, 24, pose=(50, 50), size=(3, 3), border=Constants.inventory_border, top_border=Constants.inventory_height, draggable=True, exit=True, is_open=False)
+    def __init__(self, pose, animation, ui, rotation=0):
+        super().__init__("storage", pose, StructureIO({(-1, 0): None}, {}, self), 16, animation, build_speed=3, build_difficulty=4, solid=False, rotation=rotation)
+        self.inventory = Interactable(f"storage_{pose}", ui, assets["UI"]["Inventory"], ui.text, 24, pose=(50, 50), size=(3, 3), border=Constants.inventory_border, top_border=Constants.inventory_top_border, draggable=True, exit=True, is_open=False)
         self.ui = ui
 
     def add_item(self, item, output_dir):
@@ -16,13 +16,17 @@ class Storage(Structure):
             item_check = self.inventory.items[inventory_slot].get_item()
             if item_check != None and item_check.name == name:
                 self.inventory.items[inventory_slot].add_item()
-                return 
+                return True
         for inventory_slot in self.inventory.items:
             if self.inventory.items[inventory_slot].is_empty():
                 item.pos = inventory_slot
                 self.inventory.items[inventory_slot].set_item(item)
-                return 
+                return True
+        return False
 
     def copy(self):
-        return Storage(self.pos, self.animation, self.ui)
+        return Storage(self.pos, self.animation, self.ui, self.rotation)
+
+    def delete(self):
+        self.inventory.delete()
     
