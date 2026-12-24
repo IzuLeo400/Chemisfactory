@@ -2,7 +2,7 @@ import pygame
 from scripts.exceptions.CustomErrors import InventoryItemManagementError
 from scripts.tiles.item import Item
 from scripts.ui_elements.window import Manager, Window
-from scripts.constants import Constants
+from constants import Constants
 from scripts.tiles.structures.structure import Structure
 
 class InteractableManager(Manager):

@@ -1,6 +1,6 @@
 import pygame
 
-from scripts.constants import Constants
+from constants import Constants
 from Assets import assets
 from scripts.sprites import load_image, load_tile_sheet
 

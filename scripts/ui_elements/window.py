@@ -1,5 +1,5 @@
 import pygame
-from scripts.constants import Constants
+from constants import Constants
 
 
 class Manager:
@@ -155,6 +155,12 @@ class Window:
         self.close()
         if self.id in self.ui.all_windows:
             self.ui.all_windows.pop(self.id)
+
+    def toggle(self):
+        if self.is_open:
+            self.close()
+        else:
+            self.open()
 
     def render(self, surface):
         top_border = self.top_border

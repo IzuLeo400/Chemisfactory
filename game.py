@@ -1,6 +1,6 @@
 import pygame
 
-from scripts.constants import Constants
+from constants import Constants
 
 #Initialize pygame before imports to avoid errors with pygame.Surface() in the imported files
 pygame.init()
@@ -12,7 +12,7 @@ from scripts.tiles.molecule import *
 from scripts.tiles.structures.bonder import Bonder
 from scripts.tiles.structures.belt import Belt, BeltMerger, BeltSplitter, BeltTurn
 from scripts.tiles.structures.miner import Miner
-from scripts.tiles.item import Item
+from scripts.tiles.structures.storage import Storage
 from scripts.ui_elements.inputs import Input
 from scripts.ui_elements.mouse import Mouse
 from scripts.entities.player import Player
@@ -53,6 +53,7 @@ class Game:
         self.ui.hotbar.items[(3, 0)].set_item(BeltSplitter((0,0), assets["Tiles"]["Structures"]["BeltSplitter"]), 5)
         self.ui.hotbar.items[(5, 0)].set_item(BeltMerger((0,0), assets["Tiles"]["Structures"]["BeltMerger"]), 5)
         self.ui.hotbar.items[(2, 0)].set_item(Bonder(animation=assets["Tiles"]["Structures"]["Bonder"], ui=self.ui), 4)
+        self.ui.hotbar.items[(6, 0)].set_item(Storage((0, 0), assets["Tiles"]["Structures"]["Storage"], self.ui), 2)
 
         self.player = Player(self, (0, 0), (6, 6), (13, 16))
 

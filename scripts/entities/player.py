@@ -1,7 +1,7 @@
 import math
 import pygame
 
-from scripts.constants import Constants
+from constants import Constants
 from scripts.entities import mouse_commands
 from scripts.entities.action import Action
 from scripts.entities.player_actions.build import Build

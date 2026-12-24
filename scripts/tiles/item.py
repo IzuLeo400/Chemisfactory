@@ -20,3 +20,6 @@ class Item(Tile):
 
     def copy(self):
         return Item(self.name, self.pos, self.size, self.animation, self.belt_img, self.solid, self.rotation)
+
+    def flip(self):
+        pass

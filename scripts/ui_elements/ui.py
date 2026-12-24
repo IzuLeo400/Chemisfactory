@@ -9,7 +9,7 @@ from scripts.ui_elements.interactable import Interactable
 from scripts.ui_elements.hotbar import Hotbar
 from scripts.ui_elements.inventory import Inventory
 from scripts.ui_elements.mouse import Cursor
-from scripts.constants import Constants 
+from constants import Constants 
 from scripts.ui_elements.text import Text
 from scripts.ui_elements.window import Window
 from scripts.tiles.item import Item
@@ -152,5 +152,5 @@ class UI:
 
     def create_new_info(self, molecule):
         x = 275
-        pose = (Constants.screen_width/2 - x + (int)(random() * 50), 25-(int)(random() * 100))
+        pose = ((int)(Constants.screen_width/2 - x + (random() * 50)), 25-(int)(random() * 100))
         self.molecule_catalog.items.append(Infographic(molecule.name, molecule, self, self.text, pose=pose, size=(x, self.text.paragraph_render(molecule.description, x) * 8 + 20), draggable=True, exit=True, is_open=True, border_color=molecule.color))

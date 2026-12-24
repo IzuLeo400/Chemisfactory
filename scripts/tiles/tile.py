@@ -2,7 +2,7 @@ import math
 
 import pygame
 
-from scripts.constants import Constants
+from constants import Constants
 from scripts.exceptions.CustomErrors import UninitiatedValueError
 
 class Tile:

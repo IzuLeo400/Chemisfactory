@@ -2,7 +2,7 @@
 
 import pygame
 
-from scripts.constants import Constants
+from constants import Constants
 from scripts.ui_elements.infographic import Infographic
 from scripts.ui_elements.mouse import Mouse
 
@@ -10,9 +10,10 @@ from scripts.ui_elements.mouse import Mouse
 class Catalog():
     y = 20
     x = 20
-    def __init__(self, items=[], ui=None):
+    def __init__(self, items=[], ui=None, tile_size=16):
         self.items: list[Infographic] = items
         self.ui = ui
+        self.tile_size = tile_size
 
     def render(self, surface:pygame.Surface):
         for idx in range(len(self.items)):
@@ -48,5 +49,8 @@ class Catalog():
             if mouse_pose[0] > pos[0] and mouse_pose[0] < pos[0] + Catalog.x + Catalog.y/2:
                 if mouse_pose[1] > pos[1] and mouse_pose[1] < pos[1] + Catalog.y:
                     return True
+        return False
+
+    def release_item_drag(self, idx, interactable, quantity) -> bool:
         return False
             

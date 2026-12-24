@@ -6,7 +6,7 @@ from Assets import assets
 
 class Bonder(Structure):
     def __init__(self, io=StructureIO({(0, -1): None, (0, 1): None}, {(1, 0): None}), animation=None, rotation=0, ui=None):
-        super().__init__("bonder", io=io, animation=animation, build_speed=10, build_difficulty=8, solid=True, rotation=rotation, ui=ui)
+        super().__init__("bonder", io=io, animation=animation, build_speed=10, build_difficulty=8, solid=False, rotation=rotation, ui=ui)
         self.pos_item: Atom | Molecule | None = None
         self.neg_item: Atom | Molecule | None = None
         self.io.m_structure = self
@@ -46,8 +46,10 @@ class Bonder(Structure):
                                 self.reset()
                                 self.pos_item = None
                                 self.neg_item = None
+                                return True
                         else:
                             self.animation = assets["Tiles"]["Structures"]["BrokenBonder"]
                             self.stopped = True
                     else:
                         raise StructureManagementError("IO outputs is connected but output is None, likely not updated connection")
+        return False

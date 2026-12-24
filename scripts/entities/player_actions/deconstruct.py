@@ -1,4 +1,4 @@
-from scripts.constants import Constants
+from constants import Constants
 from scripts.entities.action import Action
 from scripts.entities.player_actions.progress_action import ProgressAction
 from scripts.tiles.item import Item

@@ -1,4 +1,4 @@
-from scripts.constants import Constants
+from constants import Constants
 from scripts.entities.action import Action
 from scripts.tiles.item import Item
 from scripts.tiles.sources import Source

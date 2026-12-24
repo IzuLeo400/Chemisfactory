@@ -2,7 +2,7 @@ from scripts.tiles.molecule import Atom, Molecule
 from scripts.ui_elements.interactable import Interactable
 from scripts.ui_elements.text import Text
 from Assets import assets
-from scripts.constants import Constants
+from constants import Constants
 
 class Infographic(Interactable):
     def __init__(self, name: str, molecule: Molecule,  ui, text: Text, pose: tuple[int, int] = (0, 0), size: tuple[int, int] = (0, 0), draggable=False, exit=False, is_open=False, border_color=((30, 30, 30))):

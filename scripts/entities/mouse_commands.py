@@ -1,10 +1,11 @@
 import pygame
 
-from scripts.constants import Constants
+from constants import Constants
 from scripts.tiles.sources import Source
 from scripts.tiles.structures.miner import Miner
 from scripts.tiles.structures.structure import Structure
 from scripts.tiles.tile import Tile
+from scripts.tiles.structures.storage import Storage
 
 def source_click(self, action) -> bool:
     if issubclass(self.hover_tile.__class__, Source):
@@ -51,6 +52,9 @@ def off_source_build(self) -> bool:
         return False
     if self.hover_tile != None and issubclass(self.hover_tile.__class__, Structure):
         #Player is trying to build on another structure
+        if issubclass(self.hover_tile.__class__, Storage):
+            self.hover_tile.inventory.toggle()
+            return True
         return False
     if item != None and issubclass(item.__class__, Structure):
         #Actually start build action

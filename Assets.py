@@ -17,6 +17,7 @@ assets = {
                     "BrokenBonder": Animation(load_tile_sheet('Tiles/Structures/BrokenBonder.png')),
                     "BeltSplitter": Animation(load_tile_sheet('Tiles/Structures/BeltSplitter.png', area=(1, 4), tile_size=16), img_dur=7),
                     "BeltMerger": Animation(load_tile_sheet('Tiles/Structures/BeltMerger.png', area=(1, 4), tile_size=16), img_dur=7),
+                    "Storage": Animation(load_tile_sheet('Tiles/Structures/Storage.png')),
                 },
             },
             "Player": {
