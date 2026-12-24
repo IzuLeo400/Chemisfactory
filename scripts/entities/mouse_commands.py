@@ -6,6 +6,7 @@ from scripts.tiles.structures.miner import Miner
 from scripts.tiles.structures.structure import Structure
 from scripts.tiles.tile import Tile
 from scripts.tiles.structures.storage import Storage
+from scripts.tiles.structures.Goal import Goal
 
 def source_click(self, action) -> bool:
     if issubclass(self.hover_tile.__class__, Source):
@@ -72,6 +73,9 @@ def off_source_deconstruct(self) -> bool:
         #Out of range to deconstruct
         return False
     if self.hover_tile != None and issubclass(self.hover_tile.__class__, Structure):
+        if issubclass(self.hover_tile.__class__, Goal):
+            #No deconstructing the goal
+            return False
         #Actually start deconstruct action
         self.action_trigger = "Deconstruct"
         self.entity_actions["Deconstruct"].set_location(self.hover_pose)

@@ -57,6 +57,7 @@ class StructureIO():
             new_outputs[new_output] = None
         self.inputs = new_inputs
         self.outputs = new_outputs
+        self.connections = (0, 0) # (number of connected inputs, number of connected outputs)
         #print(f"Structure {self.m_structure.name} outputs is now None: {self.outputs}")
 
     def fix_trig(self, value):
@@ -100,46 +101,53 @@ class StructureIO():
     def update_connection(self):
         if self.m_structure is None:
             raise StructureManagementError("StructureIO has no associated structure, make sure you set the structure when creating the StructureIO object or directly after")
-        #if update_neighbors:
-            #print("new inputs", self.inputs)
-        for input in self.inputs:
-            if self.inputs[input] == None:
-                self.connected = False
-                return False
-            if issubclass(self.inputs[input].__class__, Source):
-                structure = self.inputs[input].miner
-            else:
-                structure = self.inputs[input]
-                #if update_neighbors:
-                    #print(f"connection input tile @ {structure.pos} is {structure.name}")
-            if structure == None:
-                self.connected = False
-                return False
-            if (-input[0], -input[1]) not in structure.io.outputs or structure.io.outputs[(-input[0], -input[1])] != self.m_structure:
-                #print("failed here, not identical structures: ", structure.io.outputs, self.m_structure)
-                self.connected = False
-                return False
-            
-        #if update_neighbors:
-            #print("new outputs", self.outputs)
-        for output in self.outputs:
-            if self.outputs[output] == None or issubclass(self.outputs[output].__class__, Source):
-                self.connected = False
-                return False
-            else:
-                structure = self.outputs[output]
-                #if update_neighbors:
-                    #print(f"connection output tile @ {structure.pos} is {structure.name}")
-            if (-output[0], -output[1]) in structure.io.inputs:
-                output_tile_input = structure.io.inputs[(-output[0], -output[1])]
-                if (not (issubclass(output_tile_input.__class__, Source) and output_tile_input.miner == self.m_structure) and output_tile_input != self.m_structure):
-                    self.connected = False
-                    return False
-            else:
-                self.connected = False
-                return False
 
-        self.connected = True
+        inputs = 0
+        for input in self.inputs:
+            if self.update_input(input):
+                inputs += 1
+            
+        outputs = 0
+        for output in self.outputs:
+            if self.update_output(output):
+                outputs += 1
+
+        self.connections = (inputs, outputs)
+        if (inputs > 0 or len(self.inputs) == 0) and (outputs > 0 or len(self.outputs) == 0):
+            self.connected = True
+            return True
+        self.connected = False
+        return False
+
+    def update_input(self, input):
+        if self.inputs[input] == None:
+            return False
+        if issubclass(self.inputs[input].__class__, Source):
+            structure = self.inputs[input].miner
+        else:
+            structure = self.inputs[input]
+            #if update_neighbors:
+            #print(f"connection input tile @ {structure.pos} is {structure.name}")
+        if structure == None:
+            return False
+        if (-input[0], -input[1]) not in structure.io.outputs or structure.io.outputs[(-input[0], -input[1])] != self.m_structure:
+            #print("failed here, not identical structures: ", structure.io.outputs, self.m_structure)
+            return False
+        return True
+
+    def update_output(self, output):
+        if self.outputs[output] == None or issubclass(self.outputs[output].__class__, Source):
+            return False
+        else:
+            structure = self.outputs[output]
+            #if update_neighbors:
+                #print(f"connection output tile @ {structure.pos} is {structure.name}")
+        if (-output[0], -output[1]) in structure.io.inputs:
+            output_tile_input = structure.io.inputs[(-output[0], -output[1])]
+            if (not (issubclass(output_tile_input.__class__, Source) and output_tile_input.miner == self.m_structure) and output_tile_input != self.m_structure):
+                return False
+        else:
+            return False
         return True
 
     def copy(self):

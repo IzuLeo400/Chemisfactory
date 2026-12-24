@@ -112,14 +112,22 @@ class BeltSplitter(BeltBase):
             if self.io.connected and self.done:
                 for output in self.io.outputs:
                     if self.io.outputs[output] != None:
-                        if output == next(iter(self.io.outputs)) and self.output_option_straight or output != next(iter(self.io.outputs)) and not self.output_option_straight:
+                        if self.io.connections[1] == 2:
+                            if output == next(iter(self.io.outputs)) and self.output_option_straight or output != next(iter(self.io.outputs)) and not self.output_option_straight:
+                                if self.io.outputs[output].add_item(self.item.copy(), (-output[0], -output[1])):
+                                    self.reset()
+                                    self.item = None
+                                    self.output_option_straight = not self.output_option_straight
+                                    return True
+                        else:
+                            if output == next(iter(self.io.outputs)):
+                                self.output_option_straight = True
+                            else:
+                                self.output_option_straight = False
                             if self.io.outputs[output].add_item(self.item.copy(), (-output[0], -output[1])):
                                 self.reset()
                                 self.item = None
-                                self.output_option_straight = not self.output_option_straight
                                 return True
-                    else:
-                        raise StructureManagementError("IO outputs is connected but output is None, likely not updated connection")
         return False
 
 

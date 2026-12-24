@@ -34,15 +34,14 @@ class Game:
 
         self.clock = pygame.time.Clock()
 
+        self.mouse = Mouse()
+        self.input = Input(self.mouse)
+        self.ui = UI(self, assets["UI"], self.input, Constants.inventory_tile_size)
+
         self.tilemap = Tilemap(self)
 
         self.scroll = [-Constants.screen_width/4 + Constants.tile_size/2, -Constants.screen_height/4 + Constants.tile_size]
-
-        self.mouse = Mouse()
-
-        self.input = Input(self.mouse)
-
-        self.ui = UI(self, assets["UI"], self.input, Constants.inventory_tile_size)
+        
         Text.load_alphabet()
 
         self.animationManager = AnimationManager(assets)
@@ -55,9 +54,7 @@ class Game:
         self.ui.hotbar.items[(2, 0)].set_item(Bonder((0, 0), animation=assets["Tiles"]["Structures"]["Bonder"], ui=self.ui), 4)
         self.ui.hotbar.items[(6, 0)].set_item(Storage((0, 0), assets["Tiles"]["Structures"]["Storage"], self.ui), 2)
 
-        self.player = Player(self, (0, 0), (6, 6), (13, 16))
-
-        #self.ui.create_new_info(FerrylIon())
+        self.player = Player(self, (24, 0), (6, 6), (13, 16))
         
     def run(self):
         while True:

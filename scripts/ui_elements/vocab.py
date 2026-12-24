@@ -5,7 +5,7 @@ from scripts.tiles.molecule import VocabDefinitions
 
 class Vocab(Interactable):
     def __init__(self, ui):
-        super().__init__("vocab", ui, assets["UI"]["Inventory"], ui.text, 16, (40, 200), exit=True, border_color=((190, 100, 0)), is_open=False)
+        super().__init__("vocab", ui, assets["UI"]["Inventory"], ui.text, 16, (150, 40), exit=True, border_color=((190, 100, 0)), is_open=False)
         self.terms = []
         self.last_top_border = self.top_border
 
