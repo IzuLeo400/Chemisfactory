@@ -113,9 +113,9 @@ class InteractableSlot:
     def set_quantity(self, quantity):
         self.quantity = quantity
 
-    def add_item(self):
+    def add_item(self, quantity=1):
         if self.quantity != None:
-            self.set_quantity(self.quantity + 1)
+            self.set_quantity(self.quantity + quantity)
         else:
             raise InventoryItemManagementError("Cannot add item to slot without a defined quantity.")
 

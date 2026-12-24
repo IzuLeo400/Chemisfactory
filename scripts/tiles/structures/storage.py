@@ -31,5 +31,9 @@ class Storage(Structure):
         return Storage(self.pos, self.animation, self.ui, self.rotation)
 
     def delete(self):
+        for slot_loc in self.inventory.items:
+            slot = self.inventory.items[slot_loc]
+            if not slot.is_empty():
+                self.ui.add_item(slot.get_item(), slot.get_quantity())
         self.inventory.delete()
     

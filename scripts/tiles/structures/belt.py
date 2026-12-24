@@ -18,6 +18,10 @@ class BeltBase(Structure):
         else:
             return False
 
+    def delete(self):
+        if self.item != None and self.ui != None:
+            self.ui.add_item(self.item)
+
     def super(self):
         return super()
 
@@ -41,13 +45,13 @@ class BeltBase(Structure):
         return False
 
 class Belt(BeltBase):
-    def __init__(self, pos, size, animation, rotation=0):
-        super().__init__("belt", pos, StructureIO({(-1, 0): None}, {(1, 0): None}, self), size, animation, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation)
+    def __init__(self, pos, size, animation, ui, rotation=0):
+        super().__init__("belt", pos, StructureIO({(-1, 0): None}, {(1, 0): None}, self), size, animation, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation, ui=ui)
         self.item: Atom | Molecule | Item | None = None
         self.name = "belt"
 
     def copy(self):
-        return Belt(self.pos, self.size, self.animation, rotation=self.rotation)
+        return Belt(self.pos, self.size, self.animation, self.ui, rotation=self.rotation)
 
     def render_item(self, surface, offset=(0, 0), debug=False):
         if self.item != None and self.pos != None:
@@ -56,17 +60,17 @@ class Belt(BeltBase):
             self.item.belt_render(surface, pos)
 
 class BeltTurn(BeltBase):
-    def __init__(self, pos, size, animation, io=None, rotation=0, flipped=False):
+    def __init__(self, pos, size, animation, ui, io=None, rotation=0, flipped=False):
             if io == None:
                 if flipped:
                     io = StructureIO({(-1, 0): None}, {(0, 1): None}, self)
                 else:
                     io = StructureIO({(-1, 0): None}, {(0, -1): None}, self)
-            super().__init__("belt_turn", pos, io, size, animation, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation, flipped=flipped)
+            super().__init__("belt_turn", pos, io, size, animation, ui=ui, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation, flipped=flipped)
             self.item: Atom | Molecule | Item | None = None
 
     def copy(self):
-        return BeltTurn(self.pos, self.size, self.animation, rotation=self.rotation, flipped=self.flipped)
+        return BeltTurn(self.pos, self.size, self.animation, self.ui, rotation=self.rotation, flipped=self.flipped)
     
     def render_item(self, surface, offset=(0, 0), debug=False):
         if self.item != None and self.pos != None:
@@ -86,7 +90,7 @@ class BeltTurn(BeltBase):
             #print(self.item.name, " rendered on belt at: ", pos)
 
 class BeltSplitter(BeltBase):
-    def __init__(self, pose, animation, rotation=0, io=None, flipped=False):
+    def __init__(self, pose, animation, ui, rotation=0, io=None, flipped=False):
         if io == None:
             if flipped:
                 m_io = StructureIO({(-1, 0): None}, {(1, 0): None, (0, 1): None}, self)
@@ -94,12 +98,12 @@ class BeltSplitter(BeltBase):
                 m_io = StructureIO({(-1, 0): None}, {(1, 0): None, (0, -1): None}, self)
         else:
             m_io = io
-        super().__init__("belt_splitter", pose, io=m_io, animation=animation, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation, flipped=flipped)
+        super().__init__("belt_splitter", pose, io=m_io, animation=animation, ui=ui, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation, flipped=flipped)
         self.output_option_straight = True
         self.item: Atom | Molecule | Item | None = None
 
     def copy(self):
-        return BeltSplitter(self.pos, self.animation, self.rotation, flipped=self.flipped)
+        return BeltSplitter(self.pos, self.animation, self.ui, self.rotation, flipped=self.flipped)
 
     def update(self):
         if self.item != None:
@@ -140,14 +144,14 @@ class BeltSplitter(BeltBase):
             self.item.belt_render(surface, pos)
 
 class BeltMerger(BeltBase):
-    def __init__(self, pose, animation, rotation=0, io=StructureIO({(0, -1): None, (0, 1): None}, {(1, 0): None})):
+    def __init__(self, pose, animation, ui, rotation=0, io=StructureIO({(0, -1): None, (0, 1): None}, {(1, 0): None})):
         io.m_structure = self
-        super().__init__("belt_merger", pose, io=io, animation=animation, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation)
+        super().__init__("belt_merger", pose, io=io, animation=animation, ui=ui, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation)
         self.input_option_left = True
         self.item: Atom | Molecule | Item | None = None
 
     def copy(self):
-        return BeltMerger(self.pos, self.animation, self.rotation, self.io.copy())
+        return BeltMerger(self.pos, self.animation, self.ui, self.rotation, self.io.copy())
 
     def update(self) -> bool:
         if self.update_output():
