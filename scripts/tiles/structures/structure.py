@@ -180,7 +180,6 @@ class Structure(Item):
                 surface.blit(pygame.transform.rotate(self.animation.img(self.flipped), -self.rotation), pos)   
                 if (debug):
                     pygame.draw.rect(surface, (0, 200, 0) if self.io.connected else (200, 0, 0), pygame.Rect(pos, (4, 4)))
-                
                 return
         else:
             raise UninitiatedValueError("Tile position is None, cannot render tile without a position.")

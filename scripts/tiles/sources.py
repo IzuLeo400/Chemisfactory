@@ -89,4 +89,4 @@ class OxygenSource(Source):
 
 class IronSource(Source):
     def __init__(self, pos, img, size, game):
-        super().__init__(pos, size, img, solid=True, mining_speed=1, difficulty=7, item=Iron())
+        super().__init__(pos, size, img, solid=True, mining_speed=2, difficulty=7, item=Iron())

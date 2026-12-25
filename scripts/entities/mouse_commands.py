@@ -6,7 +6,7 @@ from scripts.tiles.structures.miner import Miner
 from scripts.tiles.structures.structure import Structure
 from scripts.tiles.tile import Tile
 from scripts.tiles.structures.storage import Storage
-from scripts.tiles.structures.Goal import Goal
+from scripts.tiles.structures.goal import Goal
 
 def source_click(self, action) -> bool:
     if issubclass(self.hover_tile.__class__, Source):
@@ -40,10 +40,11 @@ def source_click(self, action) -> bool:
 
 def off_source_build(self) -> bool:
     item = self.ui.manager.get_selected_item()
-    if item == None:
-        if self.hover_tile != None and (issubclass(self.hover_tile.__class__, Storage) or issubclass(self.hover_tile.__class__, Goal)):
+    if self.hover_tile != None and (issubclass(self.hover_tile.__class__, Storage) or issubclass(self.hover_tile.__class__, Goal)):
+        if self.hover_tile.in_range(self.center_pose(), depth=2):
             self.hover_tile.inventory.toggle()
             return True
+    if item == None:
         return False
     if not Tile.in_range_static(self.hover_pose, self.center_pose(), depth=2) or (item.solid and Tile.in_range_static(self.hover_pose, self.center_pose(), depth=1)):
         #Out of range to build or building a solid underneath

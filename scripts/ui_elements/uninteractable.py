@@ -61,7 +61,7 @@ class unInteractable(Window):
 
     def render(self, surface):
         outline = pygame.Surface((self.size[0]*self.tile_size+self.border*2,
-                           self.size[1]*self.tile_size+self.border*(self.top_border//self.border+1)))
+                                   self.size[1]*self.tile_size+self.top_border+self.border))
         outline.fill(self.border_color)
         surface.blit(outline, (self.x - self.border, self.y - self.top_border))
         for item in self.items:

@@ -75,7 +75,10 @@ class Animation:
         return True
 
     def img(self, flip=False):
-        img = self.images[0] if self.img_duration == 0 else self.images[int(self.frame / self.img_duration)]
+        if self.img_duration == 0:
+            img = self.images[0] 
+        else:
+            img = self.images[int(self.frame / self.img_duration)]
         if flip:
             img = pygame.transform.flip(img, False, flip)
         return img

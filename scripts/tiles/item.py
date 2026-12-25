@@ -9,7 +9,6 @@ class Item(Tile):
 
     def render(self, surface, offset=(0, 0), img=None, tilemap=False, debug=False):
         if self.animation != None:
-            self.animation.update()
             surface.blit(self.animation.img(), (offset[0], offset[1]))
 
     def belt_render(self, surface, pos):

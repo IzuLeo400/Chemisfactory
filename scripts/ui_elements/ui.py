@@ -14,6 +14,8 @@ from scripts.ui_elements.text import Text
 from scripts.ui_elements.window import Window
 from scripts.tiles.item import Item
 from scripts.ui_elements.vocab import Vocab
+from scripts.tiles.tile import Tile
+from scripts.ui_elements.goal_info import GoalInfo
 
 class Manager():
     def __init__(self, selected_tile=(None, None), interactable=None):
@@ -50,6 +52,7 @@ class UI:
         self.all_windows = {}
         self.render_order = ["molecule_catalog"]
 
+        self.manager = Manager()
         self.text = Text()
         self.vocab = Vocab(self)
         self.molecule_catalog = Catalog(self, self.vocab)
@@ -57,7 +60,7 @@ class UI:
         self.open_interactables["molecule_catalog"] = self.molecule_catalog
         self.all_windows["molecule_catalog"] = self.molecule_catalog
         
-        
+        self.goal_info = GoalInfo(self)
 
         self.hotbar = Hotbar("hotbar", self, assets["Inventory"], self.text, tile_size, 
                              ( Constants.screen_width/4 - self.tile_size*Constants.hotbar_width/2, Constants.screen_height/2 - self.tile_size*2), 
@@ -69,8 +72,6 @@ class UI:
                                       self.input.get_hotkeys, Constants.inventory_border, Constants.inventory_top_border, draggable=True, exit=True)
         
         self.cursor = Cursor(self, self.input.mouse, assets["Cursor"], Constants.tile_size)
-
-        self.manager = Manager()
         
     def update(self, offset=(0, 0)):
         self.input.update_mouse()
@@ -93,6 +94,10 @@ class UI:
         for i in self.all_windows.copy():
             interactable = self.all_windows[i]
             interactable.background_update()
+
+        if "goal" in self.open_interactables:
+            if not Tile.in_range_static((0, 0), self.game.player.center_pose(), depth=2):
+                self.open_interactables["goal"].close()
 
     def release_item_drag(self, mouse_pose, origin):
         for i in self.open_interactables:

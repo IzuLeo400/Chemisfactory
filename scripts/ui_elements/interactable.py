@@ -312,3 +312,9 @@ class Interactable(Window):
             else:
                 x = self.x + self.tile_size * (self.size[0] - 1)
             surface.blit(self.assets["exit"], (x, self.y - self.top_border + 4))
+
+    def close(self):
+        if self.ui.manager.get_interactable() == self:
+            self.ui.manager.set_selected_tile((None, None))
+            self.ui.manager.set_selected_item(None)
+        super().close()

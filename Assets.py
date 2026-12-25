@@ -11,7 +11,7 @@ assets = {
                 "Structures": {
                     "Miner": Animation(load_tile_sheet('Tiles/Structures/Miner.png')),
                     "Belt": Animation(load_tile_sheet('Tiles/Structures/Belt.png', area=(1, 4), tile_size=16), img_dur=7),
-                    "BeltLeft": Animation(load_tile_sheet('Tiles/Structures/BeltLeft.png', area=(1, 4), tile_size=16), img_dur=7),
+                    "BeltTurn": Animation(load_tile_sheet('Tiles/Structures/BeltLeft.png', area=(1, 4), tile_size=16), img_dur=7),
                     "Bonder": Animation(load_tile_sheet('Tiles/Structures/Bonder.png')),
                     "SuperBonder": Animation(load_tile_sheet('Tiles/Structures/SuperBonder.png')),
                     "BrokenBonder": Animation(load_tile_sheet('Tiles/Structures/BrokenBonder.png')),
@@ -85,6 +85,7 @@ assets = {
                     ")": load_image("UI/font/symbols/).png"),
                     "+": load_image("UI/font/symbols/+.png"),
                     "—": load_image("UI/font/symbols/—.png"),
+                    "/": load_image("UI/font/symbols/slash.png"),
                     
                 },
                 "ProgressBar":{

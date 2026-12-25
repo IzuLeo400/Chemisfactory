@@ -1,7 +1,7 @@
 import pygame
 from Assets import assets
 from scripts.tiles.sources import *
-from scripts.tiles.structures.Goal import Goal
+from scripts.tiles.structures.goal import Goal
 
 NEIGHBOR_OFFSETS = {1: [(-1, -1), (0, -1), (1, -1), (-1, 0), (0, 0), (1, 0),(-1, 1), (0, 1), (1, 1)],
                     2: [(-2, -2), (-2, -1), (-2, 0), (-2, 1), (-2, 2), (-1, 2), (0, 2), (1, 2), (2, 2), (2, 1), (2, 0), (2, -1), (2, -2), (1, -2), (0, -2), (-1, -2)]}

@@ -8,7 +8,7 @@ from scripts.sprites import load_image, load_tile_sheet
 irregular_letters = {"1":3, "7":5, "-":3, "I":3, "M": 5, "Q":5, "T":5, "W":7, "X":3, "Y":5, "R": 5, ",":3, "'":3, ".":3, "%":7, ";":3, "i":1, "j":2, "l":2, "m":5, "q":5, "s":3, "t":3, "w":7, "x":3, "y":5, "(": 2, ")": 2, "+": 3, "—":5}
 
 class Text:
-    letters: dict[str, pygame.Surface | None] = {"0":None, "1":None, "2":None, "3":None, "4":None, "5":None, "6":None, "7":None, "8":None, "9":None, "-":None, ",": None, "'": None, ".":None, "%":None, ";":None, "(": None, ")": None, "+": None, "—":None}
+    letters: dict[str, pygame.Surface | None] = {"0":None, "1":None, "2":None, "3":None, "4":None, "5":None, "6":None, "7":None, "8":None, "9":None, "-":None, ",": None, "'": None, ".":None, "%":None, ";":None, "(": None, ")": None, "+": None, "—":None, "/":None}
 
     def __init__(self):
         self.letter_gap = Constants.letter_gap
@@ -46,10 +46,10 @@ class Text:
                     last_space = idx
         lines.append(text)
 
-    def box_render(self, text, surface, pose):
-        box = pygame.Surface((self.text_length(text)+1, 8))
-        box.fill((62, 185, 133))
-        self.render(text, box, (1, 1))
+    def box_render(self, text, surface, pose=(0,0), offset=(1, 1), color=(62, 185, 133), size=1):
+        box = pygame.Surface(((self.text_length(text)+1)*size, 8*size))
+        box.fill(color)
+        self.render(text, box, (offset[0] * size, offset[1] * size), size=size)
         surface.blit(box, pose)
 
     def render(self, text: str, surface: pygame.Surface, pose: tuple[int, int], size=1, formula=False):
