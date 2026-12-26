@@ -45,6 +45,7 @@ class PhysicsEntity:
         if action != self.action.m_name and self.entity_actions[action].start():
             #print(f"Changing action from {self.action.m_name} to {action}")
             self.action.end(interrupted=True)
+            self.last_action = self.action.m_name
             self.action = self.entity_actions[action]
             self.animation = assets[self.type][self.action.m_name][self.direction].copy()
 

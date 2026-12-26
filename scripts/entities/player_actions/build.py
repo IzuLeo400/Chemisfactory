@@ -66,6 +66,7 @@ class Build(ProgressAction):
                     #        print(tilemap[self.location].io.outputs[output].io.inputs)
                     #print("connected: ", tilemap[self.location].io.connected)
                 self.m_entity.action_trigger = "Cancel"
+                self.m_entity.last_action = f"Build_{self.structure.name}"
                 #Action Successful
                 return super().end(False)
             else:

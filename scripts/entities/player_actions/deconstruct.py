@@ -56,6 +56,7 @@ class Deconstruct(ProgressAction):
                     #print("deconstructing structure: ", self.structure.name, " at location: ", self.location)
                 structure.update_io(tilemap)
                 self.m_entity.action_trigger = "Cancel"
+                self.m_entity.last_action = f"Deconstruct_{structure.name}"
                 return super().end(False)
             else:
                 self.m_entity.action_trigger = "Cancel"

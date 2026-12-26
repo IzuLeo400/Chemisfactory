@@ -19,7 +19,6 @@ class TaskManager(): #Control-Alt-Delete am I right
         miner = Miner((0, 0), 16, assets["Tiles"]["Structures"]["Miner"])
         bonder = Bonder((0, 0), animation=assets["Tiles"]["Structures"]["Bonder"], ui=ui)
         self.tasks = [
-            Task([(Hydrogen(), 1, 0)], []),
             Task([(Hydrogen(), 3, 0), (Oxygen(), 3, 0), (Iron(), 3, 0)], [(belt, 60), (belt_turn, 25), (miner, 5)]), 
             Task([(Hydrogen(), 30, 0), (Oxygen(), 20, 0), (Iron(), 10, 0)], [(belt, 60), (belt_turn, 10), (miner, 3), (bonder, 3)]), 
         ]

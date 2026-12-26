@@ -47,6 +47,8 @@ class Mine(ProgressAction):
                 self.ui.add_item(self.source.item)
             else:
                 self.m_entity.action_trigger = "Cancel"
+                if self.source != None:
+                    self.m_entity.last_action = f"Mine_{self.source.item.name}"
                 return super().end(True)
         return super().end(interrupted)
         

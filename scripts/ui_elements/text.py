@@ -24,7 +24,7 @@ class Text:
                 text_length += self.letter_width
         return text_length
 
-    def paragraph_render(self, text:str, size, surface :pygame.Surface | None = None, pose: tuple[int, int] = (0, 0)):
+    def paragraph_render(self, text:str, size: int, surface :pygame.Surface | None = None, pose: tuple[int, int] = (0, 0)) -> int:
         lines = []
         self.paragraph_recursion(text, lines, size)
         count = 0

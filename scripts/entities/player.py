@@ -44,6 +44,7 @@ class Player(PhysicsEntity):
         self.entity_actions["Mine"] = Mine(self, self.ui)
         self.entity_actions["Build"] = Build(self, self.ui)
         self.entity_actions["Deconstruct"] = Deconstruct(self, self.ui)
+        self.last_action = None
 
 
     def update_movement(self, movement=(0, 0, 0, 0)):
