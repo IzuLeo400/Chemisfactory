@@ -27,12 +27,14 @@ class TaskManager(): #Control-Alt-Delete am I right
             Task([(Hydrogen(), 2, 0)], []), 
             Task([(Hydrogen(), 5, 0), (Oxygen(), 3, 0), (Iron(), 2, 0)], [(belt, 30), (belt_turn, 10), (miner, 5)]), 
             Task([(Hydrogen(), 30, 0), (Oxygen(), 20, 0), (Iron(), 10, 0)], [(belt, 40), (belt_turn, 25), (miner, 3), (bonder, 5)]), 
-            Task([(Hydroxyl(), 10, 0), (Hydridoiron(), 10, 0), (Wustite(), 10, 0)], [(belt, 80), (miner, 12), (bonder, 10), (storage, 5)]), 
-            Task([(Water(), 20, 0), (HydrogenPeroxide(), 20, 0)], [(bonder, 20), (belt_turn, 50), (belt_splitter, 10), (belt_merger, 10)]), 
-            Task([(Dihydrogen(), 30, 0), (Dioxygen(), 30, 0)], [(storage, 10), (miner, 22)]), 
-            Task([(FerrylIon(), 50, 0), (Magnetite(), 40, 0), (Hematite(), 30, 0)], [(storage, 10), (belt_splitter, 15), (belt_merger, 15)]), 
-            Task([(IronOxyhydroxide(), 25, 0), (Monohydroxoiron(), 50, 0)], [(belt, 200), (belt_turn, 80), (bonder, 20)]), 
-            Task([(IronHydroxide(), 100, 0)], [])
+            Task([(Hydroxyl(), 10, 0), (Hydridoiron(), 10, 0), (Wustite(), 10, 0)], [(belt, 80), (miner, 10), (bonder, 10), (storage, 5)]),
+            Task([(Dihydrogen(), 20, 0), (Dioxygen(), 20, 0)], [(storage, 10), (miner, 10)]),  
+            Task([(Water(), 25, 0), (HydrogenPeroxide(), 25, 0)], [(bonder, 20), (belt_turn, 40), (belt_splitter, 10), (belt_merger, 10)]), 
+            Task([(FerrylIon(), 50, 0)], [(storage, 10), (belt_splitter, 15), (belt_merger, 15)]), 
+            Task([(Hematite(), 30, 0), (Magnetite(), 40, 0)], [(belt, 100), (belt_turn, 50)]), 
+            Task([(IronOxyhydroxide(), 25, 0), (Monohydroxoiron(), 30, 0)], [(belt, 200), (belt_turn, 80), (bonder, 20)]), 
+            Task([(IronHydroxide(), 50, 0)], [])
+            
         ]
 
     def next(self) -> Task | None:
@@ -81,7 +83,7 @@ class Goal(Structure):
         ui.tutorial.tutorial.task_manager = self.task_manager
         self.ui = ui
 
-    def has_item(self):
+    def has_item(self, output_dir):
         return False
                 
     def add_item(self, item, output_dir) -> bool:

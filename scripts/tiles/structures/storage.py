@@ -14,7 +14,7 @@ class Storage(Structure):
         self.inventory = Interactable(f"storage_{pose}", ui, assets["UI"]["Inventory"], ui.text, 24, pose=pose, size=(3, 3), border=Constants.inventory_border, top_border=Constants.inventory_top_border, draggable=True, exit=True, is_open=False,)
         self.ui = ui
 
-    def has_item(self):
+    def has_item(self, output_dir):
         return False
 
     def add_item(self, item, output_dir):

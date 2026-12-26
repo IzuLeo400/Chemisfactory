@@ -44,7 +44,7 @@ class GoalInfo(unInteractable):
                 reward_list[reward_idx][0].render(surface, (pos[0] + x - 28 - 17 * 2, pos[1] + 16 + reward_idx * 20), tilemap=False)
                 self.text.render(str(reward_list[reward_idx][1]), surface, (pos[0] + x - 8 - 17 * 2, pos[1] + 18 + reward_idx * 20), size=2)
         else:
-            x = 150
+            x = self.text.text_length("VICTORY (for now)") * 2 + 8
             y = 12 + 8 #Title size + border 
             self.border = (x//2)
             self.top_border = (y-x//2)
@@ -52,6 +52,6 @@ class GoalInfo(unInteractable):
                 self.y += self.top_border - self.last_top_border 
             self.last_top_border = self.top_border
             super().render(surface)
-            pos = (self.x - self.border + 2, self.y - self.top_border + 4)
+            pos = (self.x - self.border + 4, self.y - self.top_border + 4)
             self.text.render("VICTORY (for now)", surface, pos, size=2)
             

@@ -131,7 +131,7 @@ class FerrylIon(Molecule):
 class Hematite(Molecule):
     def __init__(self):
         super().__init__("Hematite", "Fe2O3", item1=Wustite(), item2=FerrylIon(), animation=assets["Items"]["Molecules"]["Hematite"], belt_img=assets["Items"]["Molecules"]["BeltHematite"],
-                         description="Hematite is a mineral form of iron(III) oxide that serves as one of the world's main iron ores and the primary ingredient in everyday rust. Even though it usually looks like a shiny metallic gray rock, scratching it leaves behind a bright blood-red powder—which is how it got its name from the Greek word for blood.")
+                         description="Hematite is a mineral form of iron(III) oxide that serves as one of the world's main iron ores and the primary ingredient in everyday rust. Even though it usually looks like a shiny metallic gray rock, scratching it leaves behind a bright blood-red powder—which is how it got its name from the Greek word for blood.", color=(15, 150, 75))
 
     def copy(self):
         return Hematite()
@@ -139,7 +139,7 @@ class Hematite(Molecule):
 class Magnetite(Molecule):
     def __init__(self):
         super().__init__("Magnetite", "Fe3O4", item1=Wustite(), item2=Hematite(), animation=assets["Items"]["Molecules"]["Magnetite"], belt_img=assets["Items"]["Molecules"]["BeltMagnetite"],
-                         description="Magnetite is a naturally magnetic black mineral containing two different oxidation states of iron, and when permanently magnetized, it is known as lodestone. It is so sensitive to magnetic fields that it locks in the direction of Earth's magnetism when lava cools, giving scientists a permanent geological record of how Earth's magnetic poles have flipped over millions of years.")
+                         description="Magnetite is a naturally magnetic black mineral containing two different oxidation states of iron, and when permanently magnetized, it is known as lodestone. It is so sensitive to magnetic fields that it locks in the direction of Earth's magnetism when lava cools, giving scientists a permanent geological record of how Earth's magnetic poles have flipped over millions of years.", color=(30, 100, 60))
 
     def copy(self):
         return Magnetite()
@@ -147,7 +147,7 @@ class Magnetite(Molecule):
 class IronOxyhydroxide(Molecule):
     def __init__(self):
         super().__init__("Iron Oxyhydroxide", "FeO(OH)", item1=Wustite(), item2=Hydroxyl(), animation=assets["Items"]["Molecules"]["IronOxyhydroxide"], belt_img=assets["Items"]["Molecules"]["BeltIronOxyhydroxide"],
-                         description="Iron Oxyhydroxide naturally occurs as minerals like goethite and lepidocrocite, serving as a primary component of rust and rich, colorful soils. Early humans actually ground these earthy yellow and red minerals into pigments to create some of the world's oldest prehistoric cave paintings.")
+                         description="Iron Oxyhydroxide naturally occurs as minerals like goethite and lepidocrocite, serving as a primary component of rust and rich, colorful soils. Early humans actually ground these earthy yellow and red minerals into pigments to create some of the world's oldest prehistoric cave paintings.", color=(200, 180, 90))
 
     def copy(self):
         return IronOxyhydroxide()
@@ -155,7 +155,7 @@ class IronOxyhydroxide(Molecule):
 class Monohydroxoiron(Molecule):
     def __init__(self):
         super().__init__("Monohydroxoiron", "FeOH", item1=Iron(), item2=Hydroxyl(), animation=assets["Items"]["Molecules"]["Monohydroxoiron"], belt_img=assets["Items"]["Molecules"]["BeltMonohydroxoiron"],
-                         description="Monohydroxoiron is a reactive AQUEOUS species formed when iron partially HYDROLYZES in water. It acts as an important chemical stepping stone in natural waterways, helping bridge the gap between dissolved iron ions and solid rust minerals.", vocab=["aqueous", "hydrolyze"])
+                         description="Monohydroxoiron is a reactive AQUEOUS species formed when iron partially HYDROLYZES in water. It acts as an important chemical stepping stone in natural waterways, helping bridge the gap between dissolved iron ions and solid rust minerals.", vocab=["aqueous", "hydrolyze"], color=(130, 50, 180))
 
     def copy(self):
         return Monohydroxoiron()
@@ -163,7 +163,7 @@ class Monohydroxoiron(Molecule):
 class IronHydroxide(Molecule):
     def __init__(self):
         super().__init__("Iron Hydroxide", "Fe(OH)2", item1=Monohydroxoiron(), item2=Hydroxyl(), animation=assets["Items"]["Molecules"]["IronHydroxide"], belt_img=assets["Items"]["Molecules"]["BeltIronHydroxide"],
-                         description="Iron Hydroxide is a compound that forms a pale green solid when iron reacts in oxygen-free, basic water solutions. Geologists call this compound 'green rust,' and some scientists believe it played a crucial role in helping spark the very first chemical reactions of life on ancient Earth.")
+                         description="Iron Hydroxide is a compound that forms a pale green solid when iron reacts in oxygen-free, basic water solutions. Geologists call this compound 'green rust,' and some scientists believe it played a crucial role in helping spark the very first chemical reactions of life on ancient Earth.", color=(150, 90, 150))
 
     def copy(self):
         return IronHydroxide()

@@ -286,7 +286,8 @@ class Interactable(Window):
                     if f"{item.name}_info" in self.ui.all_windows:
                         self.ui.all_windows[f"{item.name}_info"].toggle()
                     else:
-                        self.ui.create_new_structure_info(item)
+                        if issubclass(item.__class__, Structure):
+                            self.ui.create_new_structure_info(item)
                     #quantity = self.items[idx].get_quantity()
                     #if quantity % 2 == 1 or quantity == 0:
                     #    quantity = quantity//2+1

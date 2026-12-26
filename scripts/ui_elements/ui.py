@@ -174,11 +174,11 @@ class UI:
     def create_new_structure_info(self, structure):
         x = 250
         pose = ((int)(Constants.screen_width/2 - x + (random() * 50)), 25-(int)(random() * 50))
-        StructureInfo(structure.name, structure, self, self.text, pose=pose, size=(x, self.text.paragraph_render(structure.description, x) * 8 + 20), draggable=True, exit=True, is_open=True, border_color=((140, 140, 140)))
+        StructureInfo(structure.name, structure, self, self.text, pose=pose, size=(x, self.text.paragraph_render(structure.description, x-8) * 8 + 20), draggable=True, exit=True, is_open=True, border_color=((140, 140, 140)))
 
     def create_new_info(self, molecule):
         x = 275
         pose = ((int)(Constants.screen_width/2 - x + (random() * 50)), 25-(int)(random() * 50))
-        self.molecule_catalog.items.append(MoleculeInfo(molecule.name, molecule, self, self.text, pose=pose, size=(x, self.text.paragraph_render(molecule.description, x) * 8 + 20), draggable=True, exit=True, is_open=True, border_color=molecule.color))
+        self.molecule_catalog.items.append(MoleculeInfo(molecule.name, molecule, self, self.text, pose=pose, size=(x, self.text.paragraph_render(molecule.description, x-8) * 8 + 20), draggable=True, exit=True, is_open=True, border_color=molecule.color))
         Molecule.created_molecules.append(molecule.name)
         self.vocab.add_terms(molecule.vocab)

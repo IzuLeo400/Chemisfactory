@@ -15,4 +15,4 @@ class MoleculeInfo(Interactable):
         self.text.render(f"{self.id}-{self.molecule.formula}", surface, pos, size=2, formula=True)
         pos = (pos[0] + self.border * 2 - 48, pos[1] - 2)
         self.molecule.render(surface, pos)
-        self.text.paragraph_render(self.molecule.description, self.border*2, surface, (self.x - self.border + 2, self.y - self.top_border + 20))
+        self.text.paragraph_render(self.molecule.description, self.border*2-8, surface, (self.x - self.border + 2, self.y - self.top_border + 20))

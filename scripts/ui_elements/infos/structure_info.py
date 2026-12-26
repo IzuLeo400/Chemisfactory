@@ -15,7 +15,7 @@ class StructureInfo(Interactable):
         pos = (self.x - self.border + 2, self.y - self.top_border + 2)
         self.structure.render(surface, pos, tilemap=False)
 
-        pos = (pos[0] + self.text.text_length(self.structure.name) + 4, pos[1] + 2)
+        pos = (pos[0] + 20, pos[1] + 2)
         self.text.render(self.structure.name, surface, pos, size=2)
 
-        self.text.paragraph_render(self.structure.description, self.border*2, surface, (self.x - self.border + 2, self.y - self.top_border + 20))
+        self.text.paragraph_render(self.structure.description, self.border*2 - 8, surface, (self.x - self.border + 2, self.y - self.top_border + 20))
