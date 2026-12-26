@@ -17,6 +17,7 @@ from scripts.ui_elements.infos.vocab import Vocab
 from scripts.tiles.tile import Tile
 from scripts.ui_elements.infos.goal_info import GoalInfo
 from scripts.ui_elements.infos.structure_info import StructureInfo
+from scripts.ui_elements.infos.tutorial_info import TutorialInfo
 
 class Manager():
     def __init__(self, selected_tile=(None, None), interactable=None):
@@ -71,6 +72,8 @@ class UI:
                                       (Constants.screen_width/4 - tile_size*(Constants.inventory_width-1)/2, Constants.screen_height/4 - self.tile_size*Constants.inventory_height/2),
                                       (Constants.inventory_width, Constants.inventory_height), 
                                       self.input.get_hotkeys, Constants.inventory_border, Constants.inventory_top_border, draggable=True, exit=True)
+
+        self.tutorial = TutorialInfo(self)
         
         self.cursor = Cursor(self, self.input.mouse, assets["Cursor"], Constants.tile_size)
         
@@ -109,10 +112,10 @@ class UI:
                     return interactable.release_item_drag(idx, origin, origin.manager.get_drag_quantity())
         return False
 
-    def render(self, surface):
+    def render(self, surface, offset=(0, 0)):
         for name in self.render_order:
             interactable = self.open_interactables[name]
-            interactable.render(surface)      
+            interactable.render(surface, offset)      
         if self.debug:
             pose = self.cursor.pose()
             self.text.box_render(f"x{pose[0]}y{pose[1]}", surface, (2,2))

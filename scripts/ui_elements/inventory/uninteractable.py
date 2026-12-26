@@ -59,7 +59,7 @@ class unInteractable(Window):
                 return True
         return False
 
-    def render(self, surface):
+    def render(self, surface, offset=(0, 0)):
         outline = pygame.Surface((self.size[0]*self.tile_size+self.border*2,
                                    self.size[1]*self.tile_size+self.top_border+self.border))
         outline.fill(self.border_color)

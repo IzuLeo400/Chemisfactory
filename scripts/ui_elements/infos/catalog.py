@@ -15,7 +15,7 @@ class Catalog():
         self.tile_size = tile_size
         self.vocab = vocab
 
-    def render(self, surface:pygame.Surface):
+    def render(self, surface:pygame.Surface, offset=(0,0)):
         idx = 0
         for idx in range(len(self.items)):
             pos = (0, Catalog.y*idx + Constants.screen_height/4 - Catalog.y*len(self.items)/2)

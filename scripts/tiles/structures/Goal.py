@@ -9,6 +9,7 @@ from scripts.tiles.molecule import *
 from scripts.tiles.structures.belt import *
 from scripts.tiles.structures.miner import Miner
 from scripts.tiles.structures.bonder import Bonder
+from scripts.tiles.structures.storage import Storage
 
 class TaskManager(): #Control-Alt-Delete am I right
     def __init__(self, ui):
@@ -16,15 +17,28 @@ class TaskManager(): #Control-Alt-Delete am I right
 
         belt = Belt((0, 0), 16, assets["Tiles"]["Structures"]["Belt"], ui)
         belt_turn = BeltTurn((0, 0), 16, assets["Tiles"]["Structures"]["BeltTurn"], ui)
+        belt_splitter = BeltSplitter((0, 0), assets["Tiles"]["Structures"]["BeltSplitter"], ui)
+        belt_merger = BeltMerger((0, 0), assets["Tiles"]["Structures"]["BeltMerger"], ui)
         miner = Miner((0, 0), 16, assets["Tiles"]["Structures"]["Miner"])
         bonder = Bonder((0, 0), animation=assets["Tiles"]["Structures"]["Bonder"], ui=ui)
+        storage = Storage((0, 0), animation=assets["Tiles"]["Structures"]["Storage"], ui=ui)
+
         self.tasks = [
-            Task([(Hydrogen(), 3, 0), (Oxygen(), 3, 0), (Iron(), 3, 0)], [(belt, 60), (belt_turn, 25), (miner, 5)]), 
-            Task([(Hydrogen(), 30, 0), (Oxygen(), 20, 0), (Iron(), 10, 0)], [(belt, 60), (belt_turn, 10), (miner, 3), (bonder, 3)]), 
+            Task([(Hydrogen(), 2, 0)], []), 
+            Task([(Hydrogen(), 5, 0), (Oxygen(), 3, 0), (Iron(), 2, 0)], [(belt, 30), (belt_turn, 10), (miner, 5)]), 
+            Task([(Hydrogen(), 30, 0), (Oxygen(), 20, 0), (Iron(), 10, 0)], [(belt, 40), (belt_turn, 25), (miner, 3), (bonder, 5)]), 
+            Task([(Hydroxyl(), 10, 0), (Hydridoiron(), 10, 0), (Wustite(), 10, 0)], [(belt, 80), (miner, 12), (bonder, 10), (storage, 5)]), 
+            Task([(Water(), 30, 0), (HydrogenPeroxide(), 30, 0)], [(bonder, 20), (belt_turn, 50), (belt_splitter, 10), (belt_merger, 10)]), 
+            Task([(Dihydrogen(), 30, 0), (Dioxygen(), 30, 0)], [(storage, 10), (miner, 22)]), 
+            Task([(FerrylIon(), 50, 0), (Magnetite(), 40, 0), (Hematite(), 30, 0)], [(storage, 10), (belt_splitter, 15), (belt_merger, 15)]), 
+            Task([(IronOxyhydroxide(), 25, 0), (Monohydroxoiron(), 50, 0)], [(belt, 200), (belt_turn, 80), (bonder, 20)]), 
+            Task([(IronHydroxide(), 100, 0)], [])
         ]
 
-    def next(self) -> Task:
+    def next(self) -> Task | None:
         self.task_idx += 1
+        if self.task_idx == len(self.tasks):
+            return None
         return self.tasks[self.task_idx]
         
 class Task():
@@ -59,19 +73,19 @@ class Task():
 class Goal(Structure):
     def __init__(self, pose, animation, ui, rotation=0):
         super().__init__("goal", pose, StructureIO({(-1, 0): None, (1, 0): None, (0, -1): None,(0, 1): None}, {}, self), 16, animation, solid=True, rotation=rotation, build_speed=0, 
-                         description="To get more cool buildings you have to deliver the requested items into this structures maw. It eats everything. Left click on it to open manual input or hook it up to belts to deliver autonomously.")
+                         description="To get more cool buildings you have to deliver the requested items into this structures maw. It is hungry. Hook it up to belts to deliver molecules and atoms autonomously or left click on it to open manual input")
         self.inventory = Interactable("goal", ui, assets["UI"]["Inventory"], ui.text, 24, pose=(450, 352), size=(1, 1), border=Constants.inventory_border*2, top_border=Constants.inventory_border*2, draggable=True, exit=False, is_open=False, border_color=((60, 157, 95)))
         self.task_manager = TaskManager(ui)
         self.task = self.task_manager.next()
         ui.goal_info.goal = self
+        ui.tutorial.tutorial.task_manager = self.task_manager
         self.ui = ui
                 
     def add_item(self, item, output_dir) -> bool:
-        print(item.name)
         if item.name not in Molecule.created_molecules:
-            print("created")
             self.ui.create_new_info(item)
-        self.task.add_item(item)
+        if self.task != None:
+            self.task.add_item(item)
         return True
 
     def update(self) -> bool:
@@ -80,12 +94,14 @@ class Goal(Structure):
             if issubclass(item.__class__, Molecule) or issubclass(item.__class__, Atom):
                 if item.name not in Molecule.created_molecules:
                     self.ui.create_new_info(item)
-            self.inventory.items[(0, 0)].subtract(self.task.add_item(self.inventory.items[(0, 0)].get_item(), self.inventory.items[(0, 0)].get_quantity()))
+            if self.task != None:
+                self.inventory.items[(0, 0)].subtract(self.task.add_item(self.inventory.items[(0, 0)].get_item(), self.inventory.items[(0, 0)].get_quantity()))
+        
+        if self.task != None:
+            if self.task.complete:
+                for reward in self.task.rewards:
+                    self.ui.add_item(reward[0], reward[1])
+                self.task = self.task_manager.next()
 
-            
-        if self.task.complete:
-            for reward in self.task.rewards:
-                self.ui.add_item(reward[0], reward[1])
-            self.task = self.task_manager.next()
         return True
     

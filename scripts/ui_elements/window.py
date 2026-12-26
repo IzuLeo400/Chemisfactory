@@ -162,7 +162,7 @@ class Window:
         else:
             self.open()
 
-    def render(self, surface):
+    def render(self, surface, offset=(0,0)):
         top_border = self.top_border
         border = self.border+1
         outline = pygame.Surface((self.size[0]+self.border*2,

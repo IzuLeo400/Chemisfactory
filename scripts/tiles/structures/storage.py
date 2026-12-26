@@ -8,7 +8,7 @@ from constants import Constants
 
 class Storage(Structure):
     def __init__(self, pose, animation, ui, rotation=0):
-        super().__init__("storage", pose, StructureIO({(-1, 0): None}, {}, self), 16, animation, buienld_speed=3, build_difficulty=4, solid=False, rotation=rotation, 
+        super().__init__("storage", pose, StructureIO({(-1, 0): None}, {}, self), 16, animation, build_speed=3, build_difficulty=4, solid=False, rotation=rotation, 
                          description="You can store items in here. Right click to open its inventory.")
         pose = (50 + (int)(random() * 50), 50 + (int)(random() * 50))
         self.inventory = Interactable(f"storage_{pose}", ui, assets["UI"]["Inventory"], ui.text, 24, pose=pose, size=(3, 3), border=Constants.inventory_border, top_border=Constants.inventory_top_border, draggable=True, exit=True, is_open=False,)

@@ -10,8 +10,8 @@ class StructureInfo(Interactable):
         super().__init__(id=f"{name}_info", ui=ui, assets=assets["UI"]["Inventory"], text=text, tile_size=Constants.tile_size, pose=pose, size=(0, 0), border=(size[0]//2), top_border=(size[1]-size[0]//2), draggable=draggable, exit=exit, is_open=is_open, border_color=border_color)
         self.structure = structure
 
-    def render(self, surface):
-        super().render(surface)
+    def render(self, surface, offset=(0,0)):
+        super().render(surface, offset)
         pos = (self.x - self.border + 2, self.y - self.top_border + 2)
         self.structure.render(surface, pos, tilemap=False)
 

@@ -85,7 +85,7 @@ class Game:
         self.tilemap.render_items(self.display, render_scroll)
         self.ui.render_cursor(self.display, render_scroll)
         self.player.render(self.display, render_scroll)
-        self.ui.render(self.display)
+        self.ui.render(self.display, render_scroll)
 
         self.screen.blit(
             pygame.transform.scale(self.display, self.screen.get_size()),

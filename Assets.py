@@ -87,6 +87,7 @@ assets = {
                     "—": load_image("UI/font/symbols/—.png"),
                     "/": load_image("UI/font/symbols/slash.png"),
                     "?": load_image("UI/font/symbols/question.png"),
+                    "!": load_image("UI/font/symbols/!.png"),
                     
                 },
                 "ProgressBar":{

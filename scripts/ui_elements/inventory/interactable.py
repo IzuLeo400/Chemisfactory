@@ -282,7 +282,11 @@ class Interactable(Window):
                 if type == "right":
                     self.manager.initiate_item_drag(mouse_pose, 1, type)
                 if type == "middle":
-                    self.ui.create_new_structure_info(self.items[idx].get_item())
+                    item = self.items[idx].get_item()
+                    if f"{item.name}_info" in self.ui.all_windows:
+                        self.ui.all_windows[f"{item.name}_info"].toggle()
+                    else:
+                        self.ui.create_new_structure_info(item)
                     #quantity = self.items[idx].get_quantity()
                     #if quantity % 2 == 1 or quantity == 0:
                     #    quantity = quantity//2+1
@@ -293,7 +297,7 @@ class Interactable(Window):
             if type != None:
                 super().inventory_click(mouse_pose, type)
 
-    def render(self, surface):
+    def render(self, surface, offset=(0, 0)):
         outline = pygame.Surface((self.size[0]*self.tile_size+self.border*2,
                            self.size[1]*self.tile_size+self.top_border+self.border))
         outline.fill(self.border_color)
