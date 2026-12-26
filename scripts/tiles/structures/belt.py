@@ -47,7 +47,7 @@ class BeltBase(Structure):
 class Belt(BeltBase):
     def __init__(self, pos, size, animation, ui, rotation=0):
         super().__init__("belt", pos, StructureIO({(-1, 0): None}, {(1, 0): None}, self), size, animation, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation, ui=ui,
-                         description="The gold standard for moving items from one side to the other autonomously. Moves 60 items per minute.")
+                         description="The gold standard for moving items from one place to the other autonomously.")
         self.item: Atom | Molecule | Item | None = None
         self.name = "belt"
 

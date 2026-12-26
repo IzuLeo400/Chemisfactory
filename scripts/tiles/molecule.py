@@ -69,7 +69,7 @@ class Molecule(Item):
 class Dihydrogen(Molecule):
     def __init__(self):
         super().__init__("Dihydrogen", "H2", item1=Hydrogen(), item2=Hydrogen(), animation=assets["Items"]["Molecules"]["Dihydrogen"], belt_img=assets["Items"]["Molecules"]["BeltDihydrogen"],
-                         description="Dihydrogen is a colorless, odorless, and highly flammable diatomic gas made of two bonded hydrogen atoms. It is the lightest gas in existence—which made it great for lifting early airships, right up until the infamous Hindenburg disaster earned it a permanent 'Not to be used in Blimps!' warning label.")
+                         description="Dihydrogen is a colorless, odorless, and highly flammable diatomic gas made of two bonded hydrogen atoms. It is the lightest gas in existence—which made it great for lifting early airships, right up until the infamous Hindenburg disaster earned it a permanent 'Not to be used in Blimps!' warning label.", color=((55, 180, 120)))
 
     def copy(self):
         return Dihydrogen()

@@ -13,10 +13,21 @@ class Tilemap:
         self.tilemap = {}
 
         self.tilemap[(-2, -3)] = HydrogenSource((-2, -3), assets["Tiles"]["Sources"]["HydrogenSource"], self.tile_size, game)
+        self.tilemap[(9, 9)] = HydrogenSource((9, 9), assets["Tiles"]["Sources"]["HydrogenSource"], self.tile_size, game)
+        self.tilemap[(-5, -10)] = HydrogenSource((-5, -10), assets["Tiles"]["Sources"]["HydrogenSource"], self.tile_size, game)
+        self.tilemap[(8, -2)] = HydrogenSource((8, -2), assets["Tiles"]["Sources"]["HydrogenSource"], self.tile_size, game)
+        self.tilemap[(1, 10)] = HydrogenSource((1, 10), assets["Tiles"]["Sources"]["HydrogenSource"], self.tile_size, game)
+        self.tilemap[(-6, 5)] = HydrogenSource((-6, 5), assets["Tiles"]["Sources"]["HydrogenSource"], self.tile_size, game)
         self.tilemap[(-2, -1)] = OxygenSource((-2, -1), assets["Tiles"]["Sources"]["OxygenSource"], self.tile_size, game)
         self.tilemap[(3, 4)] = IronSource((3, 4), assets["Tiles"]["Sources"]["IronSource"], self.tile_size, game)
+        self.tilemap[(6, -8)] = IronSource((6, -8), assets["Tiles"]["Sources"]["IronSource"], self.tile_size, game)
+        self.tilemap[(-12, -11)] = IronSource((-12, -11), assets["Tiles"]["Sources"]["IronSource"], self.tile_size, game)
+        self.tilemap[(5, 12)] = IronSource((5, 12), assets["Tiles"]["Sources"]["IronSource"], self.tile_size, game)
         self.tilemap[(-4, 4)] = HydrogenSource((-4, 4), assets["Tiles"]["Sources"]["HydrogenSource"], self.tile_size, game)
         self.tilemap[(4, -4)] = OxygenSource((4, -4), assets["Tiles"]["Sources"]["OxygenSource"], self.tile_size, game)
+        self.tilemap[(10, -8)] = OxygenSource((10, -8), assets["Tiles"]["Sources"]["OxygenSource"], self.tile_size, game)
+        self.tilemap[(-16, 0)] = OxygenSource((16, 0), assets["Tiles"]["Sources"]["OxygenSource"], self.tile_size, game)
+        self.tilemap[(8, 9)] = OxygenSource((8, 9), assets["Tiles"]["Sources"]["OxygenSource"], self.tile_size, game)
         self.tilemap[(0, 0)] = Goal((0, 0), assets["Tiles"]["Structures"]["Goal"], self.game.ui)
 
     def point_to_loc(self, pos):
