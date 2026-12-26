@@ -27,6 +27,15 @@ class Bonder(Structure):
                 return True
         return False
 
+    def has_item(self, input_direction):
+        if input_direction[0] + input_direction[1] <= -1:
+            if self.neg_item is not None:
+                return True
+        elif input_direction[0] + input_direction[1] >= 1:
+            if self.pos_item is not None:
+                return True
+        return False
+
     def update(self):
         #print("update bonder")
         if not self.stopped and self.pos_item != None and self.neg_item != None:

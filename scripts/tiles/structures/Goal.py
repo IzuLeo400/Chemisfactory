@@ -80,6 +80,9 @@ class Goal(Structure):
         ui.goal_info.goal = self
         ui.tutorial.tutorial.task_manager = self.task_manager
         self.ui = ui
+
+    def has_item(self):
+        return False
                 
     def add_item(self, item, output_dir) -> bool:
         if item.name not in Molecule.created_molecules:

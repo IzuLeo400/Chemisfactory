@@ -55,8 +55,6 @@ class Molecule(Item):
             molecule = Molecules[item2.name][item1.name]
         else:
             return None
-        Molecule.create_info(item1, ui)
-        Molecule.create_info(item2, ui)
         Molecule.create_info(molecule, ui)
         return molecule
 

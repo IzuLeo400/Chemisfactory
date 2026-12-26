@@ -26,8 +26,8 @@ class Tilemap:
         self.tilemap[(-4, 4)] = HydrogenSource((-4, 4), assets["Tiles"]["Sources"]["HydrogenSource"], self.tile_size, game)
         self.tilemap[(4, -4)] = OxygenSource((4, -4), assets["Tiles"]["Sources"]["OxygenSource"], self.tile_size, game)
         self.tilemap[(10, -8)] = OxygenSource((10, -8), assets["Tiles"]["Sources"]["OxygenSource"], self.tile_size, game)
-        self.tilemap[(-16, 0)] = OxygenSource((16, 0), assets["Tiles"]["Sources"]["OxygenSource"], self.tile_size, game)
-        self.tilemap[(8, 9)] = OxygenSource((8, 9), assets["Tiles"]["Sources"]["OxygenSource"], self.tile_size, game)
+        self.tilemap[(-16, 0)] = OxygenSource((-16, 0), assets["Tiles"]["Sources"]["OxygenSource"], self.tile_size, game)
+        self.tilemap[(-12, 4)] = OxygenSource((-12, 4), assets["Tiles"]["Sources"]["OxygenSource"], self.tile_size, game)
         self.tilemap[(0, 0)] = Goal((0, 0), assets["Tiles"]["Structures"]["Goal"], self.game.ui)
 
     def point_to_loc(self, pos):

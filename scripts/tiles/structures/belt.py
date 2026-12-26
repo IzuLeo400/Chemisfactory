@@ -18,6 +18,9 @@ class BeltBase(Structure):
         else:
             return False
 
+    def has_item(self):
+        return self.item != None
+
     def delete(self):
         if self.item != None and self.ui != None:
             self.ui.add_item(self.item)
@@ -101,7 +104,7 @@ class BeltSplitter(BeltBase):
         else:
             m_io = io
         super().__init__("belt splitter", pose, io=m_io, animation=animation, ui=ui, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation, flipped=flipped,
-                         description="A belt with two outputs that alternates evenly between them. Be careful not to let any of those outputs back up though.")
+                         description="A belt with two outputs that alternates between them.")
         self.output_option_straight = True
         self.item: Atom | Molecule | Item | None = None
 
@@ -145,6 +148,14 @@ class BeltSplitter(BeltBase):
                 if self.progress <= self.action_difficulty/2:
                     pos[0] += math.cos(math.radians(self.rotation)) * self.progress - math.cos(math.radians(self.rotation)) * self.size / 2
                     pos[1] += math.sin(math.radians(self.rotation)) * self.progress - math.sin(math.radians(self.rotation)) * self.size / 2
+                    if not self.progress + 1 <= self.action_difficulty/2:
+                        if self.io.connections[1] == 2:
+                            for output in self.io.outputs:
+                                if not self.io.outputs[output].has_item():
+                                    if not (output == next(iter(self.io.outputs)) and self.output_option_straight or output != next(iter(self.io.outputs)) and not self.output_option_straight):
+                                        self.output_option_straight = not self.output_option_straight
+                                        self.item.belt_render(surface, pos)
+                                        return 
                 else:
                     if self.flipped:
                         pos[0] += math.sin(math.radians(self.rotation)) * self.size/2 - math.sin(math.radians(self.rotation)) * self.progress
