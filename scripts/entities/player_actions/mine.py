@@ -3,7 +3,7 @@ from scripts.entities.action import Action
 from scripts.entities.player_actions.progress_action import ProgressAction
 from scripts.tiles.item import Item
 from scripts.tiles.sources import Source
-from scripts.ui_elements.uninteractable import unInteractable
+from scripts.ui_elements.inventory.uninteractable import unInteractable
 from scripts.ui_elements.window import Window
 
 class Mine(ProgressAction):

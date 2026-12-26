@@ -6,7 +6,8 @@ from Assets import assets
 
 class Bonder(Structure):
     def __init__(self, pose, io=StructureIO({(0, -1): None, (0, 1): None}, {(1, 0): None}), animation=None, rotation=0, ui=None):
-        super().__init__("bonder", pos=pose, io=io, animation=animation, build_speed=10, build_difficulty=8, solid=False, rotation=rotation, ui=ui)
+        super().__init__("bonder", pos=pose, io=io, animation=animation, build_speed=10, build_difficulty=8, solid=False, rotation=rotation, ui=ui, 
+                         description="Bonds two atoms or molecules together to create a new molecule. Put a hydrogen in one end and a Oxygen in the other and something fancy might pop out. See how many different molecules you can make. However if you try to put together two molecules that don't go together it will stop and turn bright red.")
         self.pos_item: Atom | Molecule | None = None
         self.neg_item: Atom | Molecule | None = None
         self.io.m_structure = self

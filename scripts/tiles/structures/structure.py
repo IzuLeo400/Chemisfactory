@@ -154,7 +154,7 @@ class StructureIO():
         return StructureIO(self.io["inputs"], self.io["outputs"], self.m_structure)
     
 class Structure(Item):
-    def __init__(self, name, pos=(None, None), io=StructureIO({}, {}, None), size=16, animation=None, build_speed=1, build_difficulty=4, action_speed=1, action_difficulty=5, rotation=0, source=None, solid=True, ui=None, flipped=False):
+    def __init__(self, name, pos=(None, None), io=StructureIO({}, {}, None), size=16, animation=None, build_speed=1, build_difficulty=4, action_speed=1, action_difficulty=5, rotation=0, source=None, solid=True, ui=None, flipped=False, description=""):
         super().__init__(name, pos, size, animation, solid=solid, rotation=rotation)
         self.build_speed = build_speed
         self.build_difficulty = build_difficulty
@@ -166,6 +166,7 @@ class Structure(Item):
         self.progress = 0
         self.ui = ui
         self.flipped = flipped
+        self.description = description
 
     def render(self, surface, offset=(0, 0), img=None, tilemap=True, debug=False):
         if self.source is not None:

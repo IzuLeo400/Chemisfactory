@@ -46,7 +46,8 @@ class BeltBase(Structure):
 
 class Belt(BeltBase):
     def __init__(self, pos, size, animation, ui, rotation=0):
-        super().__init__("belt", pos, StructureIO({(-1, 0): None}, {(1, 0): None}, self), size, animation, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation, ui=ui)
+        super().__init__("belt", pos, StructureIO({(-1, 0): None}, {(1, 0): None}, self), size, animation, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation, ui=ui,
+                         description="The gold standard for moving items from one side to the other autonomously. Moves 60 items per minute.")
         self.item: Atom | Molecule | Item | None = None
         self.name = "belt"
 
@@ -66,7 +67,8 @@ class BeltTurn(BeltBase):
                     io = StructureIO({(-1, 0): None}, {(0, 1): None}, self)
                 else:
                     io = StructureIO({(-1, 0): None}, {(0, -1): None}, self)
-            super().__init__("belt_turn", pos, io, size, animation, ui=ui, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation, flipped=flipped)
+            super().__init__("belt turn", pos, io, size, animation, ui=ui, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation, flipped=flipped, 
+                             description="Tired of all your belts being nothing but straight? Introducing the turn. This one gives your items a whole new dimension of freedom.")
             self.item: Atom | Molecule | Item | None = None
 
     def copy(self):
@@ -98,7 +100,8 @@ class BeltSplitter(BeltBase):
                 m_io = StructureIO({(-1, 0): None}, {(1, 0): None, (0, -1): None}, self)
         else:
             m_io = io
-        super().__init__("belt_splitter", pose, io=m_io, animation=animation, ui=ui, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation, flipped=flipped)
+        super().__init__("belt splitter", pose, io=m_io, animation=animation, ui=ui, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation, flipped=flipped,
+                         description="A belt with two outputs that alternates evenly between them. Be careful not to let any of those outputs back up though.")
         self.output_option_straight = True
         self.item: Atom | Molecule | Item | None = None
 
@@ -154,7 +157,8 @@ class BeltSplitter(BeltBase):
 class BeltMerger(BeltBase):
     def __init__(self, pose, animation, ui, rotation=0, io=StructureIO({(0, -1): None, (0, 1): None}, {(1, 0): None})):
         io.m_structure = self
-        super().__init__("belt_merger", pose, io=io, animation=animation, ui=ui, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation)
+        super().__init__("belt merger", pose, io=io, animation=animation, ui=ui, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation,
+                         description="Bring two belts together, alternating each input. A necessary structure for the fabled sushi belt.")
         self.input_option_left = True
         self.item: Atom | Molecule | Item | None = None
 

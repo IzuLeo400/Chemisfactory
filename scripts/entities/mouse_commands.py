@@ -7,6 +7,7 @@ from scripts.tiles.structures.structure import Structure
 from scripts.tiles.tile import Tile
 from scripts.tiles.structures.storage import Storage
 from scripts.tiles.structures.goal import Goal
+from scripts.tiles.molecule import Molecule
 
 def source_click(self, action) -> bool:
     if issubclass(self.hover_tile.__class__, Source):
@@ -84,6 +85,22 @@ def off_source_deconstruct(self) -> bool:
         return True
     return False
 
+def info_click(self) -> bool:
+    if self.hover_tile != None:
+        if issubclass(self.hover_tile.__class__, Structure):
+            if f"{self.hover_tile.name}_info" in self.hover_tile.ui.all_windows:
+                self.hover_tile.ui.all_windows[f"{self.hover_tile.name}_info"].toggle()
+            else:
+                self.hover_tile.ui.create_new_structure_info(self.hover_tile)
+            return True
+        if issubclass(self.hover_tile.__class__, Source):
+            if self.hover_tile.mining:
+                self.game.ui.create_new_structure_info(self.hover_tile.miner)
+            print(Molecule.created_molecules)
+            if self.hover_tile.item.name not in Molecule.created_molecules:
+                self.game.ui.create_new_info(self.hover_tile.item)
+    return False
+
 def left_click(self) -> bool:
     '''
     runnable method by the player when a left click occurs (off ui)
@@ -105,11 +122,13 @@ def right_click(self) -> bool:
         return True
     return False
     
-def middle_click(self):
-    pass
+def middle_click(self) -> bool:
+    if (info_click(self)):
+        return True
+    return False
 
 def left_hold(self):
-        pass
+    pass
 
 def right_hold(self):
     pass

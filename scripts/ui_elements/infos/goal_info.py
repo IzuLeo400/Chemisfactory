@@ -1,11 +1,11 @@
 from constants import Constants
 from scripts.exceptions.CustomErrors import InventoryManagementError
-from scripts.ui_elements.uninteractable import unInteractable
+from scripts.ui_elements.inventory.uninteractable import unInteractable
 
 
 class GoalInfo(unInteractable):
     def __init__(self, ui, tile_size=16):
-        super().__init__("goal_info", ui, None, tile_size, pose=(540, 20), is_open=True, draggable=False, border_color=((160, 160, 90)))
+        super().__init__("task_info", ui, None, tile_size, pose=(540, 20), is_open=True, draggable=False, border_color=((160, 160, 90)))
         self.goal = None
         self.last_top_border = self.top_border
         self.text = ui.text

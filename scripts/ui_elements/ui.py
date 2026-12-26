@@ -1,21 +1,22 @@
 from random import Random, random
 
 from scripts.exceptions.CustomErrors import InventoryItemManagementError
-from scripts.tiles.molecule import Hydroxyl, Water
-from scripts.ui_elements.catalog import Catalog
-from scripts.ui_elements.infographic import Infographic
+from scripts.tiles.molecule import Hydroxyl, Molecule, Water
+from scripts.ui_elements.infos.catalog import Catalog
+from scripts.ui_elements.infos.molecule_info import MoleculeInfo
 from scripts.ui_elements.inputs import Input
-from scripts.ui_elements.interactable import Interactable
-from scripts.ui_elements.hotbar import Hotbar
-from scripts.ui_elements.inventory import Inventory
+from scripts.ui_elements.inventory.interactable import Interactable
+from scripts.ui_elements.inventory.hotbar import Hotbar
+from scripts.ui_elements.inventory.inventory import Inventory
 from scripts.ui_elements.mouse import Cursor
 from constants import Constants 
 from scripts.ui_elements.text import Text
 from scripts.ui_elements.window import Window
 from scripts.tiles.item import Item
-from scripts.ui_elements.vocab import Vocab
+from scripts.ui_elements.infos.vocab import Vocab
 from scripts.tiles.tile import Tile
-from scripts.ui_elements.goal_info import GoalInfo
+from scripts.ui_elements.infos.goal_info import GoalInfo
+from scripts.ui_elements.infos.structure_info import StructureInfo
 
 class Manager():
     def __init__(self, selected_tile=(None, None), interactable=None):
@@ -167,8 +168,14 @@ class UI:
     def interrupt_action(self):
         self.game.player.action.end(interrupted=True)
 
+    def create_new_structure_info(self, structure):
+        x = 250
+        pose = ((int)(Constants.screen_width/2 - x + (random() * 50)), 25-(int)(random() * 50))
+        StructureInfo(structure.name, structure, self, self.text, pose=pose, size=(x, self.text.paragraph_render(structure.description, x) * 8 + 20), draggable=True, exit=True, is_open=True, border_color=((140, 140, 140)))
+
     def create_new_info(self, molecule):
         x = 275
         pose = ((int)(Constants.screen_width/2 - x + (random() * 50)), 25-(int)(random() * 50))
-        self.molecule_catalog.items.append(Infographic(molecule.name, molecule, self, self.text, pose=pose, size=(x, self.text.paragraph_render(molecule.description, x) * 8 + 20), draggable=True, exit=True, is_open=True, border_color=molecule.color))
+        self.molecule_catalog.items.append(MoleculeInfo(molecule.name, molecule, self, self.text, pose=pose, size=(x, self.text.paragraph_render(molecule.description, x) * 8 + 20), draggable=True, exit=True, is_open=True, border_color=molecule.color))
+        Molecule.created_molecules.append(molecule.name)
         self.vocab.add_terms(molecule.vocab)

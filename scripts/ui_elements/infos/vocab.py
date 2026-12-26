@@ -1,4 +1,4 @@
-from scripts.ui_elements.interactable import Interactable
+from scripts.ui_elements.inventory.interactable import Interactable
 from Assets import assets
 from scripts.tiles.molecule import VocabDefinitions
 

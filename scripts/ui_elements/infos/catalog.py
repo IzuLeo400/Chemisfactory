@@ -1,7 +1,7 @@
 import pygame
 
 from constants import Constants
-from scripts.ui_elements.infographic import Infographic
+from scripts.ui_elements.infos.molecule_info import MoleculeInfo
 from scripts.ui_elements.mouse import Mouse
 from Assets import assets
 
@@ -10,7 +10,7 @@ class Catalog():
     y = 20
     x = 20
     def __init__(self, ui, vocab, items=[],  tile_size=16):
-        self.items: list[Infographic] = items
+        self.items: list[MoleculeInfo] = items
         self.ui = ui
         self.tile_size = tile_size
         self.vocab = vocab
@@ -24,7 +24,7 @@ class Catalog():
 
         if len(self.vocab.terms) > 0:
             pos = (0, Catalog.y*(idx+1) + Constants.screen_height/4 - Catalog.y*len(self.items)/2)
-            self.render_tab(surface, ((140, 140, 140)), pos)
+            self.render_tab(surface, ((190, 100, 0)), pos)
             surface.blit(assets["UI"]["V"], (pos[0] + 10, pos[1] + 2))
 
     def render_tab(self, surface, color, pos):

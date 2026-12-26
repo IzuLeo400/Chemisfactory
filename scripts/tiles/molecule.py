@@ -63,7 +63,6 @@ class Molecule(Item):
     @staticmethod
     def create_info(molecule, ui):
         if not molecule.name in Molecule.created_molecules:
-            Molecule.created_molecules.append(molecule.name)
             if ui != None:
                 ui.create_new_info(molecule)
 
