@@ -106,21 +106,57 @@ class BeltSplitter(BeltBase):
         super().__init__("belt splitter", pose, io=m_io, animation=animation, ui=ui, build_speed=30, build_difficulty=3, action_speed=16, action_difficulty=16, solid=False, rotation=rotation, flipped=flipped,
                          description="A belt with two outputs. It alternates sending items to each side but be careful not to let any of the outputs back up.")
         self.output_option_straight = True
+        self.has_output = False
         self.item: Atom | Molecule | Item | None = None
 
     def copy(self):
         return BeltSplitter(self.pos, self.animation, self.ui, self.rotation, flipped=self.flipped)
 
+    def check_outputs(self):
+        outputs = {}
+        if self.io.connected:
+            for output in self.io.outputs:
+                if self.io.outputs[output] != None:
+                    if not self.io.outputs[output].has_item((-output[0], -output[1])):
+                        outputs[output] = True
+        if len(outputs) == 0:
+            self.has_output = False
+            return False
+        if len(outputs) == 1:
+            if next(iter(outputs)) == next(iter(self.io.outputs)):
+                self.output_option_straight = True
+            else:
+                self.output_option_straight = False
+            self.has_output = True
+            return True
+        if len(outputs) == 2:
+            self.has_output = True
+            return True
+        return False
+
+    def update_progress(self):
+        if not self.done:
+            if self.progress >= self.action_difficulty/2 and not self.has_output:
+                if self.check_outputs():
+                    self.progress += self.action_speed / 60
+                return False
+            self.progress += self.action_speed / 60
+            if self.progress >= self.action_difficulty:
+                self.done = True
+                return True
+        return False
+
     def update(self):
         if self.item != None:
             assert self.item is not None
-            super().super().update()
+            self.update_progress()
             if self.io.connected and self.done:
                 for output in self.io.outputs:
                     if self.io.outputs[output] != None:
                         if self.io.connections[1] == 2:
                             if output == next(iter(self.io.outputs)) and self.output_option_straight or output != next(iter(self.io.outputs)) and not self.output_option_straight:
                                 if self.io.outputs[output].add_item(self.item.copy(), (-output[0], -output[1])):
+                                    self.has_output = False
                                     self.reset()
                                     self.item = None
                                     self.output_option_straight = not self.output_option_straight
@@ -131,6 +167,7 @@ class BeltSplitter(BeltBase):
                             else:
                                 self.output_option_straight = False
                             if self.io.outputs[output].add_item(self.item.copy(), (-output[0], -output[1])):
+                                self.has_output = False
                                 self.reset()
                                 self.item = None
                                 return True
