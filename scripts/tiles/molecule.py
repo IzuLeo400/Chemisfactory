@@ -173,7 +173,7 @@ Molecules = {"Hydrogen": {"Hydrogen": Dihydrogen(), "Oxygen": Hydroxyl(), "Iron"
             "Oxygen": {"Oxygen": Dioxygen(), "Iron": Wustite(), "Dihydrogen": Water(), "Water": HydrogenPeroxide()},
             "Iron": {"Dioxygen": FerrylIon(), "Hydroxyl": Monohydroxoiron()},
             "Dihydrogen": {"Dioxygen": HydrogenPeroxide()},
-            "Wustite": {"Oxygen": FerrylIon(), "FerrylIon": Hematite(), "Hematite": Magnetite(), "Hydroxyl": IronOxyhydroxide()},
+            "Wustite": {"Oxygen": FerrylIon(), "Ferryl Ion": Hematite(), "Hematite": Magnetite(), "Hydroxyl": IronOxyhydroxide()},
             "Hydroxyl": {"Monohydroxoiron": IronHydroxide(), "Hydroxyl": HydrogenPeroxide()}}
 
 VocabDefinitions = {"radical": "a molecule with an unpaired electron, making it highly reactive",

@@ -96,7 +96,7 @@ def info_click(self) -> bool:
         if issubclass(self.hover_tile.__class__, Source):
             if self.hover_tile.mining:
                 self.game.ui.create_new_structure_info(self.hover_tile.miner)
-            print(Molecule.created_molecules)
+            #print(Molecule.created_molecules)
             if self.hover_tile.item.name not in Molecule.created_molecules:
                 self.game.ui.create_new_info(self.hover_tile.item)
     return False
