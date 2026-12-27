@@ -64,7 +64,7 @@ class ProgressAction(Action):
         '''
         self.progress = 0 #full bar is at source.difficulty, this is used to determine how long it takes to mine the source
         self.progressBar = unInteractable("progressBar", self.ui, self.ui.assets["ProgressBar"][self.m_name], 16,
-                             (Constants.screen_width/4 - self.difficulty/2*16, Constants.screen_height/4 - 1/2*16 + Constants.progress_bar_y_offset), 
+                             (Constants.screen_width/4 - self.difficulty/2*16, Constants.screen_height/4 - 2.5*16 + Constants.progress_bar_y_offset), 
                              (self.difficulty, 1), is_open=True, border_color=(255, 225, 0))
         return True
         
@@ -78,8 +78,9 @@ class ProgressAction(Action):
         if self.progress >= self.difficulty:
             return self.end(False)
         elif self.progressBar != None:
-            if self.progressBar.items[(int(self.progress), 0)].item == None:
-                self.progressBar.items[(int(self.progress), 0)].item = Item("progressbar", (int(self.progress), 0), 16, self.ui.assets["ProgressBar"][self.m_name]["full"])
+            if int(self.progress) >= 0:
+                if self.progressBar.items[(int(self.progress)-0, 0)].item == None:
+                    self.progressBar.items[(int(self.progress)-0, 0)].item = Item("progressbar", (int(self.progress), 0), 16, self.ui.assets["ProgressBar"][self.m_name]["full"])
             return True
         else:
             self.m_entity.action_trigger = "Cancel"
