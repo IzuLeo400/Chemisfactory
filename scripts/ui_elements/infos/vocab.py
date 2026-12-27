@@ -19,6 +19,7 @@ class Vocab(Interactable):
         self.top_border = (y-x//2)
         if self.top_border != self.last_top_border:
             self.y += self.top_border - self.last_top_border 
+            self.limit_window_drag()
         self.last_top_border = self.top_border
         super().render(surface)
         #render text

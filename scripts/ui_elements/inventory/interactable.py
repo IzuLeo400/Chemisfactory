@@ -289,7 +289,7 @@ class Interactable(Window):
                         if issubclass(item.__class__, Structure):
                             self.ui.create_new_structure_info(item)
                     #quantity = self.items[idx].get_quantity()
-                    #if quantity % 2 == 1 or quantity == 0:
+                    #if quantity % 2 == 1:
                     #    quantity = quantity//2+1
                     #else:
                     #    quantity = quantity//2

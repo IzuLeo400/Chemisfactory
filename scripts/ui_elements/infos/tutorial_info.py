@@ -76,6 +76,7 @@ class TutorialInfo(Interactable):
         self.top_border = (TutorialInfo.y - TutorialInfo.x//2)
         if self.top_border != last_top_border:
             self.y += self.top_border - last_top_border 
+            self.limit_window_drag()
 
     def render(self, surface, offset=(0, 0)):
         step = self.tutorial.get()
