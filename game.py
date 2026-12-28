@@ -17,7 +17,7 @@ from scripts.ui_elements.inputs import Input
 from scripts.ui_elements.mouse import Mouse
 from scripts.entities.player import Player
 from scripts.tiles.tilemap import Tilemap
-from scripts.sprites import AnimationManager, load_image, load_images, Animation, load_tile_sheet
+from scripts.sprites import AnimationManager, load_music
 from scripts.ui_elements.ui import UI
 from Assets import assets
 from scripts.ui_elements.text import Text
@@ -27,10 +27,7 @@ class Game:
         self.screen = screen
         self.display = display
 
-        pygame.mixer.init()
-        BackgroundMusic = pygame.mixer.Sound("assets/Music/cool_space_dystopia.wav")
-        BackgroundMusic.set_volume(0.5)
-        BackgroundMusic.play(-1)
+        load_music()
 
         self.clock = pygame.time.Clock()
 

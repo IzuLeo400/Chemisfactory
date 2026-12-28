@@ -1,8 +1,21 @@
 import os
-
+import sys
 import pygame
 
-BASE_IMG_PATH = 'assets/'
+def get_base_path():
+    try:
+        # PyInstaller unpacks --add-data files into sys._MEIPASS
+        return os.path.join(sys._MEIPASS, 'assets') + os.sep # type: ignore #
+    except AttributeError:
+        return 'assets/'
+
+BASE_IMG_PATH = get_base_path()
+
+def load_music():
+    pygame.mixer.init()
+    BackgroundMusic = pygame.mixer.Sound(BASE_IMG_PATH + "Music/cool_space_dystopia.wav")
+    BackgroundMusic.set_volume(0.5)
+    BackgroundMusic.play(-1)
 
 
 def load_image(path, rotation=0):
@@ -17,6 +30,7 @@ def load_images(path):
     for img_name in sorted(os.listdir(BASE_IMG_PATH + path)):
         images.append(load_image(path + '/' + img_name))
     return images
+
 
 def load_tile_sheet(path, start_pose=(0, 0), area=(1, 1), flipped=False, remove=[], tile_size=16) -> list[pygame.Surface]:
     sprite_sheet = load_image(path)
